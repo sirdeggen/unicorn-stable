@@ -1,14 +1,14 @@
 {
   "id": "/",
   "name": "Unicorn Stable",
-  "short_name": "Dress-Up",
-  "description": "Unicorn Stable — standalone iPad web game.",
+  "short_name": "Unicorn Stable",
+  "description": "A felt storybook stable with puzzles for a bright five-year-old",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F5EFE4",
-  "theme_color": "#E6D5B8",
+  "background_color": "#2A0F2E",
+  "theme_color": "#7A2F66",
   "lang": "en",
   "icons": [
     {

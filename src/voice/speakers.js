@@ -13,6 +13,7 @@ export const NARRATORS = {
   'band-room': { voice: 'F3', speed: 0.78, pitch: 1 },
   bakery: { voice: 'F3', speed: 0.78, pitch: 1 },
   'toy-factory': { voice: 'F3', speed: 0.78, pitch: 1 },
+  'unicorn-stable': { voice: 'F3', speed: 0.78, pitch: 1 },
   'juniper-greenhouse': { voice: 'F3', speed: 0.78, pitch: 1 },
 };
 
