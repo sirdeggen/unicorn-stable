@@ -12,6 +12,10 @@ import { fbtn, h, rbtn } from '../ui.js';
 const TABS = [['coat', UI.wardrobe.coat, 'heart'], ['maneColor', UI.wardrobe.maneColor, 'thread'], ['maneStyle', UI.wardrobe.maneStyle, 'ribbon'], ['horn', UI.wardrobe.horn, 'star'], ['wings', UI.wardrobe.wings, 'flower'], ['cutie', UI.wardrobe.cutie, 'moon'], ['extras', UI.wardrobe.extras, 'button']];
 const EMBLEM = { maneStyle: { flow: 'thread', curl: 'turn', braid: 'ribbon', fluff: 'flower', pigtails: 'heart', buns: 'star' }, horn: {}, wings: {}, cutie: { heart: 'heart', stars: 'star', comet: 'next', flower: 'flower', moon: 'moon', gem: 'weight', rainbow: 'quilt', cupcake: 'apple' }, extras: { crown: 'star', bow: 'ribbon', garland: 'flower', necklace: 'button', socks: 'ribbon', glasses: 'heart', cape: 'blanket', dapples: 'sequin' } };
 
+// the sewing room: spools hung on a cord, a shelf with a pincushion and a row of thread, drawn flat and stitched like everything else
+const spool = (x, y, c) => `<g transform="translate(${x} ${y})"><rect x="-18" y="-24" width="36" height="8" rx="3" fill="#E8D2B0"/><rect x="-18" y="16" width="36" height="8" rx="3" fill="#E8D2B0"/><rect x="-14" y="-16" width="28" height="32" fill="${c}"/><path d="M-14 -8H14M-14 0H14M-14 8H14" stroke="#FFF1DA" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 4"/></g>`;
+const ROOM_PROPS = `<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M300 20Q500 70 760 20" stroke="#B98A56" stroke-width="5" fill="none"/>${[[360, 66, '#D83C78'], [450, 86, '#1F9AA6'], [545, 88, '#F2B31F'], [640, 76, '#B79AE3'], [720, 48, '#D83C78']].map(([x, y, c]) => `<path d="M${x} ${y - 46}V${y - 24}" stroke="#E8D2B0" stroke-width="3"/>${spool(x, y, c)}`).join('')}<g transform="translate(0 -70)"><rect x="60" y="360" width="250" height="14" rx="5" fill="#B98A56"/><rect x="80" y="372" width="10" height="26" fill="#8A5A3A"/><rect x="280" y="372" width="10" height="26" fill="#8A5A3A"/>${[[110, '#D83C78'], [150, '#F2B31F'], [190, '#1F9AA6']].map(([x, c]) => spool(x, 334, c)).join('')}<ellipse cx="250" cy="346" rx="34" ry="22" fill="#D83C78"/><path d="M222 342Q250 322 278 342" stroke="#FFD966" stroke-width="3" stroke-dasharray="5 4" fill="none"/>${[[236, 332], [256, 326], [270, 338]].map(([x, y]) => `<path d="M${x} ${y}l0 -18" stroke="#FFF1DA" stroke-width="2.4"/><circle cx="${x}" cy="${y - 20}" r="4.5" fill="#F2B31F"/>`).join('')}</g></svg>`;
+
 /** Make sure the page knows the thread colours of a mane. */
 export function ensureThreads(app, hexes) {
   const defs = app.stage.querySelector('.defs defs'); if (!defs) return;
@@ -23,7 +27,7 @@ export const miniLook = (look) => { const c = findOption('coat', look.coat) || {
 export function openSewing(app) {
   const save = app.store.get(); let look = copyLook(save.wardrobe.look); const undo = []; let tab = 'coat'; let selPeg = -1;
   const el = h('div', { class: 'screen sewing' });
-  const room = h('div', { class: 'room' }, h('div', { class: 'rtable' })); el.append(room);
+  const room = h('div', { class: 'room' }, h('div', { class: 'rwin' }), h('div', { class: 'rprops', html: ROOM_PROPS }), h('div', { class: 'rtable' })); el.append(room);
   const stand = h('div', { class: 'plum' }); el.append(stand);
   let rig = null;
   const build = () => {
@@ -56,7 +60,7 @@ export function openSewing(app) {
   const takeOff = fbtn({ name: 'pegoff', label: UI.wardrobe.takeOffPeg, ic: 'close', tone: 'raspberry', size: 'sec', cls: 'b-peg', onPress: () => { app.felt.play('button'); askPeg(); } }); takeOff.hidden = true;
   const askPeg = () => { const box = h('div', { class: 'card ask' }, h('p', { class: 'q' }, UI.wardrobe.takeOffPegAsk), h('div', { class: 'two' }, fbtn({ name: 'confirm-yes', label: UI.wardrobe.yes, ic: 'close', tone: 'raspberry', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); app.store.update((d) => { d.wardrobe.outfits.splice(selPeg, 1); }, { now: true }); selPeg = -1; renderPegs(); } }), fbtn({ name: 'confirm-no', label: UI.wardrobe.no, ic: 'back', tone: 'teal', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); } }))); const ov = app.overlay('confirm', box); };
   const renderPegs = () => {
-    const outfits = app.store.get().wardrobe.outfits; pegs.replaceChildren(h('div', { class: 'pegrail' }), ...outfits.map((o, i) => { const b = h('button', { type: 'button', class: `peg${i === selPeg ? ' on' : ''}`, 'data-btn': `peg:${i}`, 'aria-label': `Outfit ${i + 1}`, html: miniLook(o) }); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); app.felt.play('button'); selPeg = i === selPeg ? -1 : i; if (selPeg >= 0) change((l) => { Object.assign(l, copyLook(o)); }); else renderPegs(); renderPegs(); }); return b; }));
+    const outfits = app.store.get().wardrobe.outfits; pegs.replaceChildren(...(outfits.length ? [h('div', { class: 'pegrail' })] : []), ...outfits.map((o, i) => { const b = h('button', { type: 'button', class: `peg${i === selPeg ? ' on' : ''}`, 'data-btn': `peg:${i}`, 'aria-label': `Outfit ${i + 1}`, html: miniLook(o) }); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); app.felt.play('button'); selPeg = i === selPeg ? -1 : i; if (selPeg >= 0) change((l) => { Object.assign(l, copyLook(o)); }); else renderPegs(); renderPegs(); }); return b; }));
     takeOff.hidden = selPeg < 0;
   };
   const back = rbtn({ name: 'back', label: UI.sewingMore.back, ic: 'back', tone: 'lilac', size: 84, aria: 'Back', onPress: () => { app.felt.play('button'); app.go('title'); }, cls: 'b-back sewback' });

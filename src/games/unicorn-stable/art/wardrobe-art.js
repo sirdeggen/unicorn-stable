@@ -30,7 +30,16 @@ export function wingSvg(id) {
     case 'heart': return W(heart(220, 150, 76), C.raspberry) + W(heart(262, 214, 44), { base: '#F29BBE', deep: '#B04466' });
     case 'star': return W(star(216, 140, 88), C.marigold) + W(star(262, 216, 46), C.raspberry);
     case 'rainbow': return [[C.raspberry, 1], [C.marigold, 0.82], [C.meadow, 0.64], [C.teal, 0.46], [C.lilac, 0.28]].map(([c, s], i) => feather(c, 0, 0, s)).join('') + quill;
-    default: return feather({ base: '#CFE8F6', deep: '#6A9AC0' }) + feather({ base: '#E4F2FB', deep: '#8AB4D0' }, 18, 26, 0.84) + quill;
+    default: {
+      // a fan of felt plumes with a stitched quill each, the long ones in the middle
+      const plume = (deg, len, wd, c, seed) => {
+        const a = (deg * Math.PI) / 180; const cx = 290 + Math.cos(a) * len * 0.5; const cy = 250 + Math.sin(a) * len * 0.5;
+        const pts = [...Array(12)].map((_, k) => { const t = (k / 12) * Math.PI * 2; const ex = Math.cos(t) * len * 0.5; const ey = Math.sin(t) * wd * 0.5; return [cx + ex * Math.cos(a) - ey * Math.sin(a), cy + ex * Math.sin(a) + ey * Math.cos(a)]; });
+        return felt(pts, c.base, { deep: c.deep, seed, stitch: lighter(c.base, 0.75), gap: 12, len: 5 }) + running(`M290 250L${(290 + Math.cos(a) * len * 0.9).toFixed(1)} ${(250 + Math.sin(a) * len * 0.9).toFixed(1)}`, THREAD, 2.2, [7, 5], 0.85);
+      };
+      const rows = [[-128, 130, 50, { base: '#9CC4E4', deep: '#5A86B0' }], [-112, 168, 56, { base: '#A9CEEA', deep: '#5A86B0' }], [-96, 188, 58, { base: '#B9D8F0', deep: '#6A9AC0' }], [-80, 184, 56, { base: '#C6E0F4', deep: '#6A9AC0' }], [-64, 160, 52, { base: '#D4E9F8', deep: '#7AA6C8' }], [-48, 126, 46, { base: '#E4F2FB', deep: '#8AB4D0' }]];
+      return rows.map(([d, l, w, c], i) => plume(d, l, w, c, 11 + i)).join('');
+    }
   }
 }
 /** Ornaments on the horn tip and different horn stripes. */

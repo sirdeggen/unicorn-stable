@@ -10,7 +10,7 @@ import { icon } from '../art/icons.js';
 
 /** What the barn looks like after this many finished days. Positions are [x, feetY, height] in percent, landscape l and portrait p. */
 export function titleState(level) {
-  const A = (pose, l, p) => ({ t: 'p', who: 'audrey', pose, pos: { l, p } });
+  const A = (pose, l, p) => ({ t: 'p', who: 'audrey', pose, pos: { l: [l[0] * 0.64, l[1], l[2]], p } });
   const T = (facts, l, p, o = {}) => ({ t: 'u', id: 'thimble', facts, pos: { l, p }, ...o });
   switch (level) {
     case 0: return { view: 'barn-ext', tone: 1, actors: [T(['scared'], [56, 82, 30], [52, 81, 26], { flip: true }), A('lantern', [18, 93, 30], [24, 86, 25])] };

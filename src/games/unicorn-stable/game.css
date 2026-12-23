@@ -132,6 +132,9 @@
 @keyframes pulse { 50% { outline-offset: 10px; } }
 .choice .ccards { position: absolute; left: 10%; right: 10%; top: 21%; display: flex; gap: 4%; justify-content: center; z-index: 3; }
 .stage.port .choice .ccards { top: 17%; flex-direction: column; align-items: center; gap: 18px; }
+.choice .ccard::after { content: ''; position: absolute; left: 50%; bottom: 100%; height: 40vh; border-left: 3px dashed #E8D2B0; opacity: .8; z-index: -1; }
+.choice .ccard:nth-child(1) { transform: rotate(-1.5deg); } .choice .ccard:nth-child(2) { transform: rotate(1.5deg); }
+.choice .ccard .w { text-wrap: balance; }
 .choice .ccard { flex-direction: row; width: 320px; height: 150px; gap: 16px; padding: 0 22px; font-size: 24px; text-align: left; }
 .choice .ccard .pic { width: 64px; height: 64px; }
 .stage.narrow .choice .ccard { width: 300px; height: 120px; font-size: 22px; }
@@ -141,8 +144,9 @@
 .bigword::before { content: ''; position: absolute; inset: 5px; border: 2.5px dashed #D83C78; border-radius: 12px; opacity: .55; }
 .bigword .k { font: 700 15px/1.2 Andika, sans-serif; color: #7A2F66; } .bigword .v { font: 800 34px/1.1 Sniglet, sans-serif; color: #D83C78; }
 .stage.narrow .bigword { top: calc(var(--pad) + 84px + 14px + env(safe-area-inset-top)); }
-.jcards { position: absolute; z-index: 3; left: 8%; right: 8%; top: 54%; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-.stage.port .jcards { top: 50%; left: 6%; right: 6%; }
+.jcards { position: absolute; z-index: 3; left: 8%; right: 8%; top: 17%; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.stage.port .jcards { top: 16%; left: 6%; right: 6%; }
+.stage.narrow .jcards { top: 27%; }
 .jcard { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 200px; height: 150px; border-radius: 18px; color: #3A1E3C; background: var(--grain), #FFF1DA; background-size: 256px, auto; background-blend-mode: soft-light, normal; box-shadow: 0 5px 0 #E8D2B0, 0 12px 16px rgba(36, 10, 43, .45); font: 800 22px/1.1 Sniglet, sans-serif; text-align: center; padding: 8px; touch-action: none; }
 .jcard::before { content: ''; position: absolute; inset: 6px; border-radius: 13px; border: 3px dashed #7A2F66; opacity: .45; pointer-events: none; }
 .jcard .pic { position: relative; width: 56px; height: 56px; display: block; border-radius: 50%; background: #D83C78; padding: 8px; box-shadow: 0 3px 0 #8C1F4E; }
@@ -415,7 +419,8 @@
 .room { position: absolute; inset: 0; background: #7A2F66; background-image: linear-gradient(135deg, rgba(255, 255, 255, .06) 25%, transparent 25%), linear-gradient(225deg, rgba(255, 255, 255, .06) 25%, transparent 25%), linear-gradient(45deg, rgba(42, 15, 46, .12) 25%, transparent 25%), linear-gradient(315deg, rgba(42, 15, 46, .12) 25%, transparent 25%); background-size: 70px 70px; background-position: 0 0, 35px 0, 35px -35px, 0 35px; }
 .room::after { content: ''; position: absolute; inset: 0; background-image: var(--grain); background-size: 256px; mix-blend-mode: soft-light; opacity: .8; pointer-events: none; }
 .room .rtable { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(#B98A56, #8A5A3A); box-shadow: 0 -6px 0 #6A4A2A, 0 -16px 24px rgba(36, 10, 43, .4); }
-.room .rwin { position: absolute; left: 6%; top: 18%; width: 16%; aspect-ratio: 3 / 4; border-radius: 10px; background: linear-gradient(#FFC27A, #C45A6B); box-shadow: 0 0 0 10px #FFF1DA, 0 8px 18px rgba(36, 10, 43, .45); }
+.room .rprops { position: absolute; inset: 0; pointer-events: none; } .room .rprops svg { width: 100%; height: 100%; display: block; }
+.room .rwin { position: absolute; left: 52%; top: 12%; width: 16%; aspect-ratio: 3 / 4; border-radius: 10px; background: linear-gradient(#FFC27A, #C45A6B); box-shadow: 0 0 0 10px #FFF1DA, 0 8px 18px rgba(36, 10, 43, .45); }
 .plum { position: absolute; left: 40%; top: 18%; height: 62%; transform: translateX(-50%); aspect-ratio: 640 / 600; z-index: 2; }
 .plum .plumrig { position: relative; width: 100%; height: 100%; }
 .stage.port .plum { top: 17%; height: 32%; }
@@ -444,7 +449,7 @@
 .stage.port .sewing .b-peg { left: 4%; top: 30%; }
 .sewback { top: calc(var(--pad) + 64px + 16px + env(safe-area-inset-top)); bottom: auto; left: auto; right: calc(var(--pad) + env(safe-area-inset-right)); }
 .stage.narrow .sewback { top: calc(var(--pad) + 64px + 8px); }
-.phoop { position: absolute; z-index: 2; left: 50%; top: 14%; transform: translateX(-50%); width: min(58%, 70vh); padding: 20px; border-radius: 50%; box-shadow: 0 0 0 14px #B98A56, 0 0 0 18px #7A5A3A, 0 16px 30px 12px rgba(36, 10, 43, .5); background: rgba(255, 241, 218, .1); touch-action: none; }
+.phoop { position: absolute; z-index: 2; left: 50%; top: 13%; transform: translateX(-50%); width: min(58%, 56vh); padding: 20px; border-radius: 50%; box-shadow: 0 0 0 14px #B98A56, 0 0 0 18px #7A5A3A, 0 16px 30px 12px rgba(36, 10, 43, .5); background: rgba(255, 241, 218, .1); touch-action: none; }
 .phoop .part svg { display: block; width: 100%; height: auto; touch-action: none; }
 .stage.port .phoop { width: min(76%, 46vh); top: 15%; } .stage.narrow .phoop { width: 74%; top: 24%; }
 .patchbench .ptools { position: absolute; z-index: 3; right: calc(var(--pad) + env(safe-area-inset-right)); top: 28%; display: flex; flex-direction: column; gap: 10px; }
@@ -457,6 +462,8 @@
 .patchbench .pshapes { bottom: calc(var(--pad) + 84px + 24px + 70px + env(safe-area-inset-bottom)); }
 .patchbench .pcolors { bottom: calc(var(--pad) + 84px + 24px + env(safe-area-inset-bottom)); }
 .patchbench .pbacks { bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
+.patchbench .pcolors::before, .patchbench .pbacks::before { content: 'Thread'; align-self: center; margin-right: 8px; font: 700 15px/1 Andika, sans-serif; color: #FFF1DA; text-shadow: 0 1px 3px #2A0F2E; }
+.patchbench .pbacks::before { content: 'Cloth'; }
 .swatch { width: 64px; height: 64px; border-radius: 50%; border: 4px solid #FFF1DA; box-shadow: 0 4px 0 rgba(42, 15, 46, .6); padding: 0; background-clip: padding-box; display: block; }
 .swatch.on { outline: 5px solid #FFD966; outline-offset: 2px; } .swatch.shp { background: #FFF1DA; padding: 10px; } .swatch svg { width: 100%; height: 100%; display: block; }
 .patchbench .b-keep { position: absolute; z-index: 3; right: calc(var(--pad) + env(safe-area-inset-right)); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
