@@ -57,7 +57,7 @@ export function openChoice(app, { day, then }) {
   const state = choiceState(app.store.get(), day);
   app.store.update((d) => { d.story.where = { screen: 'choice', day, card: 0 }; });
   app.chrome.set({ strip: true });
-  if (state === 'mend') { phase = 'mend'; showCards(ch.mend ? [ch.mend] : ch.options); } else { app.say([ch.ask]); showCards(ch.options); }
+  if (state === 'mend') { phase = 'mend'; showCards(ch.mend ? [ch.mend] : ch.options); app.say([['narrator', UI.mendAsk]]); } else { app.say([ch.ask]); showCards(ch.options); }
   const off = app.onResize(() => scene.layout());
   return { el, strip: 'bottom', state: () => ({ phase }), next: () => { if (!zone) return null; const r = zone.getBoundingClientRect(); return { kind: 'tap', from: { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }, to: null, note: 'a gentle tap on her neck' }; }, destroy() { off(); scene.destroy(); } };
 }

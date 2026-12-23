@@ -7,7 +7,8 @@ import { VOICE_CREDIT } from '../../voice/index.js';
 
 export const UI = {
   title: { name: 'Unicorn Stable', begin: 'Begin', continue: 'Continue', newGame: 'New game', sewing: 'Sewing room', quilt: 'Quilt', grownups: 'Grown-ups' },
-  confirmNew: { ask: 'Start the story again? Your sewing room things stay.', yes: 'Start again', no: 'Keep my story' },
+  confirmNew: { ask: 'Start the story again? Your sewing room things stay.', yes: 'Hold to start again', no: 'Keep my story' },
+  mendAsk: 'Make it right. What will you do?',
   common: { home: 'Home', help: 'Help', undo: 'Undo', startOver: 'Start over', next: 'Next', hear: 'Hear', close: 'Close', sound: 'Sound', voice: 'Voice', done: 'Done', save: 'Keep it' },
   rest: { look: 'Stay and look', next: 'Next day', sew: 'Sewing room', goodnight: 'Goodnight', pause: ['The lamp is low. This is a good place to rest.', 'The stable will be here tomorrow.'] },
   jobs: { heading: 'Jobs for today', again: 'Do again' },
@@ -47,10 +48,10 @@ export const CHAPTERS = [
     id: 1, title: 'Rain at the Door', place: 'Stable doorway', time: 'dusk', weather: 'rain', word: ['body language', 'How a body says what it feels, without words.'],
     cards: [
       { scene: 'c1-roof', lines: [['narrator', 'It is evening, and rain taps the stable roof.']] },
-      { scene: 'c1-door', lines: [['mommy', 'Audrey, come and see. A foal was left at our door.']] },
-      { scene: 'c1-foal', lines: [['narrator', 'She is small and wet, and she is shaking.'], ['mommy', 'She is frightened. I think you should look after her.']] },
+      { scene: 'c1-door', lines: [['mommy', 'Audrey, come and see. A young unicorn was left at our door.']] },
+      { scene: 'c1-foal', lines: [['narrator', 'She is wet through, and she is shaking.'], ['mommy', 'She is frightened. I think you should look after her.']] },
       { scene: 'c1-tag', lines: [['narrator', 'A tag on her halter says Thimble.']] },
-      { scene: 'c1-mia', lines: [['mia', 'I heard about the foal. This is Clover. She is bouncy.']] },
+      { scene: 'c1-mia', lines: [['mia', 'I heard about the new unicorn. This is Clover. She is bouncy.']] },
     ],
     choice: {
       after: 0, scene: 'c1-corner', ask: ['narrator', 'Thimble is in the far corner. What do you do?'],
@@ -94,7 +95,7 @@ export const CHAPTERS = [
     cards: [
       { scene: 'c3-sun', lines: [['narrator', 'Noon sun pours into the feed shed.']] },
       { scene: 'c3-hugh', lines: [['hugh', 'This is Biscuit. She is always hungry.']] },
-      { scene: 'c3-bin', lines: [['mommy', 'Each unicorn needs a different amount. A foal needs little.']] },
+      { scene: 'c3-bin', lines: [['mommy', 'Each unicorn needs a different amount. A young one needs little.']] },
       { scene: 'c3-scale', lines: [['narrator', 'A scale is level when both pans weigh the same.']] },
     ],
     choice: {

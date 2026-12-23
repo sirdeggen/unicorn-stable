@@ -61,7 +61,9 @@ export async function play({ page, shot, reload, assert, tap, drag }) {
   await shot('continued');
   // New game asks once, with a picture
   await reload(); await onScreen('title');
-  await press('newgame'); await onScreen('confirm'); await idle(); await shot('confirm'); await press('confirm-yes');
+  await press('newgame'); await onScreen('confirm'); await idle(); await shot('confirm'); // starting again needs a held press, so a stray tap cannot wipe a story
+  { await idle(); const y = await until(async () => (await buttons())['confirm-yes'], 'button confirm-yes'); await tap(y.x, y.y); await page.waitForTimeout(300); assert((await state()).screen === 'confirm' || (await state()).hasSave, 'a tap alone keeps the story');
+    await page.mouse.move(y.x, y.y); await page.mouse.down(); await page.waitForTimeout(1300); await page.mouse.up(); }
   await onScreen('title'); await idle();
   const fin = await state(); assert(!fin.hasSave && fin.done.length === 0, 'New game starts again');
   return { solved, continued: true, reset: true };

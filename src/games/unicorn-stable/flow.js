@@ -3,8 +3,9 @@ import { CHAPTERS, GROWNUPS, UI } from './lines.js';
 import { hasStory } from './save.js';
 import { afterSolve as _a, choiceDue, chapterOf, currentDay, dayComplete, betweenLines, restPause, resumeTarget } from './story.js';
 import { endScene, boardScene } from './scenes.js';
-import { fbtn, h } from './ui.js';
+import { fbtn, h, holdBtn } from './ui.js';
 import { icon } from './art/icons.js';
+import { labelTag } from './art/props.js';
 import { register } from './screens/index.js';
 import { openCards, openPages } from './screens/cards.js';
 import { openChoice } from './screens/choice.js';
@@ -53,15 +54,14 @@ export function installFlow(app) {
       case 'choice': return app.go('choice', { day: t.day, then: () => app.go('jobs', { day: t.day }) });
       case 'rest': return app.rest(t.day);
       case 'finalstitch': return app.go('finalstitch', { day: 6 });
-      case 'quiltview': return app.go('quiltview');
-      case 'sewing': return app.go('sewing');
       default: return board(t.day);
     }
   };
+  // starting again cannot be undone, so the kind choice comes first and is the big one; the other needs a held press
   app.askNewGame = () => {
-    const box = h('div', { class: 'card ask' }, h('span', { class: 'pic big', html: icon('quilt', { color: '#7A2F66', shadow: '#E8D2B0' }) }), h('p', { class: 'q' }, UI.confirmNew.ask), h('div', { class: 'two' },
-      fbtn({ name: 'confirm-yes', label: UI.confirmNew.yes, ic: 'startover', tone: 'raspberry', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); store.reset(); app.session.rests = 0; app.session.pausedShown = false; app.go('title'); } }),
-      fbtn({ name: 'confirm-no', label: UI.confirmNew.no, ic: 'back', tone: 'teal', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); } })));
+    const box = h('div', { class: 'card ask dlg' }, h('span', { class: 'pic big', html: labelTag('whose', 'L') }), h('p', { class: 'q' }, UI.confirmNew.ask), h('div', { class: 'two' },
+      fbtn({ name: 'confirm-no', label: UI.confirmNew.no, ic: 'back', tone: 'teal', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); } }),
+      holdBtn({ name: 'confirm-yes', label: UI.confirmNew.yes, ic: 'startover', tone: 'wine', size: 'sec', onDone: () => { app.felt.play('button'); ov.close(); store.reset(); app.session.rests = 0; app.session.pausedShown = false; app.go('title'); } })));
     const ov = app.overlay('confirm', box); app.say([['narrator', UI.confirmNew.ask]], { caption: false });
   };
   app.openGrownups = () => {

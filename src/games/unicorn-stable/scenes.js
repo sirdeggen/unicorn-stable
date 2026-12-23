@@ -10,7 +10,7 @@ const S = (v, cam, actors = []) => ({ view: V[v][0], tone: V[v][1], cam, actors 
 export const CARD_SCENES = {
   'c1-roof': S('ext', { x: -0.06, y: -0.1, z: 1.3 }, [P('audrey', 'think', [30, 100, 38], [32, 96, 28])]),
   'c1-door': S('ext', { x: 0, y: 0.04, z: 1.45 }, [P('mommy', 'lantern', [44, 98, 66], [44, 90, 52]), P('audrey', 'idle', [64, 98, 44], [66, 92, 36])]),
-  'c1-foal': S('int', { x: 0.04, y: 0, z: 1.1 }, [U('thimble', ['scared'], [76, 84, 46], [66, 70, 36], { flip: true }), P('mommy', 'idle', [26, 94, 48], [24, 86, 40]), P('audrey', 'idle', [44, 96, 34], [48, 88, 28])]),
+  'c1-foal': S('int', { x: 0.04, y: 0, z: 1.1 }, [U('thimble', ['scared', 'wet'], [76, 84, 46], [66, 70, 36], { flip: true }), P('mommy', 'idle', [26, 94, 48], [24, 86, 40]), P('audrey', 'idle', [44, 96, 34], [48, 88, 28])]),
   'c1-tag': S('int', { x: 0.08, y: 0.04, z: 1.35 }, [U('thimble', ['scared'], [62, 116, 92], [58, 108, 68], { flip: true })]),
   'c1-mia': S('ext', { x: 0, y: 0.04, z: 1.3 }, [P('mia', 'wave', [32, 94, 38], [30, 90, 30]), U('clover', ['excited'], [66, 90, 52], [66, 80, 38], { flip: true })]),
   'c1-corner': S('int', { x: 0, y: 0, z: 1 }, [U('thimble', ['scared'], [84, 80, 26], [72, 66, 20], { flip: true }), P('audrey', 'idle', [26, 94, 30], [30, 88, 26])]),
@@ -67,7 +67,7 @@ export function restScene(day) {
 export function applyScene(scene, def) {
   scene.camera(def.cam || {}, 0);
   // in portrait the floor of every place begins at about 76%: nobody stands higher up the wall
-  const grounded = (a) => (a.pos && a.pos.p && a.pos.p[1] < 76 ? { ...a, pos: { ...a.pos, p: [a.pos.p[0], 76, a.pos.p[2]] } } : a);
+  const grounded = (a) => (!a.free && a.pos && a.pos.p && a.pos.p[1] < 76 ? { ...a, pos: { ...a.pos, p: [a.pos.p[0], 76, a.pos.p[2]] } } : a);
   for (const a of (def.actors || []).map(grounded)) { if (a.t === 'u') scene.unicorn(a); else scene.person(a); }
   return scene;
 }
@@ -88,7 +88,7 @@ export function aboveCaption(def) {
  */
 export function boardLayout(def, type) {
   // the care tray takes the bottom of the screen: everyone stands on the floor above it
-  if (type === 'care') return { ...def, actors: def.actors.map((a) => ({ ...a, pos: { l: a.pos.l && [a.pos.l[0], Math.min(a.pos.l[1], 80), a.pos.l[2]], p: a.pos.p && [a.pos.p[0], Math.min(a.pos.p[1], 76), a.pos.p[2]] } })) };
+  if (type === 'care') return { ...def, actors: def.actors.map((a) => ({ ...a, pos: { l: a.pos.l && [a.pos.l[0], Math.min(a.pos.l[1], 80), a.pos.l[2]], p: a.pos.p && [a.pos.p[0], Math.min(a.pos.p[1], 66), a.pos.p[2]], free: true } })) };
   // bunting and braids hang over the middle and the bowls sit below it: Audrey on the left, the animal on the right
   if (type === 'bunting' || type === 'braid') { let seen = false; return { ...def, actors: def.actors.map((a) => (a.t === 'p' ? { ...a, pos: { l: [17, 95, 32], p: [20, 90, 24] } } : seen ? { ...a, pos: { l: [86, 94, 30], p: [80, 86, 24] } } : (seen = true, { ...a, pos: { l: [84, 94, 36], p: [78, 88, 27] } }))) }; }
   // the balances: the sacks and the scale take the middle, so Audrey stands at the left and the animals in a band at the right

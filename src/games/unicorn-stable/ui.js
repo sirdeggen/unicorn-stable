@@ -26,3 +26,20 @@ export function rbtn({ name, label = '', ic, tone = 'raspberry', size = 64, aria
   return b;
 }
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * A quiet button that needs a held press (about a second) before it does its work, with a thread that fills while she holds.
+ * For the one thing that cannot be undone. Space and Enter work too, held.
+ */
+export function holdBtn({ name, label, ic = null, tone = 'wine', size = 'sec', cls = '', ms = 1000, onDone }) {
+  const b = fbtn({ name, label, ic, tone, size, cls: `hold ${cls}` });
+  b.style.setProperty('--hold', `${ms}ms`);
+  let t = null;
+  const stop = () => { clearTimeout(t); t = null; b.classList.remove('holding'); };
+  const start = (e) => { if (t) return; e.preventDefault?.(); b.classList.add('holding'); t = setTimeout(() => { stop(); onDone(); }, ms); };
+  b.addEventListener('pointerdown', start);
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, stop);
+  b.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) start(e); });
+  b.addEventListener('keyup', stop); b.addEventListener('blur', stop);
+  return b;
+}

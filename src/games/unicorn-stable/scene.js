@@ -46,13 +46,13 @@ export function createScene(app, { view, tone = 1, camera = null }) {
   };
   const place = (a) => {
     const pos = app.layout.land ? a.pos.l : a.pos.p; if (!pos) { a.el.hidden = true; return; } a.el.hidden = false;
-    const [x, y, hh] = pos; const st = a.el.style; const fl = a.flip ? -1 : 1;
+    const [x, hh] = [pos[0], pos[2]]; const y = scene.feetMax && app.layout.W < 560 ? Math.min(pos[1], scene.feetMax) : pos[1]; const st = a.el.style; const fl = a.flip ? -1 : 1;
     st.left = `${x}%`; st.top = `${y}%`;
     if (a.kind === 'u') { const cap = (0.52 * app.layout.W) / (1.0667 * app.layout.H) * 100; st.height = `${Math.min(cap, a.id === 'thimble' ? hh * 0.84 : hh)}%`; st.transform = `translate(-50%,-92.7%) scaleX(${fl})`; }
     else { const m = personMetrics(a.who, a.pose); st.height = `${hh / m.vis}%`; st.transform = `translate(-50%,-${m.feet * 100}%) scaleX(${fl})`; }
   };
   const scene = {
-    el, geo: null, weather,
+    el, geo: null, weather, feetMax: 0,
     camera(c, ms) { cam = { x: 0, y: 0, z: 1, ...c }; applyCam(ms); },
     /** { id, facts, mood, pos: { l: [x, y, h], p: [x, y, h] }, flip, peek, shadow } placed by the hooves, h = box height in percent of the stage. */
     unicorn(o) {
