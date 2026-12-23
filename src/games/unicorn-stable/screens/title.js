@@ -47,7 +47,6 @@ export function openTitle(app) {
   btns.push(fbtn({ name: 'sewing', label: UI.title.sewing, ic: 'sewing', tone: 'raspberry', size: 'main', cls: 'b-sew', onPress: () => { app.felt.play('button'); app.go('sewing'); } }));
   btns.push(fbtn({ name: 'quilt', label: UI.title.quilt, ic: 'quilt', tone: 'teal', size: 'main', cls: 'b-quilt', onPress: () => { app.felt.play('button'); app.go('quiltview'); } }));
   const gu = rbtn({ name: 'grownups', label: UI.title.grownups, ic: 'grownups', tone: 'lilac', size: 64, aria: UI.title.grownups, onPress: () => { app.felt.play('button'); app.openGrownups(); }, cls: 'b-gu' });
-  let press = null; gu.addEventListener('pointerdown', () => { press = setTimeout(() => app.openGrownups(), 700); }); gu.addEventListener('pointerup', () => clearTimeout(press));
   el.append(...btns, gu);
   app.chrome.set({});
   const off = app.onResize(() => scene.layout()); scene.layout();

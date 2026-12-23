@@ -25,7 +25,7 @@ export function createPourView(host) {
   const levels = [];
   p.caps.forEach((cap, i) => {
     const pa = pail(cap, { color: p.caps.length === 3 ? (i === 0 ? { base: '#8A5A3A', deep: '#4A2E1A' } : COL[i]) : COL[i] }); const sizeCls = `cap${cap}`;
-    const wrap = target(`p:${i}`, `pailw ${sizeCls}`, { 'data-btn': `pail:${i}` });
+    const wrap = target(`p:${i}`, `pailw ${sizeCls}`);
     const pe = piece(`p:${i}`, pa.svg, 'pail', { label: `${cap} cup pail`, btn: `pailp:${i}` }); pe.style.setProperty('--hh', pa.hh);
     const water = h('i', { class: 'level' }); water.style.bottom = `${(20 / (pa.hh + 40)) * 100}%`; pe.append(water, h('span', { class: 'cap' }, `${cap}`)); levels.push(water);
     wrap.append(pe); pails[i] = { wrap, pe, water, cap, hh: pa.hh }; row.append(wrap);

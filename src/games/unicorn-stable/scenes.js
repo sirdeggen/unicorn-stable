@@ -58,8 +58,8 @@ export const endScene = (day) => boardScene(day, 3);
 /** The same place with the animals and people larger, standing lower middle, for the resting scene. */
 export function restScene(day) {
   const d = boardScene(day, 3);
-  const big = (pos) => (pos ? [pos[0], 86, Math.min(52, pos[2] * 1.35)] : pos);
-  return { ...d, actors: d.actors.map((a) => ({ ...a, pos: { l: big(a.pos.l), p: a.pos.p ? [a.pos.p[0], 74, Math.min(40, a.pos.p[2] * 1.25)] : a.pos.p } })) };
+  const big = (pos) => (pos ? [pos[0], 74, Math.min(40, pos[2] * 1.2)] : pos);
+  return { ...d, actors: d.actors.map((a) => ({ ...a, pos: { l: big(a.pos.l), p: a.pos.p ? [a.pos.p[0], 64, Math.min(32, a.pos.p[2] * 1.15)] : a.pos.p } })) };
 }
 
 /** Put a scene description onto a live scene. */

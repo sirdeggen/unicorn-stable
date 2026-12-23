@@ -7,10 +7,11 @@ Binding inputs: `sparkle-studio/docs/BIBLE.md` and the `unicorn-stable` entry in
 
 | File | What it is |
 |---|---|
-| `puzzles.mjs` | The 19 puzzles as exact data, with stored solutions. Move it to `src/games/unicorn-stable/puzzles/data.js` unchanged. |
-| `verify.mjs` | Reference rules and solvers. `node docs/design/verify.mjs` prints only `OK` lines. Port the functions into `src/` and test them (section 9). |
-| `lines.mjs` | Every word the game says or shows (story, puzzles, hints, interface, grown-ups). Move it to `src/games/unicorn-stable/lines.js`. |
-| `lines-check.mjs` | Checks 12 words a line, known speakers, text for every puzzle. |
+| `../../src/games/unicorn-stable/puzzles/data.js` | The 19 puzzles as exact data, with stored solutions (moved here from `puzzles.mjs`, unchanged). |
+| `verify.mjs` | Reference rules and solvers. `node docs/design/verify.mjs` prints only `OK` lines. The rules now live in `src/games/unicorn-stable/puzzles/*.js` and are tested there. |
+| `../../src/games/unicorn-stable/lines.js` | Every word the game says or shows (moved here from `lines.mjs`). |
+| `lines-check.mjs` | Checks 12 words a line, known speakers, text for every puzzle (also `test/lines.test.js`). |
+| `art-lab.html` | A page for looking at unicorns, people and places on their own (`?u=thimble,maple&s=1`, `?p=audrey,mommy&pose=idle,reach`, `?view=paddock&o=p`), served by `npm run dev`. |
 | `felt-lab.html` | A runnable proof of the felt, stitch, button and frame recipes (section 6). Open it in Chrome and WebKit. |
 | `build-doc.mjs` | Regenerates the marked blocks of this file from the data. Do not edit between the markers. |
 
@@ -1411,3 +1412,38 @@ Commit after each finished step (Bible rule: one real step, one commit, message 
 **Budget.** Total JS stays under 900 kB (the current build is about 200 kB with the voice engine); the game's own code is expected near 250 kB before gzip, the data (lines, puzzles) about 40 kB. No new runtime dependency. First paint is the flat title (no waiting on bakes).
 
 **Watch-outs.** (1) iPad Safari filters are slow: bake, never animate a filtered element. (2) `mix-blend-mode` over big layers is expensive on iPad: use it only on the grain overlay and the light layer, both one element each. (3) Home is the hub link: never tap it from tests. (4) Deleting a `REQUIRED` font path without updating `sw.js` breaks installs silently. (5) The apples puzzle has a deliberate limit of two weighings per try; it is the only place where an action is spent, and it refills for free. (6) Every spoken line may be cut off: never put a puzzle rule only in speech.
+
+
+---
+
+## 11. Build notes: what changed while building
+
+The design held. These are the places where building it showed a better way. Each is a real change, not a wish.
+
+**Art pipeline**
+* **No bake step.** `art/bake.js` was never written. A character is made of separate `<svg>` parts, each with the `felt` filter on its own group, so the browser rasterises a part once and then only moves the layer. Backdrops are four inline SVG layers with the cheaper `felt-lite` filter on their silhouettes. The gate runs in Chrome and in WebKit with these and the scene is drawn from the first frame (there is no flat-then-baked crossfade to wait for). This has not been timed on an iPad.
+* **Lettering on the title is inline SVG text** (Sniglet, with the satin pattern as its fill and a dashed stitched outline), not text baked through an `Image`, because a document loaded through `Image` cannot use the page's fonts.
+* **Ears and horn ride inside the head element**, so they follow the neck and add only their own turn. Rotating them as separate parts about their own pivots left them behind when the head lifted.
+* **Mane and tail are satin "sheets"** (a wavy ribbon along the crest), not leaf-shaped locks: it reads as hair.
+* Felt shapes are written as point lists and smoothed with a Catmull-Rom curve (`felt.js`), which is faster to author than path strings and can be tested without a DOM. Fibres standing off the edge come from the same points.
+
+**Layout**
+* The title's **Sewing room** and **Quilt** buttons moved up beside the roof so they never cover Audrey's face; in portrait the banner sits at 11 to 31% so Home does not cover its end. On a new game Thimble stands scared in the doorway, small, with the white of her eye showing, rather than being only eyes in the dark.
+* The text strip has three places: top (puzzles), bottom (story cards, choices, the board, sewing a square) and just above the buttons (the resting scene). The quilt line starts below Home.
+* The choice cards sit in the upper wall, not over Audrey. On day 1 the mending step shows the same two cards again; choosing to wait mends it.
+* The braid (`p3-growing`) is a triangle of five rows of beads, so every bead is a 64 px target; a 15-slot vertical braid would have been 36 px each.
+* The care tray, shelves and bowls keep clear of Undo, Start over and Next. Help moved under the two toggles; Back (sewing room, quilt, patch bench) takes Help's place there.
+* The grown-ups sheet has two pages (what it teaches; talk, do, credits), because the page guard stops touch scrolling and the text would not fit a phone.
+
+**Play**
+* Placed quilt patches turn on a tap (`data-tapturn` in `input/pick.js`); patches in the basket select for tap-tap as everywhere else.
+* In the heavy-apple puzzle a tap on an apple selects it like every other piece. Leaf markers are put on with a **Markers** switch (`data-btn=mark`).
+* **Hint for `s2-order`**: the first design (compare adjacent pairs of her row) made her row jump about. It is now selection by weighing: put wrong sacks back, find the lightest of the rest by comparing, lay it in the next free place (`order.next`, proved by `test/puzzles-scale.test.js`).
+* **The Next button** after a solved job appears after at most 1.6 s even while a longer celebration (the quilt folds) is still running.
+* A care puzzle's start state, hints and every refusal come from `puzzles/care.js`; the body reactions (`rig.js`) come from the same fact words, so the pose is always what the rules say.
+
+**Tests and gate**
+* `scripts/play.mjs` waits 450 ms between two presses of Next: `bindPress` ignores a second press inside 350 ms on purpose.
+* The save is written at once after every accepted move, so the reload in step 6 of the play script finds the same board.
+* The design-time scripts in `docs/design/` import the data and words from `src/` so there is one source of truth.
+* Commit trailer: `Co-Authored-By: Claude Sonnet 5.5`, from the session's attribution rule (the task text named Opus 5.6).
