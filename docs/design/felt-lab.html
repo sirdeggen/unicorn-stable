@@ -65,19 +65,22 @@ function quiltGround(g,x,y,w,h,base,cell=70){
 }
 // RECIPE 3: running stitch with shadow and highlight
 function running(g,d,color,width=3,dash=[7,5],opacity=1){
-  const gp=el('g',{opacity,filter:'url(#thread-shadow)'},g);
-  el('path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round','stroke-dasharray':dash.join(' ')},gp);
-  el('path',{d,fill:'none',stroke:'#fff','stroke-opacity':0.35,'stroke-width':width*0.3,'stroke-linecap':'round','stroke-dasharray':dash.join(' '),transform:'translate(-0.5,-0.6)'},gp);
+  // shadow = a second, offset, UNFILTERED stroke (a filter on a long thin group is very slow to bake)
+  const gp=el('g',{opacity},g); const dd=dash.join(' ');
+  el('path',{d,fill:'none',stroke:'#2a0f2e','stroke-opacity':0.4,'stroke-width':width,'stroke-linecap':'round','stroke-dasharray':dd,transform:'translate(0.8 1.2)'},gp);
+  el('path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round','stroke-dasharray':dd},gp);
+  el('path',{d,fill:'none',stroke:'#fff','stroke-opacity':0.35,'stroke-width':width*0.3,'stroke-linecap':'round','stroke-dasharray':dd,transform:'translate(-0.5,-0.6)'},gp);
   return gp;
 }
 // RECIPE 4: blanket stitch along any path: a base thread plus L-shaped stitches that stand off the edge.
 function blanket(g,pathEl,color,{gap=11,len=8,width=2.6,inward=true}={}){
-  const L=pathEl.getTotalLength(); const gp=el('g',{filter:'url(#thread-shadow)'},g); let dd='';
+  const L=pathEl.getTotalLength(); const gp=el('g',{},g); let dd='';
   for(let s=0;s<L;s+=gap){
     const p=pathEl.getPointAtLength(s), q=pathEl.getPointAtLength(Math.min(L,s+1)); let tx=q.x-p.x, ty=q.y-p.y; const n=Math.hypot(tx,ty)||1; tx/=n; ty/=n;
     const nx=ty*(inward?1:-1), ny=-tx*(inward?1:-1); const j=(rnd()-0.5)*1.2;
     dd+=`M${p.x-nx*1.5} ${p.y-ny*1.5} L${p.x+nx*(len+j)} ${p.y+ny*(len+j)}`;
   }
+  el('path',{d:dd,fill:'none',stroke:'#2a0f2e','stroke-opacity':0.4,'stroke-width':width,'stroke-linecap':'round',transform:'translate(0.8 1.2)'},gp);
   el('path',{d:dd,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round'},gp);
   const base=el('path',{d:pathEl.getAttribute('d'),fill:'none',stroke:color,'stroke-width':width*0.8,'stroke-linecap':'round',transform:pathEl.getAttribute('transform')||''},gp);
   el('path',{d:dd,fill:'none',stroke:'#fff','stroke-opacity':0.28,'stroke-width':0.8,'stroke-linecap':'round',transform:'translate(-0.5,-0.5)'},gp);
