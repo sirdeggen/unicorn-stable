@@ -31,7 +31,7 @@ Binding inputs: `sparkle-studio/docs/BIBLE.md` and the `unicorn-stable` entry in
 
 ## 0. The game in one paragraph
 
-Audrey is the new helper at a small stable. A shy unicorn foal called Thimble is left at the door in the rain. Over six days, each in its own place and weather, a different unicorn comes with different feelings and needs, and each day Audrey solves three or four jobs: reading a body, hanging a pattern, balancing a scale, sorting a tack room, finishing a quilt, sharing water. What she does makes Thimble trust her, one visible step at a time: from the far corner of the barn, to the doorway, to the meadow, to her hand. Each day is sewn into a quilt square, using the very patterns she made. The look is hand-sewn felt and embroidery on a quilted landscape. The virtue is responsibility and gentleness: slow hands, the right amount, telling the truth about a mistake, staying when it is frightening.
+Audrey is the new helper at a small stable. A shy young unicorn called Thimble is left at the door in the rain. Over six days, each in its own place and weather, a different unicorn comes with different feelings and needs, and each day Audrey solves three or four jobs: reading a body, hanging a pattern, balancing a scale, sorting a tack room, finishing a quilt, sharing water. What she does makes Thimble trust her, one visible step at a time: from the far corner of the barn, to the doorway, to the meadow, to her hand. Each day is sewn into a quilt square, using the very patterns she made. The look is hand-sewn felt and embroidery on a quilted landscape. The virtue is responsibility and gentleness: slow hands, the right amount, telling the truth about a mistake, staying when it is frightening.
 
 ---
 
@@ -146,14 +146,14 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 1. scene `c1-roof`
    - **Narrator**: It is evening, and rain taps the stable roof.
 2. scene `c1-door`
-   - **Mommy**: Audrey, come and see. A foal was left at our door.
+   - **Mommy**: Audrey, come and see. A young unicorn was left at our door.
 3. scene `c1-foal`
-   - **Narrator**: She is small and wet, and she is shaking.
+   - **Narrator**: She is wet through, and she is shaking.
    - **Mommy**: She is frightened. I think you should look after her.
 4. scene `c1-tag`
    - **Narrator**: A tag on her halter says Thimble.
 5. scene `c1-mia`
-   - **Mia**: I heard about the foal. This is Clover. She is bouncy.
+   - **Mia**: I heard about the new unicorn. This is Clover. She is bouncy.
 
 **Choice** (before the jobs, scene `c1-corner`)
 
@@ -180,17 +180,17 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 - `c1-hello` **Say hello**
   - says: Thimble is cold and scared. Help her, one step at a time.
   - when solved: Thimble is warm and dry. She is watching you.
-  - help: 1 "Look at her ears and her tail." / 2 "She wants to sniff your hand first." / 3 "Hand, then towel, then blanket. Try the hand."
+  - help: 1 "Look at her ears and her tail." / 2 "She wants to sniff your hand first." / 3 "Watch my hand. I will show you one step."
 - `c2-tells` **What she needs**
   - says: Watch her body. It tells you what she needs.
   - on entry: Later, a leak wets her blanket. She wakes cold, hungry and thirsty.
   - when solved: Thimble is asleep. Her ears are soft and low.
-  - help: 1 "Is she shivering? Is she looking at something?" / 2 "She shivers, her tummy grumbles, and she eyes the bucket." / 3 "Towel, apple, water, blanket. Then hum."
+  - help: 1 "Is she shivering? Is she looking at something?" / 2 "She shivers, her tummy grumbles, and she eyes the bucket." / 3 "Watch my hand. I will show you one step."
 - `c3-two` **Two at the door**
   - says: Clover is bouncing and Thimble is frightened. Who needs help first?
   - on entry: Clover shakes rain over sleeping Thimble. She wakes wet and hungry.
   - when solved: Both are calm now. Clover is clean and Thimble sleeps.
-  - help: 1 "Watch Thimble when Clover bounces." / 2 "Calm the bouncy one first. A run will help." / 3 "Run with Clover. Then care for Thimble."
+  - help: 1 "Watch Thimble when Clover bounces." / 2 "Calm the bouncy one first. A run will help." / 3 "Watch my hand. I will show you one step."
 
 #### Day 2: Ribbon Morning
 
@@ -235,20 +235,20 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 - `p1-over-under` **Ribbons on the fence**
   - says: Find the group that repeats. / Hang the flags to keep it going.
   - when solved: The pattern keeps going. Thimble watches every flag.
-  - help: 1 "Say the colours out loud, one by one." / 2 "Find where the group starts again." / 3 "Watch the glow. It shows the next flag."
+  - help: 1 "Say the colours out loud, one by one." / 2 "Find where the group starts again." / 3 "Watch my hand. I will show you one step."
 - `p2-three-colours` **Three colours**
   - says: This group has three colours. Four flags are missing.
   - when solved: Raspberry, teal, marigold, again and again.
-  - help: 1 "Look for the group of three." / 2 "Look at both sides of the hole." / 3 "Watch the glow. It shows the missing flag."
+  - help: 1 "Look for the group of three." / 2 "Look at both sides of the hole." / 3 "Watch my hand. I will show you one step."
 - `p3-growing` **Thimble's braid**
   - says: This pattern grows. Each group is one longer.
   - on entry: Thimble steps to the door. She lets you touch her mane.
   - when solved: Thimble lets you tie the last bead. She does not pull away.
-  - help: 1 "Count the beads in each group." / 2 "One, two, three, four. The next group has five." / 3 "One teal, then four raspberry. Watch the glow."
+  - help: 1 "Count the beads in each group." / 2 "One, two, three, four. The next group has five." / 3 "Watch my hand. I will show you one step."
 - `p4-ways` **Many ways**
   - says: Use all nine flags. Make a pattern that repeats.
   - when solved: That works. There are other ways. Do you want to find them?
-  - help: 1 "You have five raspberry and four teal." / 2 "Try raspberry, teal. Then try two of each." / 3 "Watch the glow. It shows one way."
+  - help: 1 "You have five raspberry and four teal." / 2 "Try raspberry, teal. Then try two of each." / 3 "Watch my hand. I will show you one step."
   - more: There is another way. Look again?
   - all: You found every way. Three patterns from the same flags.
 
@@ -263,7 +263,7 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 2. scene `c3-hugh`
    - **Hugh**: This is Biscuit. She is always hungry.
 3. scene `c3-bin`
-   - **Mommy**: Each unicorn needs a different amount. A foal needs little.
+   - **Mommy**: Each unicorn needs a different amount. A young one needs little.
 4. scene `c3-scale`
    - **Narrator**: A scale is level when both pans weigh the same.
 
@@ -297,11 +297,11 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 - `s2-order` **Sacks in a row**
   - says: Put the four sacks in a row, lightest first. / Mommy will load the heaviest at the bottom.
   - when solved: Lightest to heaviest. The lightest sack is Thimble's.
-  - help: 1 "Put two sacks on the scale. The low pan is heavier." / 2 "Find the lightest one first." / 3 "Watch the glow. It shows two sacks to compare."
+  - help: 1 "Put two sacks on the scale. The low pan is heavier." / 2 "Find the lightest one first." / 3 "Watch my hand. I will show you one step."
 - `s3-three-sacks` **Three sacks**
   - says: Weigh each sack with the three and five weights. / Then give it to the unicorn who needs it.
   - when solved: Each unicorn gets what she needs. Thimble one, Clover four, Biscuit seven.
-  - help: 1 "Weights can go on both pans." / 2 "Put the sack and a weight on one side." / 3 "Watch the glow. It shows where a weight goes."
+  - help: 1 "Weights can go on both pans." / 2 "Put the sack and a weight on one side." / 3 "Watch my hand. I will show you one step."
   - weighed: Level. That sack holds one scoop. / Level. That sack holds four scoops. / Level. That sack holds seven scoops.
   - early: Weigh it first, so we know.
 
@@ -346,15 +346,15 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 - `t1-tidy-four` **Brushes and ribbons**
   - says: Each cubby has two labels. Put each thing in its cubby.
   - when solved: Everything is in its place.
-  - help: 1 "Look at the colour and at the picture." / 2 "This cubby is Clover's, and holds brushes." / 3 "Watch the glow. It shows a thing and its cubby."
+  - help: 1 "Look at the colour and at the picture." / 2 "This cubby is Clover's, and holds brushes." / 3 "Watch my hand. I will show you one step."
 - `t2-hidden-label` **The covered label**
   - says: One label is covered. Work out what belongs in that row.
   - when solved: Ribbons! The cover lifts. Everything is in its place.
-  - help: 1 "What do the things already in that row share?" / 2 "Both are ribbons. What is the missing label?" / 3 "Watch the glow. It shows a thing and its cubby."
+  - help: 1 "What do the things already in that row share?" / 2 "Both are ribbons. What is the missing label?" / 3 "Watch my hand. I will show you one step."
 - `t3-make-labels` **Two ways to sort**
   - says: Choose two labels so each cubby holds one thing.
   - when solved: That works. There are other ways too.
-  - help: 1 "Every thing has three facts: whose, what, and its stitch." / 2 "Try whose and what. Then try other pairs." / 3 "Watch the glow. It shows a label to place."
+  - help: 1 "Every thing has three facts: whose, what, and its stitch." / 2 "Try whose and what. Then try other pairs." / 3 "Watch my hand. I will show you one step."
   - more: Another pair works too. Want to find it?
 
 #### Day 5: The Storm Night
@@ -400,15 +400,15 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 - `q1-fold-in-half` **Thimble's quilt**
   - says: Make the right side match the left, like a mirror.
   - when solved: Fold it. Every patch meets its twin.
-  - help: 1 "Fold the quilt. See which patches do not meet." / 2 "Each patch on the right needs its twin from the left." / 3 "Watch the glow. It shows a patch and its place."
+  - help: 1 "Fold the quilt. See which patches do not meet." / 2 "Each patch on the right needs its twin from the left." / 3 "Watch my hand. I will show you one step."
 - `q2-two-folds` **Two folds**
   - says: Now fold two ways. Turn each triangle patch to fit.
   - when solved: Folded either way, the quilt matches.
-  - help: 1 "Fold across, then fold down." / 2 "Turn a triangle patch until its colours meet its twin." / 3 "Watch the glow. It shows a patch and its turn."
+  - help: 1 "Fold across, then fold down." / 2 "Turn a triangle patch until its colours meet its twin." / 3 "Watch my hand. I will show you one step."
 - `q3-fold-or-turn` **Fold or turn**
   - says: Finish the quilt so a fold or a half turn matches.
   - when solved: A fold and a turn are different. Both are symmetry.
-  - help: 1 "Try folding along the line. Try turning it halfway." / 2 "Pick one: mirror the top, or turn it upside down." / 3 "Watch the glow. It shows a patch and its turn."
+  - help: 1 "Try folding along the line. Try turning it halfway." / 2 "Pick one: mirror the top, or turn it upside down." / 3 "Watch my hand. I will show you one step."
   - more: The other finish works too. Want to find it?
 
 #### Day 6: Meadow Day
@@ -449,7 +449,7 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
   - says: One apple is heavier. Find it using the scale only twice.
   - when solved: That one! Thimble takes it from your hand, gently.
   - help: 1 "Nine apples. Three things can happen: left, right, level." / 2 "Put three against three. The tilt tells you a lot." / 3 "Weigh three against three. Then one against one."
-  - rest: The scale needs a rest. The apples are mixed up again.
+  - rest: The scale needs a rest. Try again with fresh weighings.
   - unsure: Thimble only takes an apple you are sure of.
 - `r3-share-the-barrel` **Share the barrel**
   - says: Thimble and Maple each need four cups. Pour, but never spill.
@@ -548,8 +548,8 @@ The Help button (a felt thimble, 84 px, top-right under the sound toggle) is on 
 
 ### 3.6 Undo, start over, and reloading
 
-* **Undo** (84 px, bottom-left of the board) steps back one placement, 50 deep, in every puzzle. In care, undo restores the facts and the pose. In pour, it restores the amounts.
-* **Start over** (a smaller felt button, 64 px, next to Undo) returns the puzzle to its first state after a small confirm card with a picture and a spoken line ("Start over? Your pieces go back to the start.") with two equal buttons.
+* **Undo** (64 px, in the left column under Home; bottom-left on a phone) steps back one placement, 50 deep, in every puzzle. In care, undo restores the facts and the pose. In pour, it restores the amounts.
+* **Start over** (a smaller felt button, 64 px, under Undo) returns the puzzle to its first state after a small confirm card with a picture and a spoken line ("Start over? Your pieces go back to the start.") with two equal buttons.
 * Every accepted action writes `puzzle.snap` (section 8). On reload, **Continue** restores the same puzzle with the same pieces and the same unicorn pose (settled, not animated).
 * A solved puzzle is recorded (`story.done[id] += 1`) before any animation, so closing the tab during the glad moment loses nothing.
 
@@ -1469,3 +1469,24 @@ Two critics played the finished game. Every finding was reproduced first; these 
 **Harder where it was too easy.** `p2-three-colours` has four holes needing all three colours, `p3-growing` needs one teal and four raspberry, `s1-level` is eight scoops from [1, 2, 3, 5].
 
 **Not done, on purpose.** The gate has no 390 x 844 cell and cannot be edited; the covered-button check in `play.mjs` and the 390 playthroughs by hand stand in for it.
+
+
+## 13. Review round 2: what changed and why
+
+Two more critics played the finished game; the findings were reproduced first.
+
+**Continue never gets stuck.** The sewing room and the quilt view no longer write `story.where`; `resumeTarget` has no room case. Continue always means the story (the resting scene, the board, the puzzle in progress), whatever room she visited. A save made by the old code with `where.screen` set to `sewing` or `quilt` falls through to the story position. A reload after choosing but before pressing Next goes to the board, not to card one.
+
+**Help is honest.** `s1-level`'s Help started its best-score search at -1 and threw when a sack was on the left pan; it starts at minus infinity now and every one of the 81 pan assignments is tested. The second hint of a care puzzle names the card the next step needs, taken from the board (`CARE_TRY`); the third hint always says "Watch my hand. I will show you one step." because that is what happens.
+
+**Chrome.** Undo and Start over live in the left column under Home (the right column is Help), so nothing stands on Audrey's feet. On a phone they stay in the bottom-left row and `scene.feetMax` keeps every figure above that row; care puzzles stand higher on a phone so the tray does not hide the animal.
+
+**Boards and people.** The balance boards keep Audrey at the left and the animals in a band at the right (`boardLayout`); the order slots sit on a plank. The free-labels board puts its tags above and the things on a plank in two tidy columns. The care tray is one row in landscape. The pour boards were redrawn: felt buckets with a wire handle and a large stitched number tag, taller for more cups, on a plank; a trough on legs between two animals who stand on the grass and bend to drink when the water is shared (`drink` mood). Hands have four fingers and a thumb, grown-ups are slimmer with a shorter reach, there is a bending-to-talk pose (`tell`), unicorn legs taper to a cannon bone with a hock or knee and a fetlock, and the ribbon is a spool with a swallow-tail ribbon so it cannot be read as a mug.
+
+**Places.** `art/decor.js` adds quiet life to the open sky and walls: fluttering bunting, a weathervane, birds crossing, tools on a peg rail, a swinging lantern. They are in the far layer, stop under reduced motion, and the bunting is left out where the puzzle is hanging bunting. The squares on the clothesline sway.
+
+**Title, job board, dialogs.** Thimble is large in the doorway with her hooves above the buttons, the two rooms sit in the sky corners, and the butterflies keep above the faces. The job board is as wide as its cards (one row on a tablet, two by two on a phone). Dialogs are felt patches on a stitched raspberry backing with a ribbon and Thimble's portrait; New game puts "Keep my story" first and big, and "Hold to start again" needs a held press (about one second). The grown-ups note has stitched flowers for bullets.
+
+**Smaller things.** The heavy apple is random each time and a rest leaves the apples on the pans. The free-square thread is a running stitch and cream stays cream. The back icon points back. Tapping an animal on the resting scene says one line, and Audrey waves. Thimble is a young unicorn who arrives wet through (her first night's apple and water are for a weaned young one, not a nursing foal).
+
+**Not done, on purpose.** There is no lying-down pose for the unicorns. The first-ever demo still plays the first step for her after eight quiet seconds, as designed; its text is now true. On a 390 px phone the tall cubby and quilt boards still sit partly over the animals' backs.
