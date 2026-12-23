@@ -51,9 +51,9 @@ export function freeSquare(sq, { size = 200 } = {}) {
     else if (it.t === 'button') out += button(x, y, 8 * it.s * 1.3, c.base, { holes: it.h === 4 ? 4 : 2 });
     else if (it.t === 'sequin') out += sequin(x, y, 6 * it.s * 1.2, c.base);
     else if (it.t === 'thread' && it.pts.length > 1) {
-      // a continuous round thread with a soft shadow beneath and a lighter strand along the top, so it reads as wool, not dashes
-      const d = `M${it.pts.map(([a, b]) => `${(a * 200).toFixed(1)} ${(b * 200).toFixed(1)}`).join('L')}`; const col = c.base === C.cream.base ? '#7A2F66' : c.base;
-      out += `<path d="${d}" fill="none" stroke="rgba(42,15,46,.35)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 2)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.8 -1)"/>`;
+      // a running stitch: dashes of round thread along her line, each with a soft shadow, over a faint guide line; cream stays cream and gets a darker underlay so it shows on any cloth
+      const d = `M${it.pts.map(([a, b]) => `${(a * 200).toFixed(1)} ${(b * 200).toFixed(1)}`).join('L')}`; const cream = c.base === C.cream.base; const under = cream ? 'rgba(122,47,102,.55)' : 'rgba(42,15,46,.35)';
+      out += `<path d="${d}" fill="none" stroke="${under}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="${d}" fill="none" stroke="${under}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6.5" transform="translate(1 2)"/><path d="${d}" fill="none" stroke="${c.base}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6.5"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6.5" transform="translate(-.8 -1.2)"/>`;
     }
   }
   return `<svg viewBox="-6 -6 212 212" class="sq free" width="${size}" height="${size}" role="img" aria-label="A square she stitched">${out}</svg>`;

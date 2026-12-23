@@ -10,7 +10,7 @@ export function candidates(n, log) {
 export const verdict = (heavy, L, R) => (L.includes(heavy) ? '>' : R.includes(heavy) ? '<' : '=');
 
 export const apples = {
-  start(p, heavy = p.heavy) { return { heavy, left: [], right: [], log: [], spools: p.weighingsPerTry, markers: {}, tries: 0 }; },
+  start(p, heavy = Math.floor(Math.random() * p.count)) { return { heavy, left: [], right: [], log: [], spools: p.weighingsPerTry, markers: {}, tries: 0 }; },
   /** { apple, to: 'left'|'right'|'basket' } | { weigh: true } | { mark: idx } | { give: idx } */
   apply(p, st, a) {
     if (a.weigh) {
@@ -36,8 +36,8 @@ export const apples = {
     if (left.length > MAX_PAN || right.length > MAX_PAN) return { state: st, result: 'notyet:full' };
     return { state: { ...st, left, right }, result: 'done' };
   },
-  /** After two weighings and still not sure: a new heavy apple, a clean log, new spools. */
-  rest(p, st, heavy) { return { ...apples.start(p, heavy), tries: st.tries + 1 }; },
+  /** After two weighings and still not sure: a new heavy apple, a clean log, new spools; the apples stay on the pans where she put them. */
+  rest(p, st, heavy) { return { ...apples.start(p, heavy), left: st.left, right: st.right, tries: st.tries + 1 }; },
   needsRest: (p, st) => st.spools === 0 && candidates(p.count, st.log).length !== 1,
   sure: (p, st) => candidates(p.count, st.log).length === 1,
   isSolved: () => false, // solved only by giving the certain apple (the host records it)
