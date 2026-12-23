@@ -195,7 +195,9 @@
 
 /* bunting and the braid */
 .pattern .ropes { position: absolute; left: 0; right: 0; top: 25%; display: flex; flex-direction: column; align-items: center; gap: 10px; --sw: clamp(64px, calc((var(--W) - 260px) / 12), 96px); padding: 0 110px; }
-.stage.narrow .pattern .ropes { top: 32%; padding: 0 4px; --sw: 64px; }
+.stage.narrow .pattern .ropes { top: 31%; padding: 0 4px; --sw: 64px; }
+.stage.narrow .braid .ropes { gap: 0; top: 29%; }
+.stage.narrow .braid .slot { height: var(--sw); }
 .rope { display: flex; flex-wrap: wrap; justify-content: center; width: 96%; max-width: 1100px; }
 .stage.port .rope { width: calc(var(--sw) * 6 + 4px); }
 .bunting .ropes { transition: transform 1.3s ease-in-out; }
@@ -332,6 +334,7 @@
 .qcell.differ .piece { outline: 3px dashed #FFF1DA; outline-offset: -3px; }
 .ghosts { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
 .ghost { position: absolute; opacity: .72; transition: transform 700ms ease-in-out; padding: 2px; }
+.qbtns { pointer-events: none; } .qbtns > * { pointer-events: auto; }
 .qbtns { position: absolute; left: 70%; right: 2%; top: 31%; display: flex; flex-direction: column; gap: 14px; align-items: center; z-index: 4; }
 .stage.port .qbtns, .stage.narrow .qbtns { left: 0; right: 0; flex-direction: row; justify-content: center; top: calc(15% + var(--rows) * var(--qc) + 40px); flex-wrap: wrap; }
 .stage.narrow .qbtns { top: calc(31% + var(--rows) * var(--qc) + 30px); }
@@ -491,7 +494,9 @@
 .stage.narrow .cubbies.free .rail .piece { width: 64px; height: 52px; margin: 0 -8px; }
 .stage.narrow .quilt { --qc: min(62px, calc((var(--W) - 56px) / var(--cols))); }
 .stage.narrow .qbasket .piece { width: 64px; height: 64px; }
-.stage.narrow .qbtns .b-fold { height: 64px; font-size: 19px; padding: 0 16px; }
+.stage.narrow .qbtns .b-fold { height: 64px; font-size: 18px; padding: 0 14px; }
+.stage.narrow .qbtns .b-fold .ico { display: none; }
+.stage.narrow .qbtns { gap: 8px; }
 .stage.narrow .qbasket { gap: 0; } .stage.narrow .qbasket .piece { margin: 0 -8px; }
 .stage.narrow .pour .well, .stage.narrow .pour .flowers { bottom: auto; top: 40%; width: 80px; height: 96px; }
 .stage.narrow .apples .shelf.basket { gap: 0; } .stage.narrow .apples .shelf .piece { margin: 0 -9px; }
