@@ -299,7 +299,7 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
   - when solved: Lightest to heaviest. The lightest sack is Thimble's.
   - help: 1 "Put two sacks on the scale. The low pan is heavier." / 2 "Find the lightest one first." / 3 "Watch the glow. It shows two sacks to compare."
 - `s3-three-sacks` **Three sacks**
-  - says: Weigh each sack with the three and five weights. / Then give each sack to the unicorn who needs it.
+  - says: Weigh each sack with the three and five weights. / Then give it to the unicorn who needs it.
   - when solved: Each unicorn gets what she needs. Thimble one, Clover four, Biscuit seven.
   - help: 1 "Weights can go on both pans." / 2 "Put the sack and a weight on one side." / 3 "Watch the glow. It shows where a weight goes."
   - weighed: Level. That sack holds one scoop. / Level. That sack holds four scoops. / Level. That sack holds seven scoops.
@@ -578,7 +578,7 @@ Nineteen puzzles in six days. Difficulty 1 (a 4-year-old can) to 10 (an adult st
 
 ```
 unicorns: {"thimble":["scared","wet"]}
-cards: ["hand","towel","blanket"]
+cards: ["hand","towel","apple","blanket","hum"]
 goal: [["thimble","warm"],["thimble","!wet"]]
 solution: [["hand","thimble"],["towel","thimble"],["blanket","thimble"]]
 ```
@@ -805,10 +805,10 @@ solution: [["pour",0,1],["pour",1,2],["pour",2,0],["pour",1,2],["pour",0,1],["po
 **What `node docs/design/verify.mjs` prints** (every line is a proof; q3 lines show the frozen grids):
 
 ```
-OK   c1-hello: 7 states, shortest 3 steps, 1 shortest orders, no dead ends
+OK   c1-hello: 9 states, shortest 3 steps, 1 shortest orders, no dead ends
 OK   c2-tells: 26 states, shortest 5 steps, 12 shortest orders, no dead ends
 OK   c3-two: 29 states, shortest 6 steps, 15 shortest orders, no dead ends
-OK   c1-hello: hint ladder has a next step from all 7 reachable states
+OK   c1-hello: hint ladder has a next step from all 9 reachable states
 OK   c2-tells: hint ladder has a next step from all 26 reachable states
 OK   c3-two: hint ladder has a next step from all 29 reachable states
 OK   p1-p3 answers are the repeating or growing rule and agree with the given flags
