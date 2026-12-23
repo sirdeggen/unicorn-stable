@@ -42,6 +42,18 @@
 .grain { position: absolute; inset: 0; pointer-events: none; background-image: var(--grain); background-size: 256px; mix-blend-mode: soft-light; opacity: .8; }
 .flash { position: absolute; inset: 0; background: #FFF6D0; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .flash.on { opacity: .5; transition: none; }
+/* quiet life in the open parts of a place (art/decor.js) */
+.dc-flag { animation: dcflag 3.6s ease-in-out infinite alternate; }
+.dc-vane { animation: dcvane 7s ease-in-out infinite alternate; }
+.dc-lantern { animation: dcswing 6s ease-in-out infinite alternate; }
+.dc-bird { animation: dcfly var(--dur, 90s) linear infinite; }
+.dc-wing { animation: dcflap .9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes dcflag { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes dcvane { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }
+@keyframes dcswing { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+@keyframes dcfly { from { transform: translateX(-120px); } to { transform: translateX(calc(var(--w, 1600px) + 120px)); } }
+@keyframes dcflap { from { transform: scaleY(1); } to { transform: scaleY(-.5); } }
+@media (prefers-reduced-motion: reduce) { .dc-flag, .dc-vane, .dc-lantern, .dc-bird, .dc-wing { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .pb, .person .tail, .up-zzz .z, .final .seam::before, .final .seam::after, .choice .ccard { animation: none; } .choice .ccard { transform: none !important; } .layer { transition-duration: 0ms !important; } }
 
 /* ---- felt buttons: a stadium or a disc of felt with a stitched ring, a soft shadow and a grain of wool */
