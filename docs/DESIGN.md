@@ -834,6 +834,32 @@ Notation: a patch `RRLL` is `[n, e, s, w]`, the colours of its four triangles cl
 
 <!-- END:puzzles -->
 
+### 4.0 For whom, and what changes in the world
+
+Every puzzle is somebody's need, and its result stays in the scene. Thimble's trust rises from the data too: she starts `scared` in `c1-hello`, `wary` in the two care puzzles after it.
+
+| Puzzle | For | What visibly changes when it is solved |
+|---|---|---|
+| `c1-hello` | Thimble | The shivering stops, the blanket is on, her head turns to you; she is no longer pressed to the wall |
+| `c2-tells` | Thimble | The apple basket is empty, the bucket is dry, she falls asleep; the lantern dims one step |
+| `c3-two` | Clover and Thimble | Clover's mud scraps fall off and she stands clean; Thimble sleeps; the barn is quiet |
+| `p1-over-under` | Thimble and Clover (welcome) | Two lines of bunting hang along the paddock fence for the rest of the day |
+| `p2-three-colours` | Clover | The ribbons are tied in her mane and tail in the same three colours |
+| `p3-growing` | Thimble | The braid hangs in her mane, tied by you; she holds still |
+| `p4-ways` | Thimble | The pattern she found hangs over the barn door (and is kept for her quilt square) |
+| `s1-level` | Biscuit | Her bucket holds seven scoops; she eats; her tummy is round and content |
+| `s2-order` | Thimble (the lightest sack) and Mommy's cart | The sacks ride in the cart in her order; Thimble's is on top |
+| `s3-three-sacks` | Thimble 1, Clover 4, Biscuit 7 | Each bucket fills to its mark |
+| `t1-tidy-four` | Thimble and Clover | Their brushes and ribbons hang in their own cubbies |
+| `t2-hidden-label` | Thimble, Clover, Biscuit | The cover lifts to show the ribbon label; everything is in place |
+| `t3-make-labels` | Maple | Her whole tack room is sorted the way she chose; Maple's nose appears over the wall |
+| `q1-fold-in-half` | Thimble | The first third of the new storm quilt is sewn |
+| `q2-two-folds` | Thimble | The second part of the quilt is sewn |
+| `q3-fold-or-turn` | Thimble and Maple | The finished quilt goes onto Thimble's back; Maple stands close |
+| `r1-five-and-three` | Thimble | Four cups in the trough; she drinks |
+| `r2-heavy-apple` | Thimble | She takes the apple from your hand |
+| `r3-share-the-barrel` | Thimble and Maple | Four cups each; they drink side by side |
+
 ### 4.1 How each type looks and plays
 
 Sizes in CSS px at 1024 x 768; scale with the layout rules in 6.6. Every board sits on the day's backdrop (section 6.6), never on a plain panel.
@@ -959,7 +985,8 @@ Get them with `npm pack @fontsource/sniglet @fontsource/andika` in a temp folder
 **The bake** (`art/bake.js`): `bake(svgString, { w, h, scale })` builds a `Blob` of `image/svg+xml` (with the filter defs inside), loads it in an `Image`, `await img.decode()`, draws it into a `<canvas>` of `w*scale x h*scale`, and returns the canvas. Rules:
 
 * **Scale** is `min(devicePixelRatio, 2)`, and 1.5 for any bake wider than 1400 px; backdrops are baked at scale 1 and upsampled by the browser (low frequency) while grain stays crisp because it is the overlay tile.
-* **Cost measured** (felt-lab, the whole standing unicorn, 560 x 500): Chrome 6 ms, desktop WebKit 94 ms at scale 1 and 205 ms at scale 2. An iPad is slower by a factor of 3 to 5, so assume 300 to 1000 ms per character at scale 2: **never bake on the main path of a tap**.
+* **Cost measured** in desktop Chrome and WebKit (scripts in `sparkle-studio/qa/tmp/unicorn-stable/bake*.mjs`, not committed): the whole standing unicorn (560 x 500, about 40 filtered pieces): Chrome 6 ms, WebKit 94 ms at scale 1 and 205 ms at scale 2. The whole felt-lab sheet (1600 x 1000) took **2.1 s in WebKit at scale 1 and 8.4 s at scale 2**, almost all of it from about 80 diagonal stitch groups that each carried a drop-shadow filter over a huge bounding box. Re-measured without that mistake: a 1600 x 1000 quilted ground of 840 gradient diamonds 11 ms, twelve big felt shapes with the `felt-lite` filter 2 ms, both together 6 ms. **A filter costs by the area of its box, so: never put a filter on a long thin group (a seam, a rope, a rain streak). Draw thread shadows as a second, offset, unfiltered stroke.** An iPad is slower by a factor of 3 to 5: assume 300 to 1000 ms per character at scale 2, and **never bake on the main path of a tap**.
+* **Backdrops** use `felt-lite` (the wobble and fray displacement only, no grain: the overlay tile gives the grain) on the 6 to 12 big silhouette shapes of a set (hills, barn, door, fence, bins) and no filter on the quilted ground (flat shapes, gradients and unfiltered stitches).
 * **Queue**: one bake at a time (`await` in a single promise chain), characters first, then the set, then the next scene's set in idle time (`requestIdleCallback` with a 500 ms fallback timeout).
 * **Cache**: a `Map` keyed by `` `${asset}@${scale}:${paletteKey}` `` for the session. Unicorn parts are keyed by part and coat colours, so Plum changing a mane colour re-bakes only the mane. No `localStorage` of bitmaps.
 * **Progressive**: every baked layer first appears as its *flat* version (the same SVG without the `felt` filter, inline, instant), then crossfades to the baked version in 250 ms. So the first frame is already a finished drawing, both the 1.2 s gate screenshot and a slow iPad look good.
@@ -972,7 +999,7 @@ Get them with `npm pack @fontsource/sniglet @fontsource/andika` in a temp folder
 1. **Felt** (filter `felt`, bake only): hand-cut wobble `feTurbulence fractalNoise baseFrequency 0.035 numOctaves 2 seed 7` + `feDisplacementMap scale 5`; fibre fray `baseFrequency 0.7 numOctaves 2 seed 3` + `feDisplacementMap scale 2.6`; wool grain `baseFrequency "0.9 0.55" numOctaves 3 seed 11`, as a dark layer (`feColorMatrix` alpha = `0.9 R - 0.4`, colour `#1F0A29`) and a light layer (alpha = `0.9 G - 0.4`, colour `#FFFAF2`), each composited `in` the frayed shape and merged over it. Vary the seeds per piece (`seed = hash(pieceId) % 60`) so no two pieces match.
 2. **Lift shadow** (bake): `feDropShadow dx 2.5 dy 4 stdDeviation 3.2 color #240A2B opacity 0.5`. Light is up-left on every scene except days 4 and 6 (flip dx with the light table 6.1).
 3. **Quilted ground**: base `#7A2F66`; diamonds (cell 70 px) each with a radial gradient puff (white 0.22 at 38% 32% to night plum 0.28 at the edge); running-stitch seams along both diagonals in `#E9B6D6`, width 2.2, dash `7 6`, opacity 0.55; grain over all. For scenes, the ground colour follows the day palette and the stitch colour is the tint of it.
-4. **Running stitch** (`running(path, colour, width, dash)`): the path stroked with round caps and the dash, a drop shadow (`dx 0.8 dy 1.2 blur 0.7 opacity 0.45`), a white highlight stroke at 0.3 x width offset (-0.5, -0.6) at 0.35 opacity.
+4. **Running stitch** (`running(path, colour, width, dash)`): the path stroked with round caps and the dash; the shadow is a **second unfiltered stroke** of the same path offset (+0.8, +1.2) in night plum at 0.4 (the lab used `feDropShadow` per group, which is what made its full-sheet bake slow; do not copy that line); a white highlight stroke at 0.3 x width offset (-0.5, -0.6) at 0.35 opacity.
 5. **Blanket stitch** (`blanket(pathEl, colour, { gap, len, width, inward })`): along the path, every `gap` px a short L (length `len`, +-0.6 random) perpendicular to the edge; a base thread along the path; shadow and a thin highlight as above. Used on every felt edge that matters: buttons (gap 11, len 6, width 2.4), appliqué (gap 9, len 5, width 2), pennants (gap 12, len 8), patch squares (gap 10, len 7).
 6. **Satin stitch** (`satin(path, threadId)`): fill with a pattern of 2.6 px slanted lines (light 1.2 px, mid, dark 0.5 px) at the stitch angle (`rotate(62)` for manes, `rotate(-70)` for horns, `rotate(80)` for tails), a 1.2 px darker edge, and a `sheen` gradient (white 38% in a band, plum 18% at the far side) at `soft-light`. Three threads: `satin-R` raspberry, `satin-M` marigold, `satin-L` lilac. Mane locks are 3 to 5 overlapping satin shapes, each with its own angle (+-12 degrees).
 7. **Button**: disc, an inner rim (stroke black at 0.18, width 14% of r), a radial highlight, two holes `#241028` (or four) and a cross of cream thread. **Sequin**: disc + radial highlight + a centre hole at 22% of r. **French knot**: disc + a white 35% highlight dot.
@@ -1120,6 +1147,8 @@ Layers back to front: sky, far hills (quilted, 0.2 parallax), mid set (0.5), nea
 * **Frames**: the quilting frame and hoop are felt-wrapped wood drawn as a darker plum band with blanket stitches, never a box.
 * **Focus** (keyboard): a dashed marigold running-stitch ring, 4 px.
 * **Disabled**: 55% opacity and no stitch highlight; never red.
+* **Accessible names**: every control's accessible name is its visible word, or an `aria-label` for icon-only ones; the text strip is `aria-live="polite"`; colour is never the only cue (shape, pose, motion, position carry the same information).
+* **No ellipsis, no clipping**: text is never cut with `text-overflow`; a strip grows to three lines if a line needs it. Test the longest line of the game (74 characters) in every holder at every viewport.
 * **No two labels touch** and none is cut by an edge: measure `scrollWidth <= clientWidth` for every label at 1024 x 768, 768 x 1024, 1366 x 1024, 744 x 1133 and 390 x 844 in the layout test and give the button more room before shrinking type.
 
 ### 6.9 Motion
@@ -1372,5 +1401,7 @@ Commit after each finished step (Bible rule: one real step, one commit, message 
 11. **Finish** (6): icons and manifest, README, `play.mjs`, the full gate, the layout measurement round, a final read of every line in every viewport, dead code removal.
 
 **Gate notes for the builder**: `play.mjs` must pass in Chrome and WebKit at 1024 x 768 and 768 x 1024; the saves test writes `{"v":99,...}` and the `chapter: "zz"` payload under every `sparkle-` string literal in `src/games/unicorn-stable/` (including any other `sparkle-...` string you add; avoid adding new ones); the late-stylesheet check compares element sizes at 2.6 s (section 6.3); the offline check needs every `REQUIRED` path in `dist`; the gate checks COEP headers and external requests, so no CDN, no font service. Do not edit the gate; if it is wrong, say so in the result.
+
+**Budget.** Total JS stays under 900 kB (the current build is about 200 kB with the voice engine); the game's own code is expected near 250 kB before gzip, the data (lines, puzzles) about 40 kB. No new runtime dependency. First paint is the flat title (no waiting on bakes).
 
 **Watch-outs.** (1) iPad Safari filters are slow: bake, never animate a filtered element. (2) `mix-blend-mode` over big layers is expensive on iPad: use it only on the grain overlay and the light layer, both one element each. (3) Home is the hub link: never tap it from tests. (4) Deleting a `REQUIRED` font path without updating `sw.js` breaks installs silently. (5) The apples puzzle has a deliberate limit of two weighings per try; it is the only place where an action is spent, and it refills for free. (6) Every spoken line may be cut off: never put a puzzle rule only in speech.
