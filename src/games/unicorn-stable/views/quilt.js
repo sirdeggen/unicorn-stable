@@ -38,7 +38,7 @@ export function createQuiltView(host) {
     await wait(40);
     for (const [gh, dr, dc] of made) { const t = axis === 'v' ? `translate(${dc * 100}%,0) scaleX(-1)` : axis === 'h' ? `translate(0,${dr * 100}%) scaleY(-1)` : `translate(${dc * 100}%,${dr * 100}%) rotate(180deg)`; gh.style.transform = t; }
     await wait(760); for (const [, , , fits, tr, tc] of made) { const c = cellEls[`${tr}:${tc}`]; c?.classList.add(fits ? 'glint' : 'differ'); }
-    await wait(2200); clearMarks(); ghosts.replaceChildren(); busyFold = false;
+    await wait(host.solved ? 1100 : 2200); clearMarks(); ghosts.replaceChildren(); busyFold = false;
   };
   const clearMarks = () => { for (const c of Object.values(cellEls)) c.classList.remove('glint', 'differ'); };
   const render = (state, o = {}) => {

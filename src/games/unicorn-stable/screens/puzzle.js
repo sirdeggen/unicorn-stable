@@ -42,7 +42,7 @@ export function openPuzzle(app, { id, day, then }) {
       app.store.update((d) => { d.story.done[id] = Math.min(99, (d.story.done[id] || 0) + 1); d.puzzle = null; const w = view.work?.(state); if (w !== undefined && !info.replay) d.work[id] = w; else if (w !== undefined && d.work[id] === undefined) d.work[id] = w; }, { now: true });
       host.info = info;
       app.felt.play('solved'); app.say([['narrator', T.glad]]);
-      await view.celebrate?.(state);
+      await Promise.race([view.celebrate?.(state), new Promise((r) => setTimeout(r, 1600))]);
       finished = true; nextBtn.hidden = false; app.hold(300);
     },
     progress: () => view.progress?.(state) || { placed: state.log?.length ?? JSON.stringify(state).length % 97, total: p.solution?.length ?? 1 },

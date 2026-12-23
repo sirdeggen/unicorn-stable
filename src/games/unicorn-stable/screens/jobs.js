@@ -31,7 +31,7 @@ export function openJobs(app, { day }) {
   app.store.update((d) => { d.story.where = { screen: 'jobs', day, card: 0 }; d.story.day = day; });
   app.chrome.set({ strip: false });
   app.felt.ambient(day);
-  if (!save.story.words[day] && !complete) { app.say([['narrator', ch.wordLine[1]]]); app.store.update((d) => { d.story.words[day] = true; }); }
+  if (!save.story.words[day] && !complete) { if (ch.wordLine) app.say([['narrator', ch.wordLine[1]]]); app.store.update((d) => { d.story.words[day] = true; }); }
   const off = app.onResize(() => scene.layout());
   return { el, strip: 'bottom', state: () => ({}), destroy() { off(); scene.destroy(); } };
 }
