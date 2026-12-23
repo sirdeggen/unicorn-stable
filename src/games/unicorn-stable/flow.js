@@ -27,6 +27,7 @@ export function installFlow(app) {
   const linesPage = (day, lines, def, then) => app.go('lines', { day, kind: 'lines', pages: [{ def, lines }], then });
 
   app.begin = () => { startDay(1); };
+  app.nextDay = (day) => startDay(day);
   app.openPuzzle = (id, day) => app.go('puzzle', { id, day, then: (info) => app.afterPuzzle(id, day, info) });
   /** Between jobs, the choice that comes after this many jobs, then the board, or the closing, the square and the resting scene. */
   app.afterPuzzle = (id, day, info) => {
@@ -64,9 +65,14 @@ export function installFlow(app) {
     const ov = app.overlay('confirm', box); app.say([['narrator', UI.confirmNew.ask]]);
   };
   app.openGrownups = () => {
-    const g = GROWNUPS; const box = h('div', { class: 'card sheet' }, h('h2', {}, g.heading), h('ul', {}, ...g.teaches.map((t) => h('li', {}, t))), h('p', { class: 'ask' }, g.ask), h('p', { class: 'doaway' }, g.doAway), h('p', { class: 'credits' }, g.credits.join(' ')),
-      fbtn({ name: 'close', label: UI.common.close, ic: 'close', tone: 'teal', size: 'sec', onPress: () => { app.felt.play('button'); ov.close(); } }));
-    const ov = app.overlay('grownups', box);
+    const g = GROWNUPS; let page = 0;
+    const box = h('div', { class: 'card sheet' }); const ov = app.overlay('grownups', box);
+    const draw = () => {
+      box.replaceChildren(h('h2', {}, g.heading),
+        ...(page === 0 ? [h('ul', {}, ...g.teaches.map((t) => h('li', {}, t)))] : [h('p', { class: 'ask' }, g.ask), h('p', { class: 'doaway' }, g.doAway), h('p', { class: 'credits' }, g.credits.join(' '))]),
+        h('div', { class: 'two' }, fbtn({ name: 'more', label: page === 0 ? 'More' : UI.sewingMore.back, ic: page === 0 ? 'next' : 'back', tone: 'lilac', size: 'sec', onPress: () => { app.felt.play('button'); page = 1 - page; draw(); } }), fbtn({ name: 'close', label: UI.common.close, ic: 'close', tone: 'teal', size: 'sec', onPress: () => { app.felt.play('button'); ov.close(); } })));
+    };
+    draw();
   };
   /** A felt helper hand slides in and carries a piece from one place to another (hint rung three). */
   app.demoHand = (loc) => new Promise((resolve) => {

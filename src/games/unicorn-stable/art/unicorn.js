@@ -2,6 +2,7 @@
 // One body generator, four unicorns: Thimble the foal, Clover, Biscuit, Maple, and Plum the felt doll.
 import { blanket, button, circlePts, felt, knot, running, sample, satin, sequin, smooth } from './felt.js';
 import { C, CHEEK, INK, PLUM, THREAD, darker, lighter } from './palette.js';
+import { extrasArt, hornExtras, hornStripe, maneArt, markArt, wingSvg } from './wardrobe-art.js';
 
 export const BOX = { w: 640, h: 600 };
 const DY = 56;
@@ -15,7 +16,7 @@ export const UNICORNS = {
 };
 
 /** Plum, the felt toy: a spec from a wardrobe look (see wardrobe-data.js). */
-export function plumSpec(look = {}) { return { id: 'plum', doll: true, coat: look.coatBase || C.cream.base, belly: lighter(look.coatBase || C.cream.base, 0.5), deep: darker(look.coatBase || C.cream.base, 0.3), lift: 8, barrel: [1.1, 1.06], horn: { h: 100, w: 44, color: look.hornColor || C.marigold.base }, mane: look.mane || ['R', 'M'], tail: look.mane || ['R', 'M'], eyeR: 10, ears: 1, marks: [], extras: look.extras || [], look }; }
+export function plumSpec(look = {}) { return { id: 'plum', doll: true, coat: look.coatBase || C.cream.base, belly: lighter(look.coatBase || C.cream.base, 0.5), deep: darker(look.coatBase || C.cream.base, 0.3), lift: 8, barrel: [1.1, 1.06], horn: { h: 100, w: 44, color: look.hornColor || C.marigold.base }, mane: look.mane || ['R', 'M'], tail: look.mane || ['R', 'M'], eyeR: 10, ears: 1, marks: (look.extras || []).includes('socks') ? ['socks'] : [], extras: look.extras || [], look }; }
 
 
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -71,12 +72,14 @@ export function unicornParts(s) {
     return out;
   };
   const parts = {};
+  const PL = s.doll && s.look && s.look.look ? s.look.look : null;
+  const EX = PL ? extrasArt(s.extras || [], { hx: 500, hy: 44, eyeX: 506, eyeY: 112, tx: 108, ty: 232 + (by - 1) * -46 - lift * 0.9, coat }) : null;
   parts.legFar = { svg: wrap(legShape(hindX + 42, W, farCoat, { bend: -3, seed: 8, noSock: false }) + legShape(foreX - 44, W, farCoat, { bend: 3, seed: 9 })), pivot: [320, 360] };
   // tail
   const tx = 108; const ty = 232 + (by - 1) * -46 - lift * 0.9;
   const tl = s.foal ? 0.9 : 1.1;
   const tailLocks = [[-30, 118, 28, -6, 0], [-14, 168, 32, 8, 1], [2, 190, 30, -8, 0], [18, 150, 26, 8, 1]].map(([ang, len, w, c, k]) => lock(tx - 6 + k * 5, ty + k * 8, ang, len * tl, w, s.tail[k], c)).join('');
-  parts.tail = { svg: wrap(tailLocks + (s.ribbon ? `<g>${felt([[tx - 16, ty + 62], [tx + 4, ty + 56], [tx + 24, ty + 72], [tx + 8, ty + 90], [tx - 22, ty + 88]], s.ribbon, { deep: darker(s.ribbon, 0.3), seed: 60, stitch: THREAD, gap: 8, len: 4 })}${knot(tx - 6, ty + 74, 6, C.marigold.base)}</g>` : '') + sequin(tx - 22, ty + 108, 5, '#FFE08A'), lift), pivot: [tx + 12, ty + 14 + DY - lift] };
+  parts.tail = { svg: wrap(tailLocks + (s.ribbon ? `<g>${felt([[tx - 16, ty + 62], [tx + 4, ty + 56], [tx + 24, ty + 72], [tx + 8, ty + 90], [tx - 22, ty + 88]], s.ribbon, { deep: darker(s.ribbon, 0.3), seed: 60, stitch: THREAD, gap: 8, len: 4 })}${knot(tx - 6, ty + 74, 6, C.marigold.base)}</g>` : '') + sequin(tx - 22, ty + 108, 5, '#FFE08A') + (EX ? EX.tail : ''), lift), pivot: [tx + 12, ty + 14 + DY - lift] };
   // body with near hind leg
   let body = legShape(hindX, W + 6, coat, { bend: -4, seed: 5 });
   body += felt(barrel, coat, { deep: darker(coat, 0.3), seed: 1, fuzz: 0.5 });
@@ -85,6 +88,8 @@ export function unicornParts(s) {
   body += SEAM(sample(B([[150, 308], [220, 334], [300, 330], [360, 298]]), false, 6), s.doll ? C.raspberry.base : stitchC);
   const hx0 = 240 + (180 - 240) * bx; const hy0 = 270 + (250 - 270) * by;
   if (s.doll) body += SEAM(sample([[hx0 + 14, hy0 - 24], [hx0 + 24, hy0 + 20], [hx0 + 28, hy0 + 66]], false, 6), C.raspberry.base, { gap: 10, inward: true });
+  if (PL) body += markArt(PL.cutie, 232, 262 * by + 8);
+  if (PL) body += EX.body;
   if (s.marks.includes('heart')) { const mx = 232; const my = 262 * by + 8; body += felt([[mx, my + 44], [mx - 38, my + 6], [mx - 26, my - 24], [mx, my - 8], [mx + 26, my - 24], [mx + 38, my + 6]], C.raspberry.base, { deep: C.raspberry.deep, stitch: THREAD, gap: 9, len: 5, seed: 12 }) + button(mx, my - 2, 8, C.marigold.base); }
   parts.body = { svg: wrap(body, lift), pivot: [240, 300 + DY - lift] };
   // near foreleg, from a rounded shoulder
@@ -95,9 +100,11 @@ export function unicornParts(s) {
   const head = [[438, 96], [456, 56], [500, 40], [548, 58], [576, 98], [596, 128], [598, 162], [574, 186], [530, 192], [488, 182], [454, 154], [438, 124]];
   let nh = '';
   const crest = [[452, 120], [426, 136], [398, 154], [368, 178], [342, 206], [318, 236]];
-  nh += sheet(crest, [20, -24], 5, s.mane[1], 0.5);
+  const mane = s.doll && s.look && s.look.look ? maneArt(s.look.look.maneStyle, crest, s.mane, sheet) : null;
+  nh += mane ? mane[0] : sheet(crest, [20, -24], 5, s.mane[1], 0.5);
   nh += felt(neck, coat, { seed: 21, fuzz: 0.5, puff: false, rim: false });
-  nh += sheet(crest.map(([x, y]) => [x + 2, y + 2]), [-40, 46], 9, s.mane[0], 0) + sheet(crest.slice(0, 5).map(([x, y]) => [x + 10, y + 12]), [-26, 30], 6, s.mane[1], 2.2);
+  if (EX) nh += EX.neck;
+  nh += mane ? mane[1] : sheet(crest.map(([x, y]) => [x + 2, y + 2]), [-40, 46], 9, s.mane[0], 0) + sheet(crest.slice(0, 5).map(([x, y]) => [x + 10, y + 12]), [-26, 30], 6, s.mane[1], 2.2);
   nh += '<g transform="translate(0 26)">' + felt(head, coat, { deep: darker(coat, 0.3), seed: 22, fuzz: 0.5 });
   const muzzle = [[548, 140], [578, 128], [602, 152], [594, 184], [560, 192], [540, 168]];
   nh += felt(muzzle, s.marks.includes('muzzle') ? C.cream.base : lighter(coat, s.doll ? 0.5 : 0.6), { puff: false, seed: 23, fuzz: 0.3 });
@@ -115,12 +122,15 @@ export function unicornParts(s) {
   const hn = s.horn; const hx = 524; const hy = 88; const tipX = hx + 26; const tipY = hy - hn.h;
   const L = [hx - hn.w / 2, hy + 8]; const R = [hx + hn.w / 2, hy + 4]; const tip = [tipX, tipY];
   let hornSvg = felt([L, R, tip], hn.color, { deep: C.cream.deep, seed: 24, fuzz: 0.4, sharp: true });
-  for (let i = 1; i <= 5; i++) { const t = i / 6.2; const a = lerp(L, tip, t); const b = lerp(R, tip, t + 0.1); hornSvg += running(`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`, hn.worn && i === 3 ? C.cream.deep : C.marigold.base, 3.6, [14, 0.1], 1); }
+  for (let i = 1; i <= 5; i++) { const t = i / 6.2; const a = lerp(L, tip, t); const b = lerp(R, tip, t + 0.1); hornSvg += running(`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`, hn.worn && i === 3 ? C.cream.deep : PL ? (PL.horn === 'rainbow' ? [C.raspberry.base, C.marigold.base, C.meadow.base, C.teal.base, C.lilac.base][i - 1] : hornStripe(PL.horn)) : C.marigold.base, 3.6, [14, 0.1], 1); }
+  if (PL) hornSvg += hornExtras(PL.horn, hx, tipX, tipY);
   parts.horn = { svg: wrap(hornSvg, lift), pivot: [372 + sw, 290 + DY - lift] };
   parts.neckHead = { svg: wrap(nh, lift), pivot: [372 + sw, 290 + DY - lift] };
   const ear = (dx, fill, id, inner) => '<g transform="translate(0 26)">' +  felt([[462 + dx, 84], [462 + dx, 46], [480 + dx, 12], [502 + dx, 30], [504 + dx, 76], [492 + dx, 92]], fill, { deep: darker(fill, 0.3), seed: id, fuzz: 0.4 }) + (inner ? felt([[472 + dx, 74], [472 + dx, 50], [482 + dx, 30], [492 + dx, 40], [492 + dx, 68]], CHEEK, { puff: false, seed: id + 1, fuzz: 0 }) : '') + '</g>';
   parts.earFar = { svg: wrap(ear(-20, farCoat, 31, false), lift), pivot: [460, 110 + DY - lift] };
   parts.earNear = { svg: wrap(ear(-8, coat, 30, true), lift), pivot: [478, 112 + DY - lift] };
+  if (PL && PL.wings !== 'none') parts.wings = { svg: wrap(wingSvg(PL.wings), lift), pivot: [290, 250 + DY - lift] };
+  if (EX && EX.cape) parts.cape = { svg: wrap(EX.cape, lift), pivot: [240, 300 + DY - lift] };
   parts.wet = { svg: wrap(felt(barrel, PLUM, { puff: false, rim: false, fuzz: 0.3, seed: 85 }).replace('<g>', '<g opacity=".3">') + `<g opacity=".2" fill="${PLUM}"><path d="${smooth(legPts(hindX, W + 6, -4, 0), true)}"/><path d="${smooth(legPts(foreX + 4, W + 4, 3, 0), true)}"/></g>`, lift), pivot: [240, 300 + DY - lift] };
   // overlays that facts switch on: a quilted blanket, mud, wet drops, a rumbling tummy, sleepy z's
   const bl = B([[120, 236], [190, 206], [300, 208], [372, 238], [366, 318], [300, 330], [190, 330], [124, 316]]);
@@ -134,4 +144,4 @@ export function unicornParts(s) {
   return parts;
 }
 
-export const PART_ORDER = ['legFar', 'tail', 'body', 'wet', 'blanket', 'mud', 'drops', 'rumble', 'legNear', 'neckHead', 'tongue', 'earFar', 'earNear', 'horn', 'zzz'];
+export const PART_ORDER = ['legFar', 'wings', 'tail', 'body', 'cape', 'wet', 'blanket', 'mud', 'drops', 'rumble', 'legNear', 'neckHead', 'tongue', 'earFar', 'earNear', 'horn', 'zzz'];

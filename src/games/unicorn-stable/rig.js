@@ -63,7 +63,7 @@ export function createUnicornRig(spec, { facts = [], mood = null } = {}) {
     nodes.tail.style.transform = `translate(${cur.bx * 0.6}px,${cur.by}px) rotate(${cur.tl}deg)`;
     nodes.legNear.style.transform = `translate(${cur.bx}px,${cur.by * 0.2}px) rotate(${cur.lg}deg)`;
     const bt = `translate(${cur.bx}px,${cur.by}px) scale(1,${cur.sc})`;
-    for (const k of ['body', 'wet', 'blanket', 'mud', 'drops', 'rumble']) if (nodes[k]) nodes[k].style.transform = bt;
+    for (const k of ['body', 'wet', 'blanket', 'mud', 'drops', 'rumble', 'wings', 'cape']) if (nodes[k]) nodes[k].style.transform = bt;
     nodes.legFar.style.transform = `translate(${cur.bx}px,${cur.by * 0.2}px)`;
     if (nodes.zzz) nodes.zzz.style.transform = `translate(${cur.nx}px,${cur.ny}px)`;
   };

@@ -53,8 +53,14 @@ export function boardScene(day, done) {
     default: return S('meadow', { x: 0, y: 0, z: 1 }, [th([x, 88, 34], [Math.min(x, 70), 70, 24]), P('audrey', 'idle', [22, 94, 30], [26, 92, 24])]);
   }
 }
-/** The place a day ends in, for the resting scene and the closing lines. */
+/** The place a day ends in, for the closing lines. */
 export const endScene = (day) => boardScene(day, 3);
+/** The same place with the animals and people larger, standing lower middle, for the resting scene. */
+export function restScene(day) {
+  const d = boardScene(day, 3);
+  const big = (pos) => (pos ? [pos[0], 86, Math.min(52, pos[2] * 1.35)] : pos);
+  return { ...d, actors: d.actors.map((a) => ({ ...a, pos: { l: big(a.pos.l), p: a.pos.p ? [a.pos.p[0], 74, Math.min(40, a.pos.p[2] * 1.25)] : a.pos.p } })) };
+}
 
 /** Put a scene description onto a live scene. */
 export function applyScene(scene, def) {

@@ -136,7 +136,9 @@ export function createApplesView(host) {
   markBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); marking = !marking; markBtn.classList.toggle('on', marking); app.felt.play('button'); });
   el.append(basket, spools, weighBtn, markBtn);
   const pieces = {};
-  const thimble = host.scene.actors().find((a) => a.kind === 'u' && a.id === 'thimble');
+  host.scene.clearActors();
+  host.scene.person({ who: 'audrey', pose: 'idle', pos: { l: [14, 94, 30], p: [14, 92, 22] } });
+  const thimble = host.scene.unicorn({ id: 'thimble', facts: ['easy'], pos: { l: [84, 82, 34], p: [80, 76, 26] }, flip: true });
   if (thimble) { thimble.el.dataset.target = 'give:thimble'; thimble.el.classList.add('hit'); thimble.rig.set(['easy'], null); }
   const targetsFor = () => [board.left, board.right, basket, ...(thimble ? [thimble.el] : [])];
   const picker = bindPick(host.el, {

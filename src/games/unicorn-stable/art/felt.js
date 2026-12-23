@@ -97,7 +97,8 @@ export function button(cx, cy, r, color, { holes = 2, thread = '#F6E3F0' } = {})
 export const sequin = (cx, cy, r, color) => `<g><circle cx="${f(cx + 0.6)}" cy="${f(cy + 1)}" r="${r}" fill="${PLUM}" opacity=".35"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${r}" fill="${color}"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${r}" fill="url(#sequin)"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * 0.22)}" fill="#241028" opacity=".8"/></g>`;
 /** A satin-stitched shape: slanted thread pattern fill, a darker edge and a sheen. thread: R M L T C. */
 export function satin(d, thread, { edge = 'rgba(42,15,46,.45)' } = {}) {
-  return `<g><path d="${d}" fill="url(#satin-${thread})" stroke="${edge}" stroke-width="1.2" stroke-linejoin="round"/><path d="${d}" fill="url(#sheen)" style="mix-blend-mode:soft-light"/></g>`;
+  const key = thread.length > 1 ? `h${thread.slice(1)}` : thread;
+  return `<g><path d="${d}" fill="url(#satin-${key})" stroke="${edge}" stroke-width="1.2" stroke-linejoin="round"/><path d="${d}" fill="url(#sheen)" style="mix-blend-mode:soft-light"/></g>`;
 }
 /**
  * A felt piece: the shape in its colour, a puffy light across it, a fine rim, and short fibres standing off the edge.
@@ -127,3 +128,9 @@ ${satinP('R', 62, '#d83c78', '#f06a9b', '#8c1f4e')}${satinP('M', -70, '#f2b31f',
 </defs>`;
 }
 export { THREAD };
+
+/** A satin pattern for any hex thread colour (Plum's manes), as a <pattern> string to add to the page defs. */
+export function satinDef(hex, rot = 62) {
+  const mixc = (c, t, to) => { const n = parseInt(c.slice(1), 16); const m = parseInt(to.slice(1), 16); const ch = (sh) => Math.round(((n >> sh) & 255) + ((((m >> sh) & 255) - ((n >> sh) & 255)) * t)); return `#${[16, 8, 0].map((sh) => ch(sh).toString(16).padStart(2, '0')).join('')}`; };
+  return `<pattern id="satin-h${hex.slice(1)}" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(${rot})"><rect width="2.6" height="2.6" fill="${hex}"/><rect width="1.2" height="2.6" fill="${mixc(hex, 0.4, '#FFFFFF')}"/><rect x="2.1" width=".5" height="2.6" fill="${mixc(hex, 0.4, '#2A0F2E')}"/></pattern>`;
+}

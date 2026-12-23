@@ -17,6 +17,7 @@ export const UI = {
   puzzle: { startOverAsk: 'Start over? Your pieces go back to the start.', startOverYes: 'Start over', startOverNo: 'Keep going', fold: 'Fold', foldAcross: 'Fold across', foldDown: 'Fold down', turn: 'Turn', weigh: 'Weigh', giveTo: 'Give it to Thimble', lookAgain: 'Look again', otherWay: 'Try the other way', again: 'Do again', big: 'The big word' },
   quiltView: { full: 'The quilt is full. Take one square off to add another.', first: 'Your first square waits for Day one.', takeOff: 'Take it off the quilt', takeOffAsk: 'Take this square off the quilt?', takeOffYes: 'Take it off', takeOffNo: 'Keep it on', days: 'The days' },
   wardrobe: { coat: 'Coat', maneColor: 'Mane colour', maneStyle: 'Mane style', horn: 'Horn', wings: 'Wings', cutie: 'Mark', extras: 'Extras', takeOffPeg: 'Take it off the peg', takeOffPegAsk: 'Take this outfit off the peg?', yes: 'Take it off', no: 'Keep it on' },
+  sewingMore: { full: 'The pegs are full. Take one off to hang another.', kept: 'Hung on a peg.', already: 'That outfit is already on a peg.', plum: 'Plum is a felt unicorn. She likes new clothes.', back: 'Back', patchFull: 'The quilt is full. Take one square off to add another.', patchKept: 'Sewn onto the quilt.', pickThread: 'Pick a colour and stitch.' },
   patchTools: { thread: 'Thread', felt: 'Felt shapes', buttons: 'Buttons', sequins: 'Sequins', small: 'Small', middle: 'Middle', big: 'Big', turn: 'Turn' },
   stroke: { gentle: 'Slow and soft. That is how she likes it.', fast: 'Too fast. Try slower.' },
 };
