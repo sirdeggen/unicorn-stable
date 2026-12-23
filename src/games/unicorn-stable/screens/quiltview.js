@@ -32,7 +32,6 @@ export function openQuiltView(app) {
     const ov = app.overlay('confirm', box); app.say([['narrator', UI.quiltView.takeOffAsk]]);
   };
   el.append(rbtn({ name: 'back', label: UI.quilt.back, ic: 'back', tone: 'lilac', size: 84, aria: UI.quilt.back, onPress: () => { app.felt.play('button'); app.go('title'); }, cls: 'b-back' }));
-  app.store.update((d) => { d.story.where = { screen: 'quilt', day: Math.min(6, d.story.day), card: 0 }; });
   const off = app.onResize(() => scene.layout());
   return { el, strip: 'top', state: () => ({}), destroy() { off(); scene.destroy(); } };
 }

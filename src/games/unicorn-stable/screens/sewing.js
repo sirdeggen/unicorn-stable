@@ -37,7 +37,7 @@ export function openSewing(app) {
     const old = rig; rig = next; stand.append(next.el); next.settle();
     if (old) { old.off(); old.el.remove(); }
   };
-  const persist = () => app.store.update((d) => { d.wardrobe.look = copyLook(look); d.story.where = { screen: 'sewing', day: Math.min(6, d.story.day), card: 0 }; });
+  const persist = () => app.store.update((d) => { d.wardrobe.look = copyLook(look); });
   const change = (fn) => { undo.push(copyLook(look)); if (undo.length > 30) undo.shift(); fn(look); persist(); build(); renderPanel(); app.felt.play('sew', { i: undo.length }); };
   const panel = h('div', { class: 'opanel' }); const tabs = h('div', { class: 'tabs' }); const grid = h('div', { class: 'ogrid' });
   const patchBtn = fbtn({ name: 'patchbench', label: UI.sewing.patch, ic: 'quilt', tone: 'teal', size: 'sec', cls: 'b-patch', onPress: () => { app.felt.play('button'); app.go('patch'); } });
@@ -73,7 +73,6 @@ export function openSewing(app) {
   });
   const undoFn = () => { const l = undo.pop(); if (!l) return; look = l; persist(); build(); renderPanel(); };
   app.chrome.set({ undo: true, strip: false }, { undo: undoFn });
-  app.store.update((d) => { d.story.where = { screen: 'sewing', day: Math.min(6, d.story.day), card: 0 }; });
   app.felt.ambient(null);
   build(); renderPanel(); renderPegs();
   return { el, strip: 'top', state: () => ({}), destroy() { rig?.off(); app.chrome.set({}); } };

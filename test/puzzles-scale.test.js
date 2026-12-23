@@ -69,3 +69,12 @@ test('s3: weigh, tag, give: early, too much, too little, then solved', () => {
   assert.deepEqual(weigh.restore(s3, JSON.parse(JSON.stringify(st))), st);
   assert.equal(weigh.restore(s3, { left: ['q'], right: [] }), null);
 });
+
+test('s1: Help always has a move, whichever sacks sit on whichever pan (no throw, and following it solves)', () => {
+  for (let m = 0; m < 81; m++) {
+    let x = m; let st = level.start(s1);
+    for (let i = 0; i < 4; i++) { const t = x % 3; x = Math.floor(x / 3); if (t) st = level.apply(s1, st, { sack: i, to: t === 1 ? 'left' : 'right' }).state; }
+    assert.doesNotThrow(() => level.next(s1, st));
+    assert.ok(level.isSolved(s1, run(level, s1, st)), `assignment ${m}`);
+  }
+});

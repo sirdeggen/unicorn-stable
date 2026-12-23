@@ -19,7 +19,7 @@ export const level = {
   isSolved(p, st) { const w = weights(p, st); return st.right.length > 0 && w.left === w.right; },
   next(p, st) {
     if (level.isSolved(p, st)) return null;
-    let best = null; let score = -1;
+    let best = null; let score = -Infinity;
     for (const [extraL, right] of p.solutions) {
       const want = { left: extraL.map((v) => p.shelf.indexOf(v)), right: right.map((v) => p.shelf.indexOf(v)) };
       const sh = st.left.filter((i) => want.left.includes(i)).length + st.right.filter((i) => want.right.includes(i)).length;

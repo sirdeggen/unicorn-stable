@@ -71,7 +71,8 @@ test('story: Continue never lands on a screen with no way on', () => {
   s.story.done['p1-over-under'] = 1; s.story.where = { screen: 'jobs', day: 2, card: 0 };
   assert.deepEqual(resumeTarget(s), { screen: 'choice', day: 2 });
   s.story.choices[2] = 'gentle'; assert.deepEqual(resumeTarget(s), { screen: 'jobs', day: 2 });
-  s.story.where = { screen: 'sewing', day: 2, card: 0 }; assert.deepEqual(resumeTarget(s), { screen: 'sewing' });
+  s.story.where = { screen: 'sewing', day: 2, card: 0 }; assert.deepEqual(resumeTarget(s), { screen: 'jobs', day: 2 });
+  s.story.where = { screen: 'quilt', day: 2, card: 0 }; assert.deepEqual(resumeTarget(s), { screen: 'jobs', day: 2 });
   const all = emptySave(); for (let d = 1; d <= 6; d++) chapterOf(d).jobs.forEach((id) => { all.story.done[id] = 1; });
   all.story.where = { screen: 'jobs', day: 3, card: 0 }; assert.deepEqual(resumeTarget(all), { screen: 'finalstitch', day: 6 });
   all.story.finished = true; assert.deepEqual(resumeTarget(all), { screen: 'rest', day: 6 });
@@ -83,4 +84,14 @@ test('resume: Continue from an empty job board goes back to the board, not to th
   assert.deepEqual(resumeTarget(s), { screen: 'jobs', day: 1 });
   s.story.where = { screen: 'cards', day: 1, card: 2 };
   assert.equal(resumeTarget(s).screen, 'cards');
+});
+
+test('resume: a free-play room never captures Continue, and a reload after choosing but before Next keeps the day', () => {
+  const s = emptySave(); s.story.started = true; s.story.where = { screen: 'sewing', day: 1, card: 0 };
+  assert.equal(resumeTarget(s).screen, 'cards');
+  for (const id of ['c1-hello']) s.story.done[id] = 1;
+  s.story.where = { screen: 'quilt', day: 1, card: 0 };
+  assert.deepEqual(resumeTarget(s), { screen: 'jobs', day: 1 });
+  const t = emptySave(); t.story.started = true; t.story.choices[1] = 'wait'; t.story.where = { screen: 'choice', day: 1, card: 0 };
+  assert.deepEqual(resumeTarget(t), { screen: 'jobs', day: 1 });
 });
