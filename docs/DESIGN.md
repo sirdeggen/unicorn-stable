@@ -186,7 +186,7 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
   - when solved: Thimble is asleep. Her ears are soft and low.
   - help: 1 "Is she shivering? Is she looking at something?" / 2 "She shivers, her tummy grumbles, and she eyes the bucket." / 3 "Towel, apple, water, blanket. Then hum."
 - `c3-two` **Two at the door**
-  - says: Clover is bouncing and Thimble is scared. Who needs help first?
+  - says: Clover is bouncing and Thimble is frightened. Who needs help first?
   - on entry: Clover shakes rain over sleeping Thimble. She wakes wet and hungry.
   - when solved: Both are calm now. Clover is clean and Thimble sleeps.
   - help: 1 "Watch Thimble when Clover bounces." / 2 "Calm the bouncy one first. A run will help." / 3 "Run with Clover. Then care for Thimble."
