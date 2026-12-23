@@ -89,8 +89,7 @@ export function createApp(root, { audio, onHome }) {
       const wrap = h('div', { class: `overlay ${name}` }, el); overlays.append(wrap);
       return { el: wrap, close() { wrap.remove(); overlayName = null; hushPointers(600); busyUntil = performance.now() + 600; } };
     },
-    // the story flow is added by flow.js
-    begin() {}, resume() {}, askNewGame() {}, openGrownups() {},
+    // the story flow (begin, resume, askNewGame, openGrownups, openPuzzle, afterPuzzle) is added by flow.js
     destroy() { ro.disconnect(); window.removeEventListener('resize', measure); ticker.destroy(); felt.destroy(); voice.destroy(); store.flush(); stage.remove(); },
   };
   let overlayName = null;

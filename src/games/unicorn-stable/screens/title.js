@@ -39,13 +39,13 @@ export function openTitle(app) {
   const where = save.story.where; const day = Math.min(6, save.story.day);
   const sub = where?.screen === 'sewing' ? UI.title.sewing : `Day ${day}: ${CHAPTERS[day - 1].title}`;
   const main = story
-    ? fbtn({ name: 'continue', label: UI.title.continue, ic: 'next', size: 'main', cls: 'b-main', onPress: () => app.felt.play('button') || app.resume() })
-    : fbtn({ name: 'begin', label: UI.title.begin, ic: 'next', size: 'main', cls: 'b-main', onPress: () => app.felt.play('button') || app.begin() });
+    ? fbtn({ name: 'continue', label: UI.title.continue, ic: 'next', size: 'main', cls: 'b-main', onPress: () => { app.felt.play('button'); app.resume(); } })
+    : fbtn({ name: 'begin', label: UI.title.begin, ic: 'next', size: 'main', cls: 'b-main', onPress: () => { app.felt.play('button'); app.begin(); } });
   if (story) main.append(h('span', { class: 'sub' }, sub));
   const btns = [main];
-  if (story) btns.push(fbtn({ name: 'newgame', label: UI.title.newGame, ic: 'startover', tone: 'raspberry', size: 'sec', cls: 'b-new', onPress: () => app.felt.play('button') || app.askNewGame() }));
-  btns.push(fbtn({ name: 'sewing', label: UI.title.sewing, ic: 'sewing', tone: 'raspberry', size: 'main', cls: 'b-sew', onPress: () => app.felt.play('button') || app.go('sewing') }));
-  btns.push(fbtn({ name: 'quilt', label: UI.title.quilt, ic: 'quilt', tone: 'teal', size: 'main', cls: 'b-quilt', onPress: () => app.felt.play('button') || app.go('quiltview') }));
+  if (story) btns.push(fbtn({ name: 'newgame', label: UI.title.newGame, ic: 'startover', tone: 'raspberry', size: 'sec', cls: 'b-new', onPress: () => { app.felt.play('button'); app.askNewGame(); } }));
+  btns.push(fbtn({ name: 'sewing', label: UI.title.sewing, ic: 'sewing', tone: 'raspberry', size: 'main', cls: 'b-sew', onPress: () => { app.felt.play('button'); app.go('sewing'); } }));
+  btns.push(fbtn({ name: 'quilt', label: UI.title.quilt, ic: 'quilt', tone: 'teal', size: 'main', cls: 'b-quilt', onPress: () => { app.felt.play('button'); app.go('quiltview'); } }));
   const gu = rbtn({ name: 'grownups', label: UI.title.grownups, ic: 'grownups', tone: 'lilac', size: 64, aria: UI.title.grownups, onPress: () => { app.felt.play('button'); app.openGrownups(); }, cls: 'b-gu' });
   let press = null; gu.addEventListener('pointerdown', () => { press = setTimeout(() => app.openGrownups(), 700); }); gu.addEventListener('pointerup', () => clearTimeout(press));
   el.append(...btns, gu);

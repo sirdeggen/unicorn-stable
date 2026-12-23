@@ -50,6 +50,9 @@ export function personSvg(who, poseName = 'idle') {
   const legLen = adult ? 150 : 96;
   const lean = pose.lean || 0; const tilt = pose.tilt || 0;
   let out = '';
+  // the back of long hair hangs behind the body
+  { const hx0 = cx + tilt * 0.6; const hy0 = headY;
+  if (s.style === 'long' || s.style === 'plait') out += felt([[hx0 - headR - 8, hy0 + 10], [hx0 - headR + 6, hy0 - 40], [hx0, hy0 - headR - 8], [hx0 + headR - 6, hy0 - 40], [hx0 + headR + 8, hy0 + 10], [hx0 + headR + 6, hy0 + headR + 52], [hx0 + headR - 14, hy0 + headR + 60], [hx0 - headR + 14, hy0 + headR + 60], [hx0 - headR - 6, hy0 + headR + 52]], s.hair, { deep: darker(s.hair, 0.4), seed: 21, fuzz: 0.5 }); }
   // legs and boots
   const footY = pose.legs === 'stand' ? hipY + legLen : hipY + 34;
   if (pose.legs === 'stand') {
@@ -100,7 +103,6 @@ export function personSvg(who, poseName = 'idle') {
   // head
   const hx0 = cx + tilt * 0.6; const hy0 = headY;
   out += `<g transform="rotate(${tilt} ${hx0} ${hy0 + headR})">`;
-  if (s.style === 'long' || s.style === 'plait') out += felt([[hx0 - headR - 8, hy0 + 10], [hx0 - headR + 6, hy0 - 40], [hx0, hy0 - headR - 8], [hx0 + headR - 6, hy0 - 40], [hx0 + headR + 8, hy0 + 10], [hx0 + headR + 6, hy0 + headR + 52], [hx0 + headR - 14, hy0 + headR + 60], [hx0 - headR + 14, hy0 + headR + 60], [hx0 - headR - 6, hy0 + headR + 52]], s.hair, { deep: darker(s.hair, 0.4), seed: 21, fuzz: 0.5 });
   if (s.style === 'plait') out += tube(`M${hx0 - 6} ${hy0 + headR + 40}Q${hx0 - 20} ${hy0 + headR + 80} ${hx0 - 10} ${hy0 + headR + 120}`, 22, s.hair, darker(s.hair, 0.4)) + knot(hx0 - 10, hy0 + headR + 122, 7, C.raspberry.base);
   out += felt([[hx0 - headR, hy0], [hx0 - headR * 0.8, hy0 - headR * 0.7], [hx0, hy0 - headR - 2], [hx0 + headR * 0.8, hy0 - headR * 0.7], [hx0 + headR, hy0], [hx0 + headR * 0.8, hy0 + headR * 0.7], [hx0, hy0 + headR + 2], [hx0 - headR * 0.8, hy0 + headR * 0.7]], sk.base, { deep: sk.deep, seed: 31, fuzz: 0.4 });
   // hair on top

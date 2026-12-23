@@ -1,0 +1,65 @@
+// Every picture of the story: which place, where the camera looks, who stands where (DESIGN.md 6.7).
+// Positions are [x, feetY, h] in percent for landscape (l) and portrait (p); h is the figure's visible height for people and the box height for unicorns.
+import { thimblePlace } from './story.js';
+
+const U = (id, facts, l, p, o = {}) => ({ t: 'u', id, facts, pos: { l, p }, ...o });
+const P = (who, pose, l, p, o = {}) => ({ t: 'p', who, pose, pos: { l, p }, ...o });
+const V = { ext: ['barn-ext', 1], int: ['barn-int', 1], ext5: ['barn-ext', 5], int5: ['barn-int', 5], paddock: ['paddock', 2], shed: ['shed', 3], tack: ['tack', 4], meadow: ['meadow', 6] };
+const S = (v, cam, actors = []) => ({ view: V[v][0], tone: V[v][1], cam, actors });
+
+export const CARD_SCENES = {
+  'c1-roof': S('ext', { x: -0.06, y: -0.1, z: 1.3 }),
+  'c1-door': S('ext', { x: 0, y: 0.04, z: 1.45 }, [P('mommy', 'lantern', [44, 98, 66], [44, 90, 52]), P('audrey', 'idle', [64, 98, 44], [66, 92, 36])]),
+  'c1-foal': S('int', { x: 0.04, y: 0, z: 1.1 }, [U('thimble', ['scared'], [76, 84, 46], [66, 70, 36], { flip: true }), P('mommy', 'idle', [26, 94, 48], [24, 86, 40]), P('audrey', 'idle', [44, 96, 34], [48, 88, 28])]),
+  'c1-tag': S('int', { x: 0.08, y: 0.04, z: 1.35 }, [U('thimble', ['scared'], [62, 128, 96], [58, 116, 70], { flip: true })]),
+  'c1-mia': S('ext', { x: 0, y: 0.04, z: 1.3 }, [P('mia', 'wave', [32, 94, 38], [30, 90, 30]), U('clover', ['excited'], [66, 90, 52], [66, 80, 38], { flip: true })]),
+  'c1-corner': S('int', { x: 0, y: 0, z: 1 }, [U('thimble', ['scared'], [84, 80, 26], [72, 66, 20], { flip: true }), P('audrey', 'idle', [26, 94, 30], [30, 88, 26])]),
+  'c2-mist': S('paddock', { x: 0, y: 0, z: 1.1 }),
+  'c2-door': S('paddock', { x: -0.1, y: 0, z: 1.5 }, [U('thimble', ['wary'], [26, 90, 60], [30, 78, 44])]),
+  'c2-mia': S('paddock', { x: 0, y: 0, z: 1.1 }, [P('audrey', 'idle', [28, 92, 30], [30, 90, 26]), P('mia', 'hold', [52, 90, 34], [54, 86, 28]), U('clover', ['excited'], [76, 90, 50], [72, 82, 38], { flip: true })]),
+  'c2-fence': S('paddock', { x: 0, y: 0, z: 1.15 }, [P('audrey', 'reach', [42, 94, 36], [46, 90, 30])]),
+  'c2-tumble': S('paddock', { x: 0, y: 0, z: 1.1 }, [U('clover', ['excited'], [52, 86, 56], [52, 80, 42]), P('mia', 'glad', [80, 92, 34], [78, 86, 28]), P('audrey', 'idle', [22, 94, 28], [24, 90, 24])]),
+  'c3-sun': S('shed', { x: -0.04, y: 0, z: 1.1 }),
+  'c3-hugh': S('shed', { x: 0, y: 0, z: 1.1 }, [P('hugh', 'wave', [30, 92, 36], [32, 88, 30]), U('biscuit', ['hungry'], [64, 90, 58], [62, 84, 44], { flip: true })]),
+  'c3-bin': S('shed', { x: 0.03, y: 0, z: 1.15 }, [P('mommy', 'hold', [28, 94, 46], [28, 90, 38]), U('biscuit', ['hungry'], [60, 90, 56], [58, 84, 42], { flip: true }), U('thimble', ['wary'], [90, 90, 30], [84, 80, 22], { flip: true })]),
+  'c3-scale': S('shed', { x: 0.05, y: 0.05, z: 1.4 }, [P('audrey', 'reach', [38, 100, 50], [44, 96, 40])]),
+  'c3-begs': S('shed', { x: 0, y: 0, z: 1.2 }, [U('biscuit', ['hungry'], [58, 124, 96], [56, 112, 72], { flip: true })]),
+  'c4-light': S('tack', { x: 0.03, y: 0, z: 1.1 }),
+  'c4-maple': S('tack', { x: 0, y: 0, z: 1.1 }, [P('daddy', 'point', [30, 94, 46], [30, 90, 38]), U('maple', ['cross', 'sore'], [66, 92, 58], [62, 84, 44], { flip: true })]),
+  'c4-ears': S('tack', { x: 0.05, y: 0, z: 1.3 }, [U('maple', ['cross', 'sore'], [58, 128, 100], [56, 116, 76], { flip: true })]),
+  'c4-hooks': S('tack', { x: -0.04, y: 0, z: 1.2 }, [P('daddy', 'point', [44, 96, 52], [46, 92, 42])]),
+  'c4-gate': S('tack', { x: 0.05, y: 0, z: 1.2 }, [P('mommy', 'hips', [38, 100, 58], [40, 94, 46])]),
+  'c5-dark': S('ext5', { x: 0, y: -0.04, z: 1.15 }),
+  'c5-lantern': S('int5', { x: 0, y: 0, z: 1.1 }, [P('daddy', 'lantern', [38, 94, 48], [40, 90, 38])]),
+  'c5-maple': S('int5', { x: 0, y: 0, z: 1.05 }, [U('maple', ['sore'], [64, 90, 56], [58, 82, 42], { flip: true }), U('thimble', ['scared'], [84, 90, 40], [78, 80, 30], { flip: true }), P('mommy', 'idle', [20, 94, 42], [22, 90, 34])]),
+  'c5-quilt': S('int5', { x: 0.04, y: 0, z: 1.2 }, [P('audrey', 'think', [40, 96, 40], [42, 92, 32])]),
+  'c5-flash': S('int5', { x: 0, y: 0, z: 1.1 }, [P('audrey', 'stroke', [40, 96, 36], [38, 90, 30]), U('thimble', ['scared'], [66, 92, 52], [62, 84, 40], { flip: true })]),
+  'c6-meadow': S('meadow', { x: 0, y: 0, z: 1.1 }),
+  'c6-pump': S('meadow', { x: 0.05, y: 0, z: 1.2 }, [P('mommy', 'carry', [76, 92, 44], [66, 88, 36])]),
+  'c6-friends': S('meadow', { x: -0.03, y: 0, z: 1.15 }, [P('daddy', 'point', [24, 94, 46], [26, 90, 38]), ...['olivia', 'bella', 'luke', 'tristan', 'mia', 'hugh'].map((w, i) => P(w, 'wave', [44 + i * 8, 76, 15], [40 + i * 9, 72, 11]))]),
+  'c6-pails': S('meadow', { x: 0, y: 0.04, z: 1.3 }, [P('audrey', 'carry', [34, 98, 46], [40, 94, 36])]),
+};
+
+/** The day's place and where Thimble is on the job board, with how many jobs are done. */
+export function boardScene(day, done) {
+  const { x, trust } = thimblePlace(day, done);
+  const th = (l, p, o = {}) => U('thimble', [trust], l, p, { flip: true, ...o });
+  switch (day) {
+    case 1: return S('int', { x: 0, y: 0, z: 1 }, [th([x, 82, 34], [Math.min(x, 74), 62, 24]), P('audrey', 'idle', [24, 94, 30], [28, 90, 24])]);
+    case 2: return S('paddock', { x: 0, y: 0, z: 1 }, [th([x, 86, 34], [Math.max(x, 30), 62, 24]), P('audrey', 'idle', [58, 94, 30], [58, 92, 24])]);
+    case 3: return S('shed', { x: 0, y: 0, z: 1 }, [th([x, 90, 30], [Math.min(x, 82), 62, 22]), U('biscuit', [], [64, 90, 42], [58, 66, 30], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
+    case 4: return S('tack', { x: 0, y: 0, z: 1 }, [th([x, 92, 30], [Math.min(x, 82), 62, 22]), U('maple', ['sore'], [68, 92, 46], [56, 68, 32], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
+    case 5: return S('int5', { x: 0, y: 0, z: 1 }, [th([x, 90, 34], [Math.min(x, 70), 64, 24]), U('maple', ['sore'], [84, 90, 40], [80, 66, 28], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
+    default: return S('meadow', { x: 0, y: 0, z: 1 }, [th([x, 88, 34], [Math.min(x, 70), 70, 24]), P('audrey', 'idle', [22, 94, 30], [26, 92, 24])]);
+  }
+}
+/** The place a day ends in, for the resting scene and the closing lines. */
+export const endScene = (day) => boardScene(day, 3);
+
+/** Put a scene description onto a live scene. */
+export function applyScene(scene, def) {
+  scene.camera(def.cam || {}, 0);
+  for (const a of def.actors || []) { if (a.t === 'u') scene.unicorn(a); else scene.person(a); }
+  return scene;
+}
+export const VIEW_OF_DAY = { 1: V.int, 2: V.paddock, 3: V.shed, 4: V.tack, 5: V.int5, 6: V.meadow };
