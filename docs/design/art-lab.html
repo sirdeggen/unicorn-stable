@@ -32,7 +32,7 @@ names.forEach((n, i) => {
 const q = new URLSearchParams(location.search);
 if (q.get('view')) {
   const { buildView } = await import('/src/games/unicorn-stable/art/sets.js');
-  const land = q.get('o') !== 'p'; const v = buildView(q.get('view'), land);
+  const land = q.get('o') !== 'p'; const v = buildView(q.get('view'), land, +(q.get('tone') || 1));
   const stage = document.getElementById('stage');
   stage.style.cssText = `position:relative;width:${land ? 1024 : 768}px;height:${land ? 768 : 1024}px;overflow:hidden`;
   const layers = (q.get('layers') || 'far,mid,near,fore').split(',');

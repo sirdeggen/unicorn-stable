@@ -138,3 +138,12 @@ function satinLock(x, y, ang, len, w, thread, curve) {
 export function lanternSvg(x, y) {
   return `<g transform="translate(${x} ${y})"><path d="M-14 -32Q0 -56 14 -32" fill="none" stroke="#5A3A2A" stroke-width="4" stroke-linecap="round"/>${felt([[-16, -30], [16, -30], [18, 22], [-18, 22]], '#FFD38A', { deep: C.marigold.deep, sharp: true, seed: 71, puff: true })}<rect x="-20" y="-36" width="40" height="9" rx="4" fill="#5A3A2A"/><rect x="-20" y="20" width="40" height="9" rx="4" fill="#5A3A2A"/><ellipse cx="0" cy="-2" rx="7" ry="11" fill="#FFF6D0"/></g>`;
 }
+
+/** Where the boots and the top of the head are, as fractions of the person box (for placing a figure by its feet). */
+export function personMetrics(who, poseName = 'idle') {
+  const s = PEOPLE[who] || PEOPLE.audrey; const pose = POSES[poseName] || POSES.idle; const adult = s.kind === 'adult'; const drop = pose.drop || 0;
+  const headR = adult ? 46 : 56; const headY = (adult ? 70 : 82) + drop; const neckY = headY + headR - 6; const torsoTop = neckY - 4; const hipY = torsoTop + (adult ? 130 : 108);
+  const feet = pose.legs === 'stand' ? hipY + (adult ? 150 : 96) + 12 : pose.legs === 'sit' ? hipY + 46 : hipY + 56;
+  const top = headY - headR - 8 - (s.style === 'bun' ? 24 : 0);
+  return { feet: feet / PERSON_BOX.h, vis: (feet - top) / PERSON_BOX.h };
+}

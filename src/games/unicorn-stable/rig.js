@@ -47,16 +47,19 @@ export function createUnicornRig(spec, { facts = [], mood = null } = {}) {
     const sv = document.createElement('div'); sv.className = `up up-${name}`;
     sv.style.transformOrigin = PIVOT_PART(p);
     sv.innerHTML = `<svg viewBox="0 0 ${BOX.w} ${BOX.h}" aria-hidden="true"><g filter="url(#felt)">${p.svg}</g></svg>`;
-    el.appendChild(sv); nodes[name] = sv;
+    nodes[name] = sv;
+    if (!['earFar', 'earNear', 'tongue', 'horn'].includes(name)) el.appendChild(sv);
   }
+  // the ears and tongue ride inside the head, so they follow the neck and only add their own turn
+  const headSvg = nodes.neckHead.firstElementChild;
+  nodes.neckHead.insertBefore(nodes.earFar, headSvg); nodes.neckHead.append(nodes.tongue, nodes.earNear, nodes.horn);
   const cur = { nr: 0, nx: 0, ny: 0, en: 0, ef: 0, tl: 0, lg: 0, bx: 0, by: 0, sc: 1 };
   let target = targetFor(facts, mood); let t = 0; let blinkAt = 3000; let shutUntil = 0; let stampAt = 2500; let stampT = 0;
   const flags = { still: reducedMotion() };
   const apply = () => {
     nodes.neckHead.style.transform = `translate(${cur.nx}px,${cur.ny + cur.dy}px) rotate(${cur.nr}deg)`;
-    nodes.earNear.style.transform = `translate(${cur.nx}px,${cur.ny + cur.dy}px) rotate(${cur.nr + cur.en}deg)`;
-    nodes.earFar.style.transform = `translate(${cur.nx}px,${cur.ny + cur.dy}px) rotate(${cur.nr + cur.ef}deg)`;
-    if (nodes.tongue) nodes.tongue.style.transform = nodes.neckHead.style.transform;
+    nodes.earNear.style.transform = `rotate(${cur.en}deg)`;
+    nodes.earFar.style.transform = `rotate(${cur.ef}deg)`;
     nodes.tail.style.transform = `translate(${cur.bx * 0.6}px,${cur.by}px) rotate(${cur.tl}deg)`;
     nodes.legNear.style.transform = `translate(${cur.bx}px,${cur.by * 0.2}px) rotate(${cur.lg}deg)`;
     const bt = `translate(${cur.bx}px,${cur.by}px) scale(1,${cur.sc})`;

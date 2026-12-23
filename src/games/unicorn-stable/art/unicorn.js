@@ -111,16 +111,16 @@ export function unicornParts(s) {
   if (s.marks.includes('tag')) nh += `<g><path d="M458 112q-2 44 40 72" fill="none" stroke="${C.teal.base}" stroke-width="8" stroke-linecap="round"/>${running('M460 114q-2 42 36 68', C.cream.base, 1.6, [4, 3])}<path d="M546 128q14 26 8 62" fill="none" stroke="${C.teal.base}" stroke-width="8" stroke-linecap="round"/>${felt([[484, 184], [506, 180], [512, 212], [488, 216]], C.teal.base, { deep: C.teal.deep, stitch: C.cream.base, gap: 7, len: 3.5, seed: 40, fuzz: 0.2 })}<text x="498" y="207" text-anchor="middle" font-family="Sniglet,sans-serif" font-weight="800" font-size="19" fill="${C.cream.base}">T</text></g>`;
   if (s.marks.includes('bib')) nh += felt([[348, 218], [468, 200], [500, 238], [472, 270], [354, 262]], C.teal.base, { deep: C.teal.deep, stitch: THREAD, gap: 9, len: 5, seed: 41 }) + knot(440, 236, 5, C.marigold.base);
   nh += lock(476, 52, -26, 44, 24, s.mane[0], 6);
-  // horn: a straight cone with slanting stitches
-  const hn = s.horn; const hx = 506; const hy = 80; const tipX = hx + 22; const tipY = hy - hn.h;
-  const L = [hx - hn.w / 2, hy + 6]; const R = [hx + hn.w / 2, hy + 4]; const tip = [tipX, tipY];
-  nh += felt([L, R, tip], hn.color, { deep: C.cream.deep, seed: 24, fuzz: 0.4, sharp: true });
-  for (let i = 1; i <= 5; i++) { const t = i / 6.2; const a = lerp(L, tip, t); const b = lerp(R, tip, t + 0.1); nh += running(`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`, hn.worn && i === 3 ? C.cream.deep : C.marigold.base, 3.6, [14, 0.1], 1); }
-  nh += '</g>';
+  // the horn rides inside the head too, on top of the ears: a straight cone with slanting stitches
+  const hn = s.horn; const hx = 524; const hy = 88; const tipX = hx + 26; const tipY = hy - hn.h;
+  const L = [hx - hn.w / 2, hy + 8]; const R = [hx + hn.w / 2, hy + 4]; const tip = [tipX, tipY];
+  let hornSvg = felt([L, R, tip], hn.color, { deep: C.cream.deep, seed: 24, fuzz: 0.4, sharp: true });
+  for (let i = 1; i <= 5; i++) { const t = i / 6.2; const a = lerp(L, tip, t); const b = lerp(R, tip, t + 0.1); hornSvg += running(`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`, hn.worn && i === 3 ? C.cream.deep : C.marigold.base, 3.6, [14, 0.1], 1); }
+  parts.horn = { svg: wrap(hornSvg, lift), pivot: [372 + sw, 290 + DY - lift] };
   parts.neckHead = { svg: wrap(nh, lift), pivot: [372 + sw, 290 + DY - lift] };
   const ear = (dx, fill, id, inner) => '<g transform="translate(0 26)">' +  felt([[462 + dx, 84], [462 + dx, 46], [480 + dx, 12], [502 + dx, 30], [504 + dx, 76], [492 + dx, 92]], fill, { deep: darker(fill, 0.3), seed: id, fuzz: 0.4 }) + (inner ? felt([[472 + dx, 74], [472 + dx, 50], [482 + dx, 30], [492 + dx, 40], [492 + dx, 68]], CHEEK, { puff: false, seed: id + 1, fuzz: 0 }) : '') + '</g>';
   parts.earFar = { svg: wrap(ear(-20, farCoat, 31, false), lift), pivot: [460, 110 + DY - lift] };
-  parts.earNear = { svg: wrap(ear(8, coat, 30, true), lift), pivot: [496, 112 + DY - lift] };
+  parts.earNear = { svg: wrap(ear(-8, coat, 30, true), lift), pivot: [478, 112 + DY - lift] };
   parts.wet = { svg: wrap(felt(barrel, PLUM, { puff: false, rim: false, fuzz: 0.3, seed: 85 }).replace('<g>', '<g opacity=".3">') + `<path d="M${hindX - 28} ${top} h${W + 44} V${feet - 20} h-${W + 44}Z" fill="${PLUM}" opacity=".18"/>`, lift), pivot: [240, 300 + DY - lift] };
   // overlays that facts switch on: a quilted blanket, mud, wet drops, a rumbling tummy, sleepy z's
   const bl = B([[120, 236], [190, 206], [300, 208], [372, 238], [366, 318], [300, 330], [190, 330], [124, 316]]);
@@ -134,4 +134,4 @@ export function unicornParts(s) {
   return parts;
 }
 
-export const PART_ORDER = ['legFar', 'tail', 'body', 'wet', 'blanket', 'mud', 'drops', 'rumble', 'legNear', 'neckHead', 'tongue', 'earFar', 'earNear', 'zzz'];
+export const PART_ORDER = ['legFar', 'tail', 'body', 'wet', 'blanket', 'mud', 'drops', 'rumble', 'legNear', 'neckHead', 'tongue', 'earFar', 'earNear', 'horn', 'zzz'];

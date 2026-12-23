@@ -44,30 +44,37 @@ function barnExterior(o) {
   return { wall: lite(wall + gable), roof: lite(roof) + roofShingles + trim, door: lite(door) + `<g filter="url(#felt-lite)">${frame}${leaf(dl - 4, -1)}${leaf(dr + 4, 1)}</g>`, win, lantern, geo: { cx, dl, dr, dTop, ground, dw, lx, ly, bx, bw, wallTop, apex } };
 }
 
-function day1ext(o) {
-  const { W, H, land } = o; const b = barnExterior(o); const g = b.geo;
-  const sid = uid('d1');
-  let far = sky(1, W, H, 0.62);
-  far += star(W * 0.12, H * 0.07, 6) + star(W * 0.82, H * 0.1, 5) + star(W * 0.35, H * 0.05, 4) + star(W * 0.62, H * 0.14, 4);
-  far += cloudStrip(-40, H * 0.2, W * 0.5, 54, '#4B3068', 0.85, 2) + cloudStrip(W * 0.52, H * 0.12, W * 0.55, 64, '#5C3A7C', 0.8, 3) + cloudStrip(W * 0.1, H * 0.34, W * 0.6, 44, '#7A4A86', 0.7, 4);
-  far += band(W, H, H * 0.58, 26, 1.4, 0.4, '#4A2B5E', { cell: 72 }) + `<g>${[0.1, 0.17, 0.22, 0.86, 0.9, 0.95].map((t, i) => pine(W * t, H * 0.64, 40 + (i % 3) * 8, 90 + (i % 2) * 24, '#2E1A48', i)).join('')}</g>`;
-  far += band(W, H, H * 0.66, 20, 1.8, 1.2, '#5C3470', { cell: 72 });
+const TONES = {
+  1: { sky: SKY[1].stops, stars: true, clouds: ['#4B3068', '#5C3A7C', '#7A4A86'], hill1: '#4A2B5E', hill2: '#5C3470', pine: '#2E1A48', ground: '#2F5E6A', seam: '#7FD3D8', glow: 0.7, win: 0.4, puddles: true, tuft: '#E8C873' },
+  2: { sky: ['#C9B5E8', '#F4D3E0', '#FFE9C9'], clouds: ['#E8CFE8', '#F6DCE0', '#FFE6D0'], hill1: '#A58AD0', hill2: '#7FB7B7', pine: '#7A6AA8', ground: '#6FB3A4', seam: '#D9F2E6', glow: 0.35, win: 0.25, tuft: '#F6E3A6' },
+  3: { sky: ['#8FD6E6', '#C8EBE0', '#FFF1C2'], clouds: ['#FFFFFF', '#F4FBF6', '#E8F6EE'], hill1: '#7CC8A8', hill2: '#5FB08F', pine: '#3F8F7A', ground: '#6FC3A8', seam: '#E4F7E0', glow: 0.1, win: 0.05, tuft: '#F6E3A6' },
+  4: { sky: SKY[4].stops, clouds: ['#E88A6A', '#F2A06A', '#FFC27A'], hill1: '#8A3A66', hill2: '#6A2A58', pine: '#4A1C48', ground: '#5E6A4A', seam: '#E8C873', glow: 0.5, win: 0.3, tuft: '#E8B060' },
+  5: { sky: ['#14102C', '#241A44', '#3A2559'], stars: true, clouds: ['#2C2250', '#3A2E66', '#4A3A7A'], hill1: '#2A2050', hill2: '#34286A', pine: '#1A1238', ground: '#24485A', seam: '#6FA7C0', glow: 0.8, win: 0.5, puddles: true, tuft: '#B8923F' },
+};
+function day1ext(o, tone = 1) {
+  const { W, H, land } = o; const T = TONES[tone] || TONES[1]; const b = barnExterior(o); const g = b.geo;
+  let far = `<defs>${grad('sky' + tone, [[0, T.sky[0]], [0.55, T.sky[1]], [0.62, T.sky[2]], [1, T.sky[2]]])}</defs><rect width="${W}" height="${H}" fill="url(#sky${tone})"/>`;
+  if (T.stars) far += star(W * 0.12, H * 0.07, 6) + star(W * 0.82, H * 0.1, 5) + star(W * 0.35, H * 0.05, 4) + star(W * 0.62, H * 0.14, 4) + (tone === 5 ? star(W * 0.9, H * 0.22, 5) + star(W * 0.05, H * 0.25, 4) + star(W * 0.25, H * 0.12, 6) + star(W * 0.72, H * 0.04, 5) : '');
+  if (tone === 3) far += disc(W * 0.86, H * 0.13, 70, '#FFE680', { seed: 9 }) + glow(W * 0.86, H * 0.13, 300, '#FFF3C4', 0.5);
+  if (tone === 2) far += glow(W * 0.14, H * 0.62, 420, '#FFE2B8', 0.7);
+  far += cloudStrip(-40, H * 0.2, W * 0.5, 54, T.clouds[0], 0.85, 2) + cloudStrip(W * 0.52, H * 0.12, W * 0.55, 64, T.clouds[1], 0.8, 3) + cloudStrip(W * 0.1, H * 0.34, W * 0.6, 44, T.clouds[2], 0.7, 4);
+  far += band(W, H, H * 0.58, 26, 1.4, 0.4, T.hill1, { cell: 72 }) + `<g>${[0.1, 0.17, 0.22, 0.86, 0.9, 0.95].map((t, i) => pine(W * t, H * 0.64, 40 + (i % 3) * 8, 90 + (i % 2) * 24, T.pine, i)).join('')}</g>`;
+  far += band(W, H, H * 0.66, 20, 1.8, 1.2, T.hill2, { cell: 72 });
   let mid = b.wall + b.roof + b.win + b.door + b.lantern;
-  // rain barrel on the left
   const rx = g.bx + 20; const ry = g.ground;
   mid += lite(felt([[rx - 70, ry - 120], [rx + 70, ry - 120], [rx + 80, ry], [rx - 80, ry]], '#B98A56', { sharp: true, deep: '#6A4A2A', seed: 12, stitch: null })) + `<rect x="${rx - 78}" y="${ry - 100}" width="156" height="16" fill="${C.teal.base}"/><rect x="${rx - 80}" y="${ry - 40}" width="160" height="16" fill="${C.teal.base}"/>` + running(`M${rx - 78} ${ry - 92}H${rx + 78}M${rx - 80} ${ry - 32}H${rx + 80}`, THREAD, 2.2, [8, 6]);
-  const near = band(W, H, H * 0.79, 12, 2, 0.5, '#2F5E6A', { cell: 80, seam: '#7FD3D8' }) + puddles(W, H, o);
-  const fore = tufts(0, H * 0.99, W, land ? 60 : 44, '#E8C873', { h: 54, seed: 9 }) + tufts(0, H * 1.0, W, 30, '#B8923F', { h: 70, seed: 14, lean: -0.2 });
-  void sid;
+  const near = band(W, H, H * 0.79, 12, 2, 0.5, T.ground, { cell: 80, seam: T.seam }) + (T.puddles ? puddles(W, H, o) : daisies(W, H));
+  const fore = tufts(0, H * 0.99, W, land ? 60 : 44, T.tuft, { h: 54, seed: 9 }) + tufts(0, H * 1.0, W, 30, darker(T.tuft, 0.25), { h: 70, seed: 14, lean: -0.2 });
   return { far, mid, near, fore, geo: g };
 }
+function daisies(W, H) { return `<g>${[[0.1, 0.88], [0.3, 0.93], [0.55, 0.9], [0.8, 0.94], [0.93, 0.87], [0.42, 0.97]].map(([x, y], i) => daisy(W * x, H * y, 16 + (i % 3) * 5, '#FFF8EA', i % 2 ? C.marigold.base : C.raspberry.light, i)).join('')}</g>`; }
 function puddles(W, H, o) {
   let out = '';
   [[0.22, 0.9, 150, 26], [0.68, 0.93, 190, 30], [0.5, 0.86, 120, 20], [0.9, 0.88, 120, 20]].forEach(([x, y, rx, ry], i) => { out += felt(circlePts(W * x, H * y, rx, ry, 10, i), '#2B7E8F', { puff: false, fuzz: 0.3, seed: 40 + i, stitch: '#7FD3D8', gap: 12, len: 3 }) + `<ellipse cx="${W * x - rx * 0.3}" cy="${H * y - ry * 0.2}" rx="${rx * 0.4}" ry="${ry * 0.22}" fill="#fff" opacity=".28"/>` + sequin(W * x + rx * 0.3, H * y + ry * 0.1, 6, '#CFF3F5'); });
   return `<g>${out}</g>`;
 }
 
-function day1int(o) {
+function day1int(o, tone = 1) {
   const { W, H, land } = o; const floor = 0.74 * H; const cx = W / 2;
   const wid = uid('wall');
   let far = `<defs>${grad(wid, [[0, '#4A1C4A'], [1, '#7A2250']])}</defs><rect width="${W}" height="${H}" fill="url(#${wid})"/>`;
@@ -99,10 +106,10 @@ function day1int(o) {
   return { far, mid, near, fore };
 }
 
-const BUILDERS = { '1-ext': day1ext, '1-int': day1int };
+const BUILDERS = { 'barn-ext': day1ext, 'barn-int': day1int };
 export const VIEW_NAMES = Object.keys(BUILDERS);
-export function buildView(name, landscape) {
+export function buildView(name, landscape, tone = 1) {
   const { W, H } = size(landscape); const o = { W, H, land: landscape };
-  const v = BUILDERS[name](o);
+  const v = BUILDERS[name](o, tone);
   return { W, H, layers: { far: v.far, mid: v.mid, near: v.near, fore: v.fore }, geo: v.geo || null };
 }
