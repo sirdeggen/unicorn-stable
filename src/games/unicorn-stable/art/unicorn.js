@@ -1,6 +1,6 @@
 // The felt unicorns, as separate parts so a rig can pose them (DESIGN.md 6.5). SVG strings only.
 // One body generator, four unicorns: Thimble the foal, Clover, Biscuit, Maple, and Plum the felt doll.
-import { blanket, button, felt, knot, running, sample, satin, sequin, smooth } from './felt.js';
+import { blanket, button, circlePts, felt, knot, running, sample, satin, sequin, smooth } from './felt.js';
 import { C, CHEEK, INK, PLUM, THREAD, darker, lighter } from './palette.js';
 
 export const BOX = { w: 640, h: 600 };
@@ -121,7 +121,17 @@ export function unicornParts(s) {
   const ear = (dx, fill, id, inner) => '<g transform="translate(0 26)">' +  felt([[462 + dx, 84], [462 + dx, 46], [480 + dx, 12], [502 + dx, 30], [504 + dx, 76], [492 + dx, 92]], fill, { deep: darker(fill, 0.3), seed: id, fuzz: 0.4 }) + (inner ? felt([[472 + dx, 74], [472 + dx, 50], [482 + dx, 30], [492 + dx, 40], [492 + dx, 68]], CHEEK, { puff: false, seed: id + 1, fuzz: 0 }) : '') + '</g>';
   parts.earFar = { svg: wrap(ear(-20, farCoat, 31, false), lift), pivot: [460, 110 + DY - lift] };
   parts.earNear = { svg: wrap(ear(8, coat, 30, true), lift), pivot: [496, 112 + DY - lift] };
+  parts.wet = { svg: wrap(felt(barrel, PLUM, { puff: false, rim: false, fuzz: 0.3, seed: 85 }).replace('<g>', '<g opacity=".3">') + `<path d="M${hindX - 28} ${top} h${W + 44} V${feet - 20} h-${W + 44}Z" fill="${PLUM}" opacity=".18"/>`, lift), pivot: [240, 300 + DY - lift] };
+  // overlays that facts switch on: a quilted blanket, mud, wet drops, a rumbling tummy, sleepy z's
+  const bl = B([[120, 236], [190, 206], [300, 208], [372, 238], [366, 318], [300, 330], [190, 330], [124, 316]]);
+  parts.blanket = { svg: wrap(felt(bl, C.marigold.base, { deep: C.marigold.deep, stitch: THREAD, gap: 12, len: 6, seed: 81, fuzz: 0.5 }) + [0, 1, 2].map((i) => `<path d="M${150 + i * 66} 222L${150 + i * 66 - 26} 322" stroke="${C.marigold.deep}" stroke-opacity=".55" stroke-width="2.4" stroke-dasharray="7 6" fill="none" stroke-linecap="round"/>`).join('') + button(246, 246, 11, C.raspberry.base) + button(176, 292, 8, C.teal.base) + button(322, 290, 8, C.lilac.base), lift), pivot: [240, 300 + DY - lift] };
+  const mudAt = [[hindX - 6, feet - 120], [hindX + 12, feet - 70], [foreX + 2, feet - 100], [foreX - 14, feet - 50], [250, base - 10], [300, base - 22]];
+  parts.mud = { svg: wrap(mudAt.map(([x, y], i) => felt(circlePts(x, y, 14 + (i % 3) * 5, 10 + (i % 2) * 5, 7, i), '#7A5236', { deep: '#4A3020', seed: 90 + i, fuzz: 0.5 })).join('')), pivot: [240, 300 + DY] };
+  parts.drops = { svg: wrap([0, 1, 2, 3].map((i) => `<path d="M${170 + i * 46} ${base + 12}v${14 + (i % 2) * 8}" stroke="${C.teal.light}" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 7" class="drip d${i}"/>`).join(''), lift), pivot: [240, 300 + DY] };
+  parts.rumble = { svg: wrap(`<path d="M${200} ${base - 36}l12 -10l12 10l12 -10l12 10M${240} ${base - 14}l12 -10l12 10l12 -10" stroke="${C.raspberry.deep}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`, lift), pivot: [240, 300 + DY] };
+  parts.zzz = { svg: wrap(`<g font-family="Sniglet,sans-serif" font-weight="800" fill="${C.cream.base}" stroke="${C.lilac.deep}" stroke-width="3" paint-order="stroke"><text x="540" y="40" font-size="46" class="z z1">z</text><text x="568" y="-6" font-size="36" class="z z2">z</text><text x="590" y="-40" font-size="28" class="z z3">z</text></g>`, lift), pivot: [540, 40 + DY] };
+  parts.tongue = { svg: wrap(`<path d="M566 186q-4 22 8 22q12 0 6 -22z" fill="#F08AA6" stroke="#B04466" stroke-width="2"/>`, lift - 0).replace('translate(0 ', 'translate(0 '), pivot: [572, 190 + DY] };
   return parts;
 }
 
-export const PART_ORDER = ['legFar', 'tail', 'body', 'legNear', 'neckHead', 'earFar', 'earNear'];
+export const PART_ORDER = ['legFar', 'tail', 'body', 'wet', 'blanket', 'mud', 'drops', 'rumble', 'legNear', 'neckHead', 'tongue', 'earFar', 'earNear', 'zzz'];
