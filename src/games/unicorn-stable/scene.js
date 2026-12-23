@@ -46,7 +46,7 @@ export function createScene(app, { view, tone = 1, camera = null }) {
     const pos = app.layout.land ? a.pos.l : a.pos.p; if (!pos) { a.el.hidden = true; return; } a.el.hidden = false;
     const [x, y, hh] = pos; const st = a.el.style; const fl = a.flip ? -1 : 1;
     st.left = `${x}%`; st.top = `${y}%`;
-    if (a.kind === 'u') { st.height = `${hh}%`; st.transform = `translate(-50%,-92.7%) scaleX(${fl})`; }
+    if (a.kind === 'u') { st.height = `${a.id === 'thimble' ? hh * 0.84 : hh}%`; st.transform = `translate(-50%,-92.7%) scaleX(${fl})`; }
     else { const m = personMetrics(a.who, a.pose); st.height = `${hh / m.vis}%`; st.transform = `translate(-50%,-${m.feet * 100}%) scaleX(${fl})`; }
   };
   const scene = {

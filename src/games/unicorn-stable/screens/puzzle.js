@@ -1,6 +1,6 @@
 // The puzzle host: owns the chrome, the autosave, undo, start over, the hint ladder and the test links (DESIGN.md 9.1).
 import { PUZZLES, UI } from '../lines.js';
-import { boardScene, applyScene } from '../scenes.js';
+import { boardScene, boardLayout, applyScene } from '../scenes.js';
 import { createScene } from '../scene.js';
 import { createHints } from '../hint.js';
 import { puzzleOf, rulesFor } from '../puzzles/index.js';
@@ -16,7 +16,7 @@ export function openPuzzle(app, { id, day, then }) {
   let state = save.puzzle && save.puzzle.id === id && save.puzzle.snap ? save.puzzle.snap : rules.start(p);
   let history = []; let solved = false; let finished = false;
   const el = h('div', { class: `screen puzzle t-${p.type}`, 'data-puzzle': id });
-  const def = boardScene(day, replay ? 3 : doneJobs(save, day).length);
+  const def = boardLayout(boardScene(day, replay ? 3 : doneJobs(save, day).length), p.type);
   const scene = createScene(app, { view: def.view, tone: def.tone }); applyScene(scene, def); el.append(scene.el);
   // the very first puzzle of the game shows her what a move looks like after a short quiet, once; everywhere else the wiggle is 25 s and only a wiggle
   const firstEver = id === 'c1-hello' && Object.keys(save.story.done).length === 0; let demoed = false;
