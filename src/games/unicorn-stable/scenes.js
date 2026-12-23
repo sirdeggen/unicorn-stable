@@ -46,7 +46,7 @@ export function boardScene(day, done) {
   const th = (l, p, o = {}) => U('thimble', [trust], l, p, { flip: true, ...o });
   switch (day) {
     case 1: return S('int', { x: 0, y: 0, z: 1 }, [th([x, 82, 34], [Math.min(x, 74), 62, 24]), P('audrey', 'idle', [24, 94, 30], [28, 90, 24])]);
-    case 2: return S('paddock', { x: 0, y: 0, z: 1 }, [th([x, 86, 34], [Math.max(x, 30), 62, 24]), P('audrey', 'idle', [58, 94, 30], [58, 92, 24])]);
+    case 2: return S('paddock', { x: 0, y: 0, z: 1 }, [th([x, 86, 34], [Math.max(x, 30), 62, 24]), P('audrey', 'idle', [34, 94, 30], [40, 92, 24])]);
     case 3: return S('shed', { x: 0, y: 0, z: 1 }, [th([x, 90, 30], [Math.min(x, 82), 62, 22]), U('biscuit', [], [64, 90, 42], [58, 66, 30], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
     case 4: return S('tack', { x: 0, y: 0, z: 1 }, [th([x, 92, 30], [Math.min(x, 82), 62, 22]), U('maple', ['sore'], [68, 92, 46], [56, 68, 32], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
     case 5: return S('int5', { x: 0, y: 0, z: 1 }, [th([x, 90, 34], [Math.min(x, 70), 64, 24]), U('maple', ['sore'], [84, 90, 40], [80, 66, 28], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);

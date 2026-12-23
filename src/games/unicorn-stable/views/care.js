@@ -17,7 +17,7 @@ export function createCareView(host) {
   scene.clearActors();
   scene.person({ who: 'audrey', pose: 'reach', pos: { l: [16, 90, 30], p: [22, 62, 24] } });
   const actors = {};
-  const slots = two ? { thimble: { l: [48, 86, 54], p: [34, 54, 34] }, clover: { l: [82, 88, 54], p: [72, 56, 36] } } : { thimble: { l: [68, 86, 62], p: [62, 54, 40] } };
+  const slots = two ? { thimble: { l: [44, 84, 52], p: [30, 52, 34] }, clover: { l: [82, 86, 50], p: [74, 54, 34] } } : { thimble: { l: [68, 86, 62], p: [62, 54, 40] } };
   for (const id of ids) {
     const a = scene.unicorn({ id, facts: [], pos: slots[id], flip: true }); a.el.dataset.target = `u:${id}`; a.el.classList.add('hit'); actors[id] = a;
   }

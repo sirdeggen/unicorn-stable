@@ -5,7 +5,7 @@ import { level, order, tilt, weigh, weights } from '../src/games/unicorn-stable/
 
 const [s1, s2, s3] = SCALE;
 const sum = (a) => a.reduce((x, y) => x + y, 0);
-const run = (m, p, st) => { for (let n = 0; n < 80; n++) { const s = m.next(p, st); if (!s) return st; const a = s.kind === 'give' ? { give: s.sack, to: s.to } : s.kind === 'compare' ? null : s; if (!a) { st = m.apply(p, st, { sack: s.a, to: 'left' }).state; st = m.apply(p, st, { sack: s.b, to: 'right' }).state; continue; } st = m.apply(p, st, a).state; } throw new Error('no end'); };
+const run = (m, p, st) => { for (let n = 0; n < 80; n++) { const s = m.next(p, st); if (!s) return st; const a = s.kind === 'give' ? { give: s.sack, to: s.to } : s.kind === 'compare' ? m.compareAction(st, s.a, s.b) : s; if (!a) throw new Error('compare with nothing to do'); st = m.apply(p, st, a).state; } throw new Error('no end'); };
 
 test('s1: exactly two ways to level seven, and tilt follows the difference', () => {
   const sols = [];

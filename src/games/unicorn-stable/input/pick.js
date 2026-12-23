@@ -60,14 +60,18 @@ export function bindPick(board, view, { snap = () => Math.max(56, 0.08 * Math.mi
     onSelect(id, targets) { clearRings(); for (const p of board.querySelectorAll('.selected')) p.classList.remove('selected'); if (id !== null) { view.pieceEl(id)?.classList.add('selected'); for (const t of view.targets(id)) { t.classList.add('can', 'pulse'); rings.push(t); } } view.onSelect?.(id); },
   });
   const find = (e, sel) => e.target.closest?.(sel);
+  let turn = null;
   const down = (e) => {
     if (e.button > 0) return;
     const pe = find(e, '[data-piece]:not([data-locked])'); const te = find(e, '[data-target]');
+    turn = pe && pe.hasAttribute('data-tapturn') ? { id: pe.dataset.piece, x: e.clientX, y: e.clientY } : null;
     if (!machine.down(pe ? { piece: pe.dataset.piece } : te ? { target: te.dataset.target } : {}, e.clientX, e.clientY, e.timeStamp, e.pointerId)) return;
     try { board.setPointerCapture(e.pointerId); } catch { /* mouse events may have nothing to capture */ }
   };
   const move = (e) => machine.move(e.clientX, e.clientY, e.pointerId);
   const up = (e) => {
+    if (turn && !machine.dragging && Math.hypot(e.clientX - turn.x, e.clientY - turn.y) < TAP_MOVE) { const id = turn.id; turn = null; machine.cancel(e.pointerId); view.tap?.(id); return; }
+    turn = null;
     let target = null;
     if (machine.dragging) { const els = document.elementsFromPoint(e.clientX, e.clientY); const t = els.find((x) => x.dataset?.target && view.targets(machine.dragging).includes(x)); if (t) target = t.dataset.target; }
     machine.up(e.clientX, e.clientY, e.timeStamp, target, e.pointerId);

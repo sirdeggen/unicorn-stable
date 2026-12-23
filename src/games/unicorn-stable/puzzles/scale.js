@@ -63,23 +63,28 @@ export const order = {
   /** Which way the beam leans now: -1 left side is lighter, 1 heavier, 0 none or level. */
   lean(p, st) { return st.left === null || st.right === null ? 0 : Math.sign(p.hidden[st.left] - p.hidden[st.right]); },
   isSolved: (p, st) => st.row.every((v, i) => v === p.solution[i]),
+  /** The single move that gets sack a onto the left pan and sack b onto the right (or null when both are on the pans). */
+  compareAction(st, a, b) {
+    if (st.left !== null && st.left !== a && st.left !== b) return { sack: st.left, to: 'shelf' };
+    if (st.right !== null && st.right !== a && st.right !== b) return { sack: st.right, to: 'shelf' };
+    const onPan = (x) => st.left === x || st.right === x;
+    if (!onPan(a)) return { sack: a, to: st.left === null ? 'left' : 'right' };
+    if (!onPan(b)) return { sack: b, to: st.left === null ? 'left' : 'right' };
+    return null;
+  },
+  /** Selection by weighing: put wrong sacks back, find the lightest of the rest by comparing, then lay it in the next free place. */
   next(p, st) {
     if (order.isSolved(p, st)) return null;
+    const wrong = st.row.findIndex((v, j) => v !== null && v !== p.solution[j]);
+    if (wrong >= 0) return { kind: 'sack', sack: st.row[wrong], to: 'shelf' };
+    const slot = st.row.findIndex((v) => v === null);
+    const inRow = new Set(st.row.filter((v) => v !== null));
+    const remaining = p.hidden.map((_, i) => i).filter((i) => !inRow.has(i));
     const known = (a, b) => st.seen.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
-    const rowIdx = st.row.map((v, i) => [v, i]).filter(([v]) => v !== null);
-    // adjacent pairs in her row not yet compared
-    for (let k = 0; k + 1 < rowIdx.length; k++) if (!known(rowIdx[k][0], rowIdx[k + 1][0])) return { kind: 'compare', a: rowIdx[k][0], b: rowIdx[k + 1][0] };
-    // first pair out of order, else place the next sack
-    for (let k = 0; k + 1 < rowIdx.length; k++) if (p.hidden[rowIdx[k][0]] > p.hidden[rowIdx[k + 1][0]]) return { kind: 'sack', sack: rowIdx[k][0], to: { row: rowIdx[k + 1][1] } };
-    for (let i = 0; i < p.solution.length; i++) {
-      if (st.row[i] === p.solution[i]) continue;
-      const want = p.solution[i];
-      if (st.row[i] !== null) return { kind: 'sack', sack: st.row[i], to: 'shelf' };
-      const prev = i > 0 ? st.row[i - 1] : null;
-      if (prev !== null && !known(prev, want)) return { kind: 'compare', a: prev, b: want };
-      return { kind: 'sack', sack: want, to: { row: i } };
-    }
-    return null;
+    const lighter = (a, b) => (st.seen.some(([x, y]) => x === a && y === b) ? a : b);
+    let best = remaining[0];
+    for (const r of remaining.slice(1)) { if (!known(best, r)) return { kind: 'compare', a: best, b: r }; best = lighter(best, r); }
+    return { kind: 'sack', sack: best, to: { row: slot } };
   },
   snapshot: (st) => st,
   restore(p, s) {
