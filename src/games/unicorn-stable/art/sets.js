@@ -211,8 +211,8 @@ function meadow(o) {
 import { decor } from './decor.js';
 const BUILDERS = { 'barn-ext': day1ext, 'barn-int': day1int, paddock, shed, tack, meadow };
 export const VIEW_NAMES = Object.keys(BUILDERS);
-export function buildView(name, landscape, tone = 1) {
+export function buildView(name, landscape, tone = 1, opts = {}) {
   const { W, H } = size(landscape); const o = { W, H, land: landscape };
   const v = BUILDERS[name](o, tone);
-  return { W, H, layers: { far: v.far + decor(name, o, v.geo), mid: v.mid, near: v.near, fore: v.fore }, geo: v.geo || null };
+  return { W, H, layers: { far: v.far + decor(name, o, v.geo, opts), mid: v.mid, near: v.near, fore: v.fore }, geo: v.geo || null };
 }

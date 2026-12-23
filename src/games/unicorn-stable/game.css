@@ -187,7 +187,7 @@
 /* trays that wrap into several rows are wide boxes with gaps in them: the gaps must not catch a tap meant for the animal or the board behind */
 .care .tray, .pattern .bowls, .cubbies .rail, .cubbies .tagtray, .qbasket, .pour .pails, .scale .shelf, .apples .shelf, .scale .srow, .gcards { pointer-events: none; }
 .care .tray > *, .pattern .bowls > *, .cubbies .rail > *, .cubbies .tagtray > *, .qbasket > *, .pour .pails > *, .scale .shelf > *, .apples .shelf > *, .scale .srow > *, .gcards > * { pointer-events: auto; }
-.care .tray { position: absolute; left: calc(var(--pad) * 2 + 84px + 64px + 20px + env(safe-area-inset-left)); right: calc(var(--pad) * 2 + 160px + env(safe-area-inset-right)); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap-reverse; gap: 12px; justify-content: center; align-content: flex-end; }
+.care .tray { position: absolute; left: calc(var(--pad) + env(safe-area-inset-left)); right: calc(var(--pad) * 2 + 160px + env(safe-area-inset-right)); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap-reverse; gap: 10px; justify-content: center; align-content: flex-end; }
 .stage.port:not(.narrow) .care .tray { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + 84px + 14px + env(safe-area-inset-bottom)); flex-wrap: nowrap; gap: 8px; }
 .stage.port:not(.narrow) .care .ccard.care-card { width: 88px; height: 100px; margin: 0; font-size: 16px; }
 .stage.narrow .care .tray { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + 84px + 24px + env(safe-area-inset-bottom)); }
@@ -587,3 +587,10 @@
 .stage.narrow .sewing .tab { min-height: 58px; } .stage.narrow .sewing .opt { min-height: 72px; } .stage.narrow .sewing .opt .sw { width: 36px; height: 36px; }
 .stage.narrow .sewing .b-keep { height: 64px; font-size: 22px; padding: 0 22px; top: 41%; }
 .stage.narrow:has(.sewing, .patchbench) .chrome .undo { left: calc(var(--pad) * 2 + 72px + env(safe-area-inset-left)); top: calc(var(--pad) + env(safe-area-inset-top)); bottom: auto; }
+
+/* the free-labels board: the board to the left, the label tags above and the things on a plank below, in two tidy columns on the right */
+.stage.land .cubbies.free .cwall { left: 36%; }
+.stage.land .cubbies.free .tagtray { top: 29%; right: calc(2.5% + env(safe-area-inset-right)); width: 280px; }
+.stage.land .cubbies.free .rail { left: 66%; right: calc(2.5% + env(safe-area-inset-right)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 4px; justify-items: center; align-items: center; padding: 12px 8px 16px; border-radius: 14px; background: var(--grain), repeating-linear-gradient(90deg, #B98A56 0 54px, #A5774A 54px 57px); background-size: 256px, auto; background-blend-mode: soft-light, normal; box-shadow: 0 5px 0 #4A2E1A, 0 10px 14px rgba(36, 10, 43, .4); pointer-events: none; }
+.stage.land .cubbies.free .rail .piece { width: 82px; height: 74px; }
+.stage.land .cubbies.free .rail:empty { display: none; }

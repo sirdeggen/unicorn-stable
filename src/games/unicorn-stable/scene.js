@@ -14,7 +14,7 @@ export const LOOKS = {
 };
 const look = (view, tone) => (LOOKS[view] && (LOOKS[view][tone] || LOOKS[view][1])) || { weather: null, light: [0.5, 0.3, '#FFD38A', 0.3], day: tone };
 
-export function createScene(app, { view, tone = 1, camera = null }) {
+export function createScene(app, { view, tone = 1, camera = null, noBunting = false }) {
   const el = h('div', { class: 'scene', 'data-view': view });
   const layerEls = {}; let land = null; let cam = camera || { x: 0, y: 0, z: 1 };
   for (const k of LAYERS) { layerEls[k] = h('div', { class: `layer ${k}` }); }
@@ -33,7 +33,7 @@ export function createScene(app, { view, tone = 1, camera = null }) {
   const rebuild = () => {
     const now = app.layout.land;
     if (now === land) return; land = now;
-    const v = buildView(view, now, tone);
+    const v = buildView(view, now, tone, { noBunting });
     for (const k of LAYERS) layerEls[k].innerHTML = `<svg viewBox="0 0 ${v.W} ${v.H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${v.layers[k]}</svg>`;
     scene.geo = v.geo;
   };

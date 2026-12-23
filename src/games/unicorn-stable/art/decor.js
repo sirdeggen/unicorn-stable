@@ -40,12 +40,12 @@ function tools(x, y, s = 1) {
 }
 
 /** What each place adds in its far layer, given its size and the geometry its builder returned. */
-export function decor(name, { W, H, land }, geo = {}) {
+export function decor(name, { W, H, land }, geo = {}, { noBunting = false } = {}) {
   if (name === 'paddock') {
     const roofX = geo.bx + geo.bw / 2; const roofY = geo.top - geo.bw * 0.3;
-    return bunting(W * (land ? 0.36 : 0.3), H * 0.1, W * 0.94, H * (land ? 0.17 : 0.14), 70, land ? 9 : 7, 1) + vane(roofX, roofY + 6, land ? 1 : 0.9) + birds(W, H, land ? [[0.3, 70, 1], [0.34, 90, 0.8], [0.24, 120, 0.7]] : [[0.3, 80, 1], [0.35, 110, 0.8]]);
+    return (noBunting ? '' : bunting(W * (land ? 0.36 : 0.3), H * 0.1, W * 0.94, H * (land ? 0.17 : 0.14), 70, land ? 9 : 7, 1)) + vane(roofX, roofY + 6, land ? 1 : 0.9) + birds(W, H, land ? [[0.3, 70, 1], [0.34, 90, 0.8], [0.24, 120, 0.7]] : [[0.3, 80, 1], [0.35, 110, 0.8]]);
   }
-  if (name === 'meadow') return bunting(W * (land ? 0.5 : 0.35), H * 0.2, W * 0.97, H * 0.27, 60, land ? 8 : 6, 2) + birds(W, H, [[0.13, 80, 1], [0.2, 100, 0.8], [0.09, 130, 0.7]]);
+  if (name === 'meadow') return (noBunting ? '' : bunting(W * (land ? 0.5 : 0.35), H * 0.2, W * 0.97, H * 0.27, 60, land ? 8 : 6, 2)) + birds(W, H, [[0.13, 80, 1], [0.2, 100, 0.8], [0.09, 130, 0.7]]);
   if (name === 'shed') return tools(W * (land ? 0.56 : 0.4), H * 0.12, land ? 1 : 0.9) + `<g class="dc-lantern" style="transform-origin:${f1(W * 0.46)}px 0px"><path d="M${f1(W * 0.46)} 0V${f1(H * 0.13)}" stroke="#4A2E1A" stroke-width="4"/>${felt([[W * 0.46 - 26, H * 0.13], [W * 0.46 + 26, H * 0.13], [W * 0.46 + 30, H * 0.13 + 64], [W * 0.46 - 30, H * 0.13 + 64]], '#8A6A3A', { sharp: true, deep: '#4A2E1A', seed: 31, stitch: null })}<rect x="${f1(W * 0.46 - 18)}" y="${f1(H * 0.13 + 12)}" width="36" height="40" rx="8" fill="#FFE9A8"/><circle cx="${f1(W * 0.46)}" cy="${f1(H * 0.13 + 32)}" r="42" fill="#FFE9A8" opacity=".25"/></g>`;
   return '';
 }
