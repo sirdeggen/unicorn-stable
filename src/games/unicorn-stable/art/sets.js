@@ -170,7 +170,10 @@ function tack(o) {
   let mid = '';
   // saddles on racks and a shelf of brushes
   const sad = (x, y, k) => lite(`<rect x="${x - 10}" y="${y - 6}" width="${130}" height="16" rx="7" fill="#3C1840"/>` + felt([[x, y], [x + 110, y], [x + 120, y + 50], [x + 100, y + 80], [x + 10, y + 80], [x - 6, y + 50]], '#B8603C', { deep: '#6A2E1C', seed: 60 + k, stitch: '#F6E3A6', gap: 12, len: 5 }) + felt([[x + 20, y + 20], [x + 90, y + 20], [x + 86, y + 56], [x + 24, y + 56]], '#D8884E', { deep: '#6A2E1C', seed: 64 + k, puff: false }));
-  mid += sad(W * 0.06, H * 0.2, 0) + sad(W * 0.06, H * 0.42, 1);
+  mid += `<g transform="translate(${W * 0.03} ${H * 0.16}) scale(1.35)">${sad(0, 0, 0)}</g><g transform="translate(${W * 0.03} ${H * 0.4}) scale(1.35)">${sad(0, 0, 1)}</g>`;
+  const clx = W * (land ? 0.42 : 0.3); const cly = H * 0.17;
+  mid += lite(disc(clx, cly, 62, '#FFF1DA', { stitch: '#D83C78', seed: 3 })) + `<path d="M${clx} ${cly}V${cly - 38}M${clx} ${cly}L${clx + 28} ${cly + 14}" stroke="#3A1E3C" stroke-width="6" stroke-linecap="round"/>` + [0, 1, 2, 3].map((i) => `<circle cx="${clx + Math.cos(i * 1.571) * 46}" cy="${cly + Math.sin(i * 1.571) * 46}" r="4" fill="#7A2F66"/>`).join('');
+  mid += [0, 1, 2].map((i) => { const hx = W * (land ? 0.34 : 0.22) + i * 80; const hy = H * 0.57; return `<path d="M${hx - 22} ${hy + 14}V${hy - 6}A22 22 0 1 1 ${hx + 22} ${hy - 6}V${hy + 14}" fill="none" stroke="#6A6A78" stroke-width="13" stroke-linecap="round" transform="translate(2 3)" opacity=".5"/><path d="M${hx - 22} ${hy + 14}V${hy - 6}A22 22 0 1 1 ${hx + 22} ${hy - 6}V${hy + 14}" fill="none" stroke="#C9C9D0" stroke-width="11" stroke-linecap="round"/><circle cx="${hx - 22}" cy="${hy}" r="2.6" fill="#6A6A78"/><circle cx="${hx + 22}" cy="${hy}" r="2.6" fill="#6A6A78"/>`; }).join('');
   mid += lite(`<rect x="${W * 0.06}" y="${H * 0.62}" width="${W * 0.2}" height="16" fill="#3C1840"/>` + [0, 1, 2, 3].map((i) => felt([[W * 0.07 + i * 62, H * 0.62 - 12], [W * 0.07 + i * 62 + 44, H * 0.62 - 12], [W * 0.07 + i * 62 + 40, H * 0.62 - 70], [W * 0.07 + i * 62 + 4, H * 0.62 - 70]], [C.raspberry.base, C.teal.base, C.lilac.base, C.marigold.base][i], { sharp: true, deep: PLUM, seed: 70 + i, stitch: THREAD, gap: 10, len: 4 })).join(''));
   mid += `<path d="M${W * 0.3} ${H * 0.2}q40 70 0 150M${W * 0.36} ${H * 0.2}q-30 90 10 170" stroke="#F2B31F" stroke-width="9" fill="none" stroke-linecap="round"/>` + running(`M${W * 0.3} ${H * 0.2}q40 70 0 150`, '#FFF1DA', 2.4, [8, 7]);
   // a cobweb stitched in the corner
@@ -184,7 +187,8 @@ function tack(o) {
 function meadow(o) {
   const { W, H, land } = o;
   let far = `<defs>${grad('skym', [[0, '#8FD6C7'], [0.45, '#C8EBA8'], [0.62, '#FFF1C2'], [1, '#FFF1C2']])}</defs><rect width="${W}" height="${H}" fill="url(#skym)"/>` + disc(W * 0.8, H * 0.12, 64, '#FFE680', { seed: 4 }) + glow(W * 0.8, H * 0.12, 360, '#FFF3C4', 0.6);
-  far += cloudStrip(W * 0.04, H * 0.14, W * 0.42, 44, '#FFFFFF', 0.9, 2) + cloudStrip(W * 0.4, H * 0.24, W * 0.5, 40, '#F4FBF6', 0.8, 3);
+  far += [['#D83C78', 0], ['#F2B31F', 26], ['#6FC3A8', 52], ['#1F9AA6', 78], ['#B79AE3', 104]].map(([c, r]) => `<path d="M${W * 0.08 + r} ${H * 0.52}A${W * 0.3 - r} ${W * 0.3 - r} 0 0 1 ${W * 0.68 - r} ${H * 0.52}" fill="none" stroke="${c}" stroke-width="26" opacity=".55" stroke-linecap="round"/>`).join('') + running(`M${W * 0.1} ${H * 0.52}A${W * 0.28} ${W * 0.28} 0 0 1 ${W * 0.66} ${H * 0.52}`, '#FFFFFF', 3, [10, 12], 0.6);
+  far += cloudStrip(W * 0.04, H * 0.14, W * 0.42, 44, '#FFFFFF', 0.9, 2) + cloudStrip(W * 0.4, H * 0.24, W * 0.5, 40, '#F4FBF6', 0.8, 3) + [[0.62, 0.2], [0.7, 0.16], [0.76, 0.22]].map(([x, y]) => `<path d="M${W * x} ${H * y}q16 -16 32 0q16 -16 32 0" stroke="#3A1E3C" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('');
   // patchwork fields on the far hills
   const field = (y, amp, cols, seed, cell) => band(W, H, y, amp, 1.2, seed, cols, { cell, seam: '#F2FFE8' });
   far += field(H * 0.5, 28, '#9ED8A0', 0.3, 70) + field(H * 0.56, 22, '#6FC3A8', 1.4, 76) + field(H * 0.62, 20, '#8CD08A', 2.6, 80);
