@@ -18,7 +18,7 @@ export function emptySave() {
   return {
     v: 2, settings: { voice: true, sound: true },
     story: { day: 1, started: false, done: {}, choices: {}, mended: {}, words: {}, where: null, finished: false, thread: null },
-    puzzle: null, work: {}, quilt: { free: [] }, wardrobe: { look: copyLook(STARTER), outfits: [] },
+    puzzle: null, work: {}, quilt: { free: [], draft: null }, wardrobe: { look: copyLook(STARTER), outfits: [] },
   };
 }
 
@@ -77,6 +77,7 @@ export function sanitizeSave(raw) {
     s.puzzle = { id: raw.puzzle.id, snap };
   }
   if (isRec(raw.work)) for (const [id, w] of Object.entries(raw.work)) { const c = ALL_IDS.includes(id) ? cleanWork(id, w) : undefined; if (c !== undefined) s.work[id] = c; }
+  if (isRec(raw.quilt) && raw.quilt.draft) s.quilt.draft = cleanPatch(raw.quilt.draft);
   if (isRec(raw.quilt) && Array.isArray(raw.quilt.free)) for (const p of raw.quilt.free) { const c = s.quilt.free.length < FREE_MAX ? cleanPatch(p) : null; if (c) s.quilt.free.push(c); }
   if (isRec(raw.wardrobe)) {
     s.wardrobe.look = decodeLook(raw.wardrobe.look);
@@ -104,7 +105,7 @@ export function createStore(storage = safeStorage(), { delay = 250, schedule = (
     update(fn, { now = false } = {}) { fn(state); if (now) { if (timer) cancel(timer); write(); } else if (!timer) timer = schedule(write, delay); },
     flush() { if (timer) { cancel(timer); } write(); },
     /** New game: story, puzzle and work start again; settings, the sewing room and free squares stay. */
-    reset() { const keep = state; state = emptySave(); state.settings = keep.settings; state.wardrobe = keep.wardrobe; state.quilt.free = keep.quilt.free; api.flush(); },
+    reset() { const keep = state; state = emptySave(); state.settings = keep.settings; state.wardrobe = keep.wardrobe; state.quilt.free = keep.quilt.free; state.quilt.draft = keep.quilt.draft; api.flush(); },
     get broken() { return broken; },
   };
   if (globalThis.addEventListener) {

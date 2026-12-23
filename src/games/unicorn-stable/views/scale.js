@@ -133,7 +133,7 @@ export function createApplesView(host) {
   const weighBtn = fbtn({ name: 'weigh', label: UI.puzzle.weigh, ic: 'weigh', tone: 'raspberry', size: 'main', cls: 'b-weigh', onPress: () => { app.felt.play('button'); host.act({ weigh: true }); } });
   let marking = false;
   const markBtn = h('button', { type: 'button', class: 'markbtn rbtn tone-t s64', 'data-btn': 'mark', 'aria-label': 'Leaf markers' }, h('span', { class: 'disc', html: icon('leaf') }), h('span', { class: 'cap' }, 'Markers'));
-  markBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); marking = !marking; markBtn.classList.toggle('on', marking); app.felt.play('button'); });
+  markBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); marking = !marking; markBtn.classList.toggle('on', marking); app.felt.play('button'); if (marking) host.say([['narrator', 'Tap an apple to pin a leaf on it.']]); });
   el.append(basket, spools, weighBtn, markBtn);
   const pieces = {};
   host.scene.clearActors();
@@ -146,7 +146,7 @@ export function createApplesView(host) {
     drop(pid, tid) { const i = +pid.slice(2); if (tid === 'give:thimble') return void host.act({ give: i }); host.act({ apple: i, to: tid === 'shelf' ? 'basket' : tid.slice(4) }); },
   });
   // in marker mode a tap on an apple pins or changes its leaf instead of selecting it
-  host.el.addEventListener('pointerdown', (e) => { const pe = e.target.closest?.('[data-piece]'); if (marking && pe && pe.dataset.piece.startsWith('a:')) { e.stopPropagation(); e.preventDefault(); host.act({ mark: +pe.dataset.piece.slice(2) }); } }, true);
+  host.el.addEventListener('pointerdown', (e) => { const pe = e.target.closest?.('[data-piece]'); if (marking && pe && pe.dataset.piece.startsWith('a:')) { e.stopPropagation(); e.preventDefault(); marking = false; markBtn.classList.remove('on'); host.act({ mark: +pe.dataset.piece.slice(2) }); } }, true);
   let resting = false;
   const render = (state, o = {}) => {
     for (const e of [board.items('left'), board.items('right'), basket]) e.replaceChildren();

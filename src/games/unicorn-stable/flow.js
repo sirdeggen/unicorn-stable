@@ -44,7 +44,7 @@ export function installFlow(app) {
     linesPage(day, ch.closing, endScene(day), () => { if (day === 6) app.go('finalstitch', { day }); else app.go('square', { day }); });
   };
   app.closing = closing;
-  app.rest = (day) => { store.update((d) => { d.story.where = { screen: 'rest', day, card: 0 }; d.story.day = Math.min(6, day); }, { now: true }); app.go('rest', { day }); };
+  app.rest = (day, fresh = false) => { store.update((d) => { d.story.where = { screen: 'rest', day, card: 0 }; d.story.day = Math.min(6, day); }, { now: true }); app.go('rest', { day, fresh }); };
   app.resume = () => {
     const t = resumeTarget(store.get());
     switch (t.screen) {

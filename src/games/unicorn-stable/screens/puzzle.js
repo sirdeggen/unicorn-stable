@@ -18,7 +18,9 @@ export function openPuzzle(app, { id, day, then }) {
   const el = h('div', { class: `screen puzzle t-${p.type}`, 'data-puzzle': id });
   const def = boardScene(day, replay ? 3 : doneJobs(save, day).length);
   const scene = createScene(app, { view: def.view, tone: def.tone }); applyScene(scene, def); el.append(scene.el);
-  const hints = createHints({ onWiggle: () => app.chrome.wiggleHelp() });
+  // the very first puzzle of the game shows her what a move looks like after a short quiet, once; everywhere else the wiggle is 25 s and only a wiggle
+  const firstEver = id === 'c1-hello' && Object.keys(save.story.done).length === 0; let demoed = false;
+  const hints = createHints({ idleMs: firstEver ? 8000 : undefined, onWiggle: () => { app.chrome.wiggleHelp(); if (firstEver && !demoed && !solved) { demoed = true; const step = rules.next(p, state); const loc = step && view.locate(step); if (loc && loc.action) view.demo(loc); } } });
   const asked = new Set();
   const host = {
     app, p, rules, day, scene, el, replay, say: (l, o) => app.say(l, o), felt: app.felt,

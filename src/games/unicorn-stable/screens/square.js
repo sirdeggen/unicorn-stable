@@ -11,7 +11,7 @@ export function openSquare(app, { day }) {
   const hoop = h('div', { class: 'hoop' }, h('div', { class: 'sqwrap', html: daySquare(day, app.store.get()) }), h('i', { class: 'needle' }));
   el.append(hoop);
   scene.person({ who: 'audrey', pose: 'kneel', pos: { l: [84, 96, 34], p: [74, 92, 24] } });
-  const next = fbtn({ name: 'next', label: 'Next', ic: 'next', size: 'main', cls: 'b-next', onPress: () => { app.felt.play('button'); app.rest(day); } }); next.hidden = true; el.append(next);
+  const next = fbtn({ name: 'next', label: 'Next', ic: 'next', size: 'main', cls: 'b-next', onPress: () => { app.felt.play('button'); app.rest(day, true); } }); next.hidden = true; el.append(next);
   let done = false;
   const finish = () => { if (done) return; done = true; hoop.classList.add('skip'); next.hidden = false; };
   el.addEventListener('pointerdown', (e) => { if (!e.target.closest('[data-btn]')) finish(); });

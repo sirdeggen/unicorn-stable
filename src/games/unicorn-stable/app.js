@@ -63,8 +63,8 @@ export function createApp(root, { audio, onHome }) {
       const text = list.map((l) => l[1]).join(' ');
       for (const t of app.session.seq || []) clearTimeout(t); app.session.seq = [];
       app.session.lastLine = text; app.session.lines = list;
-      // on a narrow phone the lines come one after another, so the strip never covers the board
-      if (list.length > 1 && layout.W < 560) { chrome.setLine(list[0][1]); let at = 0; list.slice(0, -1).forEach((l, i) => { at += 1800 + 62 * l[1].length; app.session.seq.push(setTimeout(() => chrome.setLine(list[i + 1][1]), at)); }); } else chrome.setLine(text);
+      // a long speech, or any speech on a narrow phone, comes one line after another, so the strip never covers the board or runs past three lines
+      if (list.length > 1 && (layout.W < 560 || text.length > 60)) { chrome.setLine(list[0][1]); let at = 0; list.slice(0, -1).forEach((l, i) => { at += 1800 + 62 * l[1].length; app.session.seq.push(setTimeout(() => chrome.setLine(list[i + 1][1]), at)); }); } else chrome.setLine(text);
       voice.cancel();
       if (speak && store.get().settings.voice) {
         let chain = Promise.resolve();
@@ -94,9 +94,9 @@ export function createApp(root, { audio, onHome }) {
     },
     /** A picture-and-words card above everything: the grown-ups sheet, the New game question. */
     overlay(name, el) {
-      overlayName = name; hushPointers(600); busyUntil = performance.now() + 600;
+      overlayName = name; hushPointers(600); busyUntil = performance.now() + 600; chromeEl.classList.add('overlaid');
       const wrap = h('div', { class: `overlay ${name}` }, el); overlays.append(wrap);
-      return { el: wrap, close() { wrap.remove(); overlayName = null; hushPointers(600); busyUntil = performance.now() + 600; } };
+      return { el: wrap, close() { wrap.remove(); overlayName = null; chromeEl.classList.remove('overlaid'); hushPointers(600); busyUntil = performance.now() + 600; } };
     },
     // the story flow (begin, resume, askNewGame, openGrownups, openPuzzle, afterPuzzle) is added by flow.js
     destroy() { ro.disconnect(); window.removeEventListener('resize', measure); ticker.destroy(); felt.destroy(); voice.destroy(); store.flush(); stage.remove(); },
@@ -124,8 +124,8 @@ export function createApp(root, { audio, onHome }) {
   const press = (k) => () => { app.felt.play('button'); handlers[k]?.(); };
   const btns = {
     home: rbtn({ name: 'home', label: UI.common.home, ic: 'home', tone: 'teal', size: 84, aria: 'Home', onPress: () => { app.felt.play('button'); app.store.flush(); app.onHome(); }, cls: 'home' }),
-    sound: rbtn({ name: 'sound', ic: 'sound', tone: 'wine', size: 64, aria: UI.common.sound, onPress: () => { app.store.update((d) => { d.settings.sound = !d.settings.sound; }, { now: true }); sync(); if (app.settings().sound) app.felt.play('button'); }, cls: 'toggle' }),
-    voice: rbtn({ name: 'voice', ic: 'voice', tone: 'wine', size: 64, aria: UI.common.voice, onPress: () => { app.store.update((d) => { d.settings.voice = !d.settings.voice; }, { now: true }); sync(); if (!app.settings().voice) voice.cancel(); }, cls: 'toggle' }),
+    sound: rbtn({ name: 'sound', label: UI.common.sound, ic: 'sound', tone: 'wine', size: 64, aria: UI.common.sound, onPress: () => { app.store.update((d) => { d.settings.sound = !d.settings.sound; }, { now: true }); sync(); if (app.settings().sound) app.felt.play('button'); }, cls: 'toggle' }),
+    voice: rbtn({ name: 'voice', label: UI.common.voice, ic: 'voice', tone: 'wine', size: 64, aria: UI.common.voice, onPress: () => { app.store.update((d) => { d.settings.voice = !d.settings.voice; }, { now: true }); sync(); if (!app.settings().voice) voice.cancel(); }, cls: 'toggle' }),
     help: rbtn({ name: 'help', label: UI.common.help, ic: 'help', tone: 'marigold', size: 84, aria: UI.common.help, onPress: press('help'), cls: 'help' }),
     undo: rbtn({ name: 'undo', label: UI.common.undo, ic: 'undo', tone: 'lilac', size: 84, aria: UI.common.undo, onPress: press('undo'), cls: 'undo' }),
     startover: rbtn({ name: 'startover', label: UI.common.startOver, ic: 'startover', tone: 'wine', size: 64, aria: UI.common.startOver, onPress: press('startover'), cls: 'startover' }),

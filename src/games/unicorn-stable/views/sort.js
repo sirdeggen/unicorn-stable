@@ -71,9 +71,9 @@ export function createSortView(host) {
       if (r >= 0) { crooked(cells[`${r}:${c}`]); if (why.includes('col')) { heads[`col:${c}`]?.classList.add('pulse'); setTimeout(() => heads[`col:${c}`]?.classList.remove('pulse'), 1000); } if (why.includes('row')) { heads[`row:${r}`]?.classList.add('pulse'); setTimeout(() => heads[`row:${r}`]?.classList.remove('pulse'), 1000); } const cov = (heads[`row:${r}`] || {}).querySelector?.('.cover'); if (cov && why.includes('row')) { cov.classList.add('pulse'); setTimeout(() => cov.classList.remove('pulse'), 1000); } }
     },
     locate(step) {
-      if (step.kind === 'item') { const from = pieces[`i:${step.item}`]; const to = step.to === 'rail' ? rail : cells[step.to.join(':')]; return { kind: 'drag', from: centre(from), to: centre(to), action: { item: step.item, to: step.to }, note: `${step.item} to cubby ${step.to}`, look: [wall], step: [from, to] }; }
+      if (step.kind === 'item') { const from = pieces[`i:${step.item}`]; const to = step.to === 'rail' ? rail : cells[step.to.join(':')]; return { kind: 'drag', from: centre(from), to: centre(to), action: { item: step.item, to: step.to }, note: `${step.item} to cubby ${step.to}`, look: step.to === 'rail' ? [wall] : [heads[`row:${step.to[0]}`], heads[`col:${step.to[1]}`]].filter(Boolean), step: [from, to] }; }
       const [attr, val] = step.tag; const from = pieces[`t:${attr}:${val}`]; const to = step.to === 'tray' ? tray : heads[`${step.to[0]}:${step.to[1]}`];
-      return { kind: 'drag', from: centre(from), to: centre(to), action: { tag: step.tag, to: step.to }, note: `label ${val}`, look: [wall, tray], step: [from, to] };
+      return { kind: 'drag', from: centre(from), to: centre(to), action: { tag: step.tag, to: step.to }, note: `label ${val}`, look: [heads[`${step.to[0]}:${step.to[1]}`], tray].filter(Boolean), step: [from, to] };
     },
     async demo(loc) { await app.demoHand(loc); host.act(loc.action); },
     work: (state) => (free ? { rowAttr: state.rowAttr, colAttr: state.colAttr } : undefined),

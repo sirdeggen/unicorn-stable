@@ -56,7 +56,7 @@ export const CHAPTERS = [
       after: 0, scene: 'c1-corner', ask: ['narrator', 'Thimble is in the far corner. What do you do?'],
       options: [
         { id: 'walk', label: 'Walk up to her', say: 'I will go to her.', result: [['narrator', 'Thimble backs into the wall, head high, eyes wide.'], ['mommy', 'Too fast and too tall. Try making yourself small.']], mend: 'wait' },
-        { id: 'wait', label: 'Sit down and wait', say: 'I will sit and wait.', result: [['narrator', 'You sit still. One ear turns toward you.'], ['mommy', 'Well done. Waiting is a way of asking.']] },
+        { id: 'wait', label: 'Sit down and wait', say: 'I will sit and wait.', result: [['narrator', 'You sit still. One ear turns toward you.'], ['mommy', 'That helped. Waiting is a way of asking.']] },
       ],
     },
     wordLine: ['narrator', 'Body language is how a body says what it feels.'],

@@ -20,7 +20,7 @@ export function quiltLine(app, { free = false, onPick } = {}) {
   return wrap;
 }
 
-export function openRest(app, { day }) {
+export function openRest(app, { day, fresh = false }) {
   const ch = CHAPTERS[day - 1]; const el = h('div', { class: 'screen rest' });
   const def = restScene(day); const scene = createScene(app, { view: def.view, tone: def.tone }); applyScene(scene, def); scene.layout(); el.append(scene.el);
   el.append(quiltLine(app, { onPick: (k, i) => app.go('jobs', { day: i }) }));
@@ -36,7 +36,7 @@ export function openRest(app, { day }) {
   el.addEventListener('pointerdown', (e) => { if (el.classList.contains('looking')) tapAnimal(e); });
   app.store.update((d) => { d.story.where = { screen: 'rest', day, card: 0 }; }, { now: true });
   app.chrome.set({ strip: true });
-  if (restPause(app.session)) app.say(UI.rest.pause.map((t) => ['narrator', t])); else app.say([['narrator', ch.square]]);
+  if (restPause(app.session, fresh)) app.say(UI.rest.pause.map((t) => ['narrator', t])); else app.say([['narrator', ch.square]]);
   app.felt.tune(day); app.felt.ambient(null);
   const off = app.onResize(() => scene.layout());
   return { el, strip: 'mid', state: () => ({}), destroy() { off(); taps.forEach(clearTimeout); scene.destroy(); } };

@@ -72,3 +72,11 @@ test('store: storage that throws still lets the game play; a good store writes a
   s2.reset(); assert.equal(s2.get().story.done['c1-hello'], undefined); assert.equal(s2.get().wardrobe.look.coat, 'rose');
   assert.equal(readStorage(ok).story.done['c1-hello'], undefined);
 });
+
+test('save: the patch she is stitching is kept as a draft, cleaned, and survives New game', () => {
+  const raw = { v: 2, quilt: { free: [], draft: { bg: 'T', items: [{ t: 'button', x: 0.4, y: 2, s: 1, c: 'M', h: 2 }, { t: 'oops' }] } } };
+  const s = sanitizeSave(raw);
+  assert.equal(s.quilt.draft.bg, 'T'); assert.equal(s.quilt.draft.items.length, 1); assert.equal(s.quilt.draft.items[0].y, 1);
+  assert.equal(sanitizeSave({ v: 2, quilt: { draft: { bg: 'Q', items: [] } } }).quilt.draft, null);
+  assert.equal(emptySave().quilt.draft, null);
+});
