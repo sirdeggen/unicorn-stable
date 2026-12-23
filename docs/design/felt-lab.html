@@ -1,0 +1,179 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Unicorn Stable felt lab</title>
+<style>
+  html,body{margin:0;background:#3a2347;font:14px system-ui}
+  svg{display:block}
+</style>
+<body>
+<svg id="sheet" width="1600" height="1000" viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- RECIPE 1: felt. Hand-cut wobble, fibre fray, wool grain. Baked once per piece in the game, live here. -->
+  <filter id="felt" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="3" result="fib"/>
+    <feDisplacementMap in="cut" in2="fib" scale="2.6" xChannelSelector="G" yChannelSelector="B" result="fray"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.55" numOctaves="3" seed="11" result="wool"/>
+    <feColorMatrix in="wool" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.04  0 0 0 0 0.16  0.9 0 0 0 -0.4" result="woolA"/>
+    <feColorMatrix in="wool" type="matrix" values="0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.95  0 0.9 0 0 -0.4" result="fluffA"/>
+    <feComposite in="woolA" in2="fray" operator="in" result="woolIn"/>
+    <feComposite in="fluffA" in2="fray" operator="in" result="fluffIn"/>
+    <feMerge result="m"><feMergeNode in="fray"/><feMergeNode in="woolIn"/><feMergeNode in="fluffIn"/></feMerge>
+  </filter>
+  <filter id="lift" x="-10%" y="-10%" width="130%" height="140%">
+    <feDropShadow dx="2.5" dy="4" stdDeviation="3.2" flood-color="#240a2b" flood-opacity="0.5"/>
+  </filter>
+  <!-- thread: a twisted look from a dark core, a thin highlight and a tiny shadow -->
+  <filter id="thread-shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0.8" dy="1.2" stdDeviation="0.7" flood-color="#2a0f2e" flood-opacity="0.45"/></filter>
+  <!-- quilt puff: each puff lit from the upper left -->
+  <radialGradient id="puff" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0f2e" stop-opacity="0.28"/></radialGradient>
+  <radialGradient id="sequin" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.15"/><stop offset="1" stop-color="#000" stop-opacity="0.28"/></radialGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0f2e" stop-opacity="0.18"/></linearGradient>
+  <!-- satin stitch: fine slanted lines; angle set by patternTransform -->
+  <pattern id="satin-R" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(62)"><rect width="2.6" height="2.6" fill="#d83c78"/><rect width="1.2" height="2.6" fill="#f06a9b"/><rect x="2.1" width="0.5" height="2.6" fill="#8c1f4e"/></pattern>
+  <pattern id="satin-M" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-70)"><rect width="2.6" height="2.6" fill="#f2b31f"/><rect width="1.2" height="2.6" fill="#ffd966"/><rect x="2.1" width="0.5" height="2.6" fill="#b07c08"/></pattern>
+  <pattern id="satin-L" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(80)"><rect width="2.6" height="2.6" fill="#b79ae3"/><rect width="1.2" height="2.6" fill="#dccbf6"/><rect x="2.1" width="0.5" height="2.6" fill="#7b5db0"/></pattern>
+  <clipPath id="maneClip"><path id="manePath" d="M0 0"/></clipPath>
+</defs>
+<rect width="1600" height="1000" fill="#4b2b57"/>
+<g id="quilt"></g>
+<g id="things"></g>
+</svg>
+<script>
+const NS='http://www.w3.org/2000/svg'; const $=(id)=>document.getElementById(id);
+const el=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+// seeded rng
+let _s=7; const rnd=()=>{_s=(_s*1664525+1013904223)>>>0;return (_s>>>8)/16777216;};
+
+// RECIPE 2: quilted ground. Diamonds of padded fabric with stitched seams between them.
+function quiltGround(g,x,y,w,h,base,cell=70){
+  el('rect',{x,y,width:w,height:h,fill:base},g);
+  const d=[]; const clip=el('clipPath',{id:'qc'},$('sheet').querySelector('defs')); el('rect',{x,y,width:w,height:h},clip);
+  const gg=el('g',{'clip-path':'url(#qc)'},g);
+  for(let r=-1;r<h/cell*2+2;r++)for(let c=-1;c<w/cell*2+2;c++){
+    const cx=x+c*cell/1+ (r%2?cell/2:0), cy=y+r*cell/2;
+    el('path',{d:`M${cx} ${cy-cell/2} L${cx+cell/2} ${cy} L${cx} ${cy+cell/2} L${cx-cell/2} ${cy}Z`,fill:'url(#puff)',stroke:'none'},gg);
+  }
+  // seams: running stitches along both diagonals
+  for(let k=-12;k<30;k++){
+    const a=`M${x+k*cell} ${y} L${x+k*cell+h} ${y+h}`, b=`M${x+k*cell+h} ${y} L${x+k*cell} ${y+h}`;
+    for(const dd of [a,b]) running(gg,dd,'#e9b6d6',2.2,[7,6],0.55);
+  }
+  // grain over everything
+  el('rect',{x,y,width:w,height:h,fill:'url(#grain)',style:'mix-blend-mode:soft-light',opacity:0.8},g);
+}
+// RECIPE 3: running stitch with shadow and highlight
+function running(g,d,color,width=3,dash=[7,5],opacity=1){
+  const gp=el('g',{opacity,filter:'url(#thread-shadow)'},g);
+  el('path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round','stroke-dasharray':dash.join(' ')},gp);
+  el('path',{d,fill:'none',stroke:'#fff','stroke-opacity':0.35,'stroke-width':width*0.3,'stroke-linecap':'round','stroke-dasharray':dash.join(' '),transform:'translate(-0.5,-0.6)'},gp);
+  return gp;
+}
+// RECIPE 4: blanket stitch along any path: a base thread plus L-shaped stitches that stand off the edge.
+function blanket(g,pathEl,color,{gap=11,len=8,width=2.6,inward=true}={}){
+  const L=pathEl.getTotalLength(); const gp=el('g',{filter:'url(#thread-shadow)'},g); let dd='';
+  for(let s=0;s<L;s+=gap){
+    const p=pathEl.getPointAtLength(s), q=pathEl.getPointAtLength(Math.min(L,s+1)); let tx=q.x-p.x, ty=q.y-p.y; const n=Math.hypot(tx,ty)||1; tx/=n; ty/=n;
+    const nx=ty*(inward?1:-1), ny=-tx*(inward?1:-1); const j=(rnd()-0.5)*1.2;
+    dd+=`M${p.x-nx*1.5} ${p.y-ny*1.5} L${p.x+nx*(len+j)} ${p.y+ny*(len+j)}`;
+  }
+  el('path',{d:dd,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round'},gp);
+  const base=el('path',{d:pathEl.getAttribute('d'),fill:'none',stroke:color,'stroke-width':width*0.8,'stroke-linecap':'round',transform:pathEl.getAttribute('transform')||''},gp);
+  el('path',{d:dd,fill:'none',stroke:'#fff','stroke-opacity':0.28,'stroke-width':0.8,'stroke-linecap':'round',transform:'translate(-0.5,-0.5)'},gp);
+}
+// RECIPE 5: a felt piece: lift shadow around a fuzzy, grained, filled shape
+function feltPiece(g,d,fill,{shadow=true,transform=''}={}){
+  const grp=el('g',{transform},g); const inner=el('g',{filter:shadow?'url(#lift)':null},grp);
+  const path=el('path',{d,fill,filter:'url(#felt)'},inner); return {grp,path};
+}
+// RECIPE 6: button, sequin, french knot
+function button(g,cx,cy,r,color){
+  const gp=el('g',{filter:'url(#lift)'},g);
+  el('circle',{cx,cy,r,fill:color},gp); el('circle',{cx,cy,r:r*0.74,fill:'none',stroke:'#000','stroke-opacity':0.18,'stroke-width':r*0.14},gp);
+  el('circle',{cx,cy,r,fill:'url(#sequin)'},gp);
+  for(const [dx,dy] of [[-r*0.25,-r*0.25],[r*0.25,r*0.25]]) el('circle',{cx:cx+dx,cy:cy+dy,r:r*0.11,fill:'#241028'},gp);
+  const t=el('path',{d:`M${cx-r*0.25} ${cy-r*0.25} L${cx+r*0.25} ${cy+r*0.25} M${cx+r*0.25} ${cy-r*0.25} L${cx-r*0.25} ${cy+r*0.25}`,stroke:'#f6e3f0','stroke-width':r*0.1,'stroke-linecap':'round'},gp);
+}
+function sequin(g,cx,cy,r,color){const gp=el('g',{filter:'url(#thread-shadow)'},g); el('circle',{cx,cy,r,fill:color},gp); el('circle',{cx,cy,r,fill:'url(#sequin)'},gp); el('circle',{cx,cy,r:r*0.22,fill:'#241028',opacity:0.8},gp);}
+function knot(g,cx,cy,r,color){const gp=el('g',{filter:'url(#thread-shadow)'},g); el('circle',{cx,cy,r,fill:color},gp); el('circle',{cx:cx-r*0.3,cy:cy-r*0.3,r:r*0.35,fill:'#fff',opacity:0.35},gp);}
+// RECIPE 7: satin-stitched shape (fill with slanted line pattern, a sheen across, a fine edge)
+function satin(g,d,patId,{edge='#00000040'}={}){
+  const gp=el('g',{filter:'url(#thread-shadow)'},g); el('path',{d,fill:`url(#${patId})`,stroke:edge,'stroke-width':1.2,'stroke-linejoin':'round'},gp);
+  el('path',{d,fill:'url(#sheen)',style:'mix-blend-mode:soft-light'},gp);
+}
+
+// grain tile baked on canvas (fibres): used as a pattern and overlay
+(function(){
+  const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d'); x.fillStyle='#808080'; x.fillRect(0,0,256,256);
+  for(let i=0;i<5200;i++){const px=rnd()*256,py=rnd()*256,a=rnd()*Math.PI,l=2+rnd()*7;x.strokeStyle=rnd()<0.5?`rgba(255,255,255,${0.06+rnd()*0.12})`:`rgba(0,0,0,${0.06+rnd()*0.12})`;x.lineWidth=0.6+rnd()*0.7;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke();}
+  const url=c.toDataURL(); const pat=el('pattern',{id:'grain',width:256,height:256,patternUnits:'userSpaceOnUse'},$('sheet').querySelector('defs')); el('image',{href:url,width:256,height:256},pat);
+})();
+
+const things=$('things'), quilt=$('quilt');
+quiltGround(quilt,0,0,1600,1000,'#7a2f66');
+// swatches of felt in the four colours
+const cols=['#d83c78','#b79ae3','#1f9aa6','#f2b31f','#fff1da'];
+cols.forEach((c,i)=>{ const x=70+i*120; const {path}=feltPiece(things,`M${x} 80 q50 -14 90 6 q16 40 -4 80 q-44 16 -86 -4 q-14 -40 0 -82z`,c); });
+// pennant with blanket stitch
+{ const d='M80 270 L330 290 L200 440 Z'; const {grp}=feltPiece(things,d,'#1f9aa6'); const p=el('path',{d:'M104 276 L300 292 L204 410 Z',fill:'none'},things); blanket(things,p,'#ffe08a',{gap:12,len:8}); }
+// running stitch curve + french knots
+running(things,'M380 330 C 470 250, 560 420, 660 320','#fff1da',4,[9,7]);
+for(let i=0;i<6;i++) knot(things,400+i*46,455+Math.sin(i)*14,6,'#f2b31f');
+// satin leaf + mane lock
+satin(things,'M720 300 C 760 220 880 230 900 300 C 870 360 770 370 720 300Z','satin-R');
+satin(things,'M930 240 C 990 200 1060 240 1040 330 C 1010 400 960 380 940 330 C 925 300 925 270 930 240Z','satin-M');
+satin(things,'M1080 250 C 1140 210 1210 250 1190 340 C 1160 400 1110 380 1090 330 C 1075 300 1075 280 1080 250Z','satin-L');
+// buttons and sequins
+button(things,760,470,30,'#f2b31f'); button(things,840,470,22,'#b79ae3'); button(things,905,470,26,'#d83c78');
+for(let i=0;i<7;i++) sequin(things,980+i*30,470+((i%2)*10),13,['#ffe08a','#f4b6d6','#aee4ea'][i%3]);
+// a felt roundel with blanket stitch (button-like badge)
+{ const {path}=feltPiece(things,'M1300 280 m-90 0 a90 80 0 1 0 180 0 a90 80 0 1 0 -180 0','#fff1da'); const e=el('ellipse',{cx:1300,cy:280,rx:72,ry:62,fill:'none'},things); const pp=el('path',{d:'M1300 218 a72 62 0 1 1 -0.1 0z',fill:'none'},things); blanket(things,pp,'#d83c78',{gap:10,len:7,inward:true}); }
+</script>
+<script>// RECIPE 8: Thimble, side view, built from felt pieces back to front. Her local box is 520 wide, feet on y=372.
+function unicorn(g,x,y,s=1,coat='#e3d3fa',coatDark='#c7b0ee'){
+  const U=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);
+  el('ellipse',{cx:250,cy:374,rx:190,ry:14,fill:'#240a2b',opacity:0.32,filter:'url(#blur6)'},U);
+  const leg=(lx,ly,w,h,fill,bend=0)=>feltPiece(U,`M${lx} ${ly} q${w/2} -10 ${w} 0 q${bend} ${h/2} ${-2+bend/2} ${h-12} q-${w/2-2} 7 -${w-5} 0 q${-bend} ${-h/2} ${-bend/2} ${-h+12}z`,fill,{shadow:false});
+  const hoof=(lx,ly,w)=>feltPiece(U,`M${lx-3} ${ly} q${w/2+3} -7 ${w+6} 0 l3 15 q-${w/2+6} 6 -${w+12} 0z`,'#8c1f4e',{shadow:false});
+  leg(176,214,34,148,coatDark,3); hoof(175,362,34); leg(316,210,32,152,coatDark,-3); hoof(314,362,32);
+  satin(U,'M150 150 C88 128 40 172 52 246 C58 292 92 318 128 306 C104 270 108 214 146 186Z','satin-L');
+  satin(U,'M150 152 C104 144 72 180 80 236 C84 262 98 278 110 282 C98 240 110 196 150 176Z','satin-R');
+  feltPiece(U,'M138 184 C136 118 210 104 288 112 C346 118 376 142 372 186 C368 238 316 256 250 256 C186 256 140 236 138 184Z',coat,{shadow:true});
+  const seam=el('path',{d:'M160 222 C200 246 300 252 352 224',fill:'none'},U); blanket(U,seam,'#fff1da',{gap:12,len:6,width:2.2,inward:false});
+  leg(146,226,36,136,coat,3); hoof(145,362,36); leg(300,230,34,132,coat,-4); hoof(298,362,34);
+  feltPiece(U,'M300 128 C322 82 352 52 388 34 L446 62 C440 106 428 150 410 204 L318 218Z',coat,{shadow:false});
+  satin(U,'M376 34 C330 46 300 98 304 160 C308 200 324 222 340 228 C336 180 352 124 394 74Z','satin-R');
+  satin(U,'M392 44 C360 70 344 112 346 160 C348 188 356 204 364 212 C364 168 376 120 404 84Z','satin-M');
+  feltPiece(U,'M390 22 C428 0 484 14 506 60 C520 90 506 120 474 122 C450 124 438 108 422 104 C398 98 382 66 390 22Z',coat,{shadow:false});
+  feltPiece(U,'M456 86 C478 78 508 88 508 108 C508 126 482 130 462 122 C448 114 446 96 456 86Z','#fff1da',{shadow:false});
+  el('path',{d:'M486 102 q4 3 8 0',stroke:'#7a2f66','stroke-width':2.4,fill:'none','stroke-linecap':'round'},U);
+  running(U,'M470 120 q14 6 28 -4','#7a2f66',2.2,[4,3]);
+  feltPiece(U,'M444 84 a14 12 0 1 0 28 0 a14 12 0 1 0 -28 0','#f4a1c2',{shadow:false});
+  feltPiece(U,'M402 24 C394 -6 402 -24 416 -32 C428 -14 434 8 428 30Z',coat,{shadow:false});
+  feltPiece(U,'M408 20 C404 2 408 -12 416 -18 C422 -6 424 6 422 24Z','#f4a1c2',{shadow:false});
+  satin(U,'M418 14 C398 -8 388 20 394 54 C406 42 422 32 426 18Z','satin-R');
+  feltPiece(U,'M430 10 L470 -86 L460 14Z','#fff1da',{shadow:false});
+  for(let i=0;i<5;i++){ const t=i/5; running(U,`M${434+t*24} ${8-t*84} q14 6 22 -2`,'#f2b31f',2.4,[8,2]); }
+  el('circle',{cx:436,cy:62,r:10,fill:'#241028'},U); el('circle',{cx:439,cy:58,r:3.6,fill:'#fff'},U); el('circle',{cx:433,cy:66,r:1.8,fill:'#fff',opacity:0.7},U);
+  running(U,'M423 54 q14 -12 28 -2','#7a2f66',2.2,[3,2]);
+  { feltPiece(U,'M258 166 c-20 -30 -60 -4 -34 26 l34 30 l34 -30 c26 -30 -14 -56 -34 -26z','#f2b31f',{shadow:true});
+    const inner=el('path',{d:'M258 173 c-14 -20 -42 -2 -24 18 l24 22 l24 -22 c18 -20 -10 -38 -24 -18z',fill:'none'},U); blanket(U,inner,'#fff1da',{gap:9,len:5,width:2,inward:false}); button(U,258,190,9,'#d83c78'); }
+  sequin(U,322,80,5,'#fff1da'); sequin(U,332,128,5,'#ffe08a'); sequin(U,330,176,5,'#fff1da');
+  return U;
+}
+// RECIPE 9: a button and a pinked frame for the interface
+function pinked(w,h,tooth=9){ let d=`M0 0`; for(let x=0;x<w;x+=tooth*2) d+=` L${x+tooth} ${-tooth*0.6} L${x+tooth*2} 0`; for(let y=0;y<h;y+=tooth*2) d+=` L${w+tooth*0.6} ${y+tooth} L${w} ${y+tooth*2}`; for(let x=w;x>0;x-=tooth*2) d+=` L${x-tooth} ${h+tooth*0.6} L${x-tooth*2} ${h}`; for(let y=h;y>0;y-=tooth*2) d+=` L${-tooth*0.6} ${y-tooth} L0 ${y-tooth*2}`; return d+'Z'; }
+function uiButton(g,x,y,w,h,fill,thread){
+  const grp=el('g',{transform:`translate(${x} ${y})`},g);
+  feltPiece(grp,`M${h/2} 0 H${w-h/2} A${h/2} ${h/2} 0 0 1 ${w-h/2} ${h} H${h/2} A${h/2} ${h/2} 0 0 1 ${h/2} 0Z`,fill);
+  const edge=el('path',{d:`M${h/2} 9 H${w-h/2} A${h/2-9} ${h/2-9} 0 0 1 ${w-h/2} ${h-9} H${h/2} A${h/2-9} ${h/2-9} 0 0 1 ${h/2} 9Z`,fill:'none'},grp);
+  blanket(grp,edge,thread,{gap:11,len:6,width:2.4,inward:false});
+  return grp;
+}
+el('filter',{id:'blur6',x:'-20%',y:'-200%',width:'140%',height:'500%'},$('sheet').querySelector('defs')).innerHTML='<feGaussianBlur stdDeviation="7"/>';
+unicorn(things,540,560,1.0);
+unicorn(things,60,640,0.62,'#ffd1e4','#f2b0cf');
+uiButton(things,1130,640,300,96,'#d83c78','#ffe08a'); uiButton(things,1130,770,300,96,'#1f9aa6','#fff1da');
+{ const g=el('g',{transform:'translate(1130 900)'},things); feltPiece(g,pinked(300,60),'#fff1da'); }
+</script>
