@@ -15,9 +15,10 @@ export function createCareView(host) {
   const ids = Object.keys(p.unicorns); const two = ids.length > 1;
   // Audrey reaches toward the animals; the unicorns are the targets
   scene.clearActors();
-  scene.person({ who: 'audrey', pose: 'reach', pos: { l: [16, 90, 30], p: [22, 62, 24] } });
+  scene.person({ who: 'audrey', pose: 'reach', pos: { l: [16, 82, 31], p: [15, 77, 24] } });
   const actors = {};
-  const slots = two ? { thimble: { l: [44, 84, 52], p: [30, 52, 34] }, clover: { l: [82, 86, 50], p: [74, 54, 34] } } : { thimble: { l: [68, 86, 62], p: [62, 54, 40] } };
+  // everyone stands on the floor line of the barn (74% of the picture), above the tray of cards
+  const slots = two ? { thimble: { l: [44, 82, 52], p: [47, 77, 28] }, clover: { l: [82, 83, 52], p: [80, 77, 31] } } : { thimble: { l: [66, 83, 62], p: [64, 77, 38] } };
   for (const id of ids) {
     const a = scene.unicorn({ id, facts: [], pos: slots[id], flip: true }); a.el.dataset.target = `u:${id}`; a.el.classList.add('hit'); actors[id] = a;
   }
