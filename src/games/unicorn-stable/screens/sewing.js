@@ -72,7 +72,6 @@ export function openSewing(app) {
   app.store.update((d) => { d.story.where = { screen: 'sewing', day: Math.min(6, d.story.day), card: 0 }; });
   app.felt.ambient(null);
   build(); renderPanel(); renderPegs();
-  app.say([['narrator', UI.sewingMore.plum]], { speak: false });
   return { el, strip: 'top', state: () => ({}), destroy() { rig?.off(); app.chrome.set({}); } };
 }
 void C; void STARTER;

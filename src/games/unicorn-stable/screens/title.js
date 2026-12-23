@@ -13,13 +13,13 @@ export function titleState(level) {
   const A = (pose, l, p) => ({ t: 'p', who: 'audrey', pose, pos: { l, p } });
   const T = (facts, l, p, o = {}) => ({ t: 'u', id: 'thimble', facts, pos: { l, p }, ...o });
   switch (level) {
-    case 0: return { view: 'barn-ext', tone: 1, actors: [T(['scared'], [56, 82, 30], [57, 67, 23], { flip: true }), A('lantern', [18, 93, 30], [24, 93, 25])] };
-    case 1: return { view: 'barn-ext', tone: 1, actors: [T(['wary'], [51, 82, 36], [52, 67, 28], { flip: true }), A('sit', [17, 94, 30], [22, 94, 25])] };
-    case 2: return { view: 'barn-ext', tone: 2, actors: [T(['wary'], [56, 84, 38], [58, 68, 29], { flip: true, mood: 'glance' }), A('hold', [20, 93, 30], [24, 93, 25])] };
-    case 3: return { view: 'barn-ext', tone: 3, actors: [T(['wary'], [62, 87, 40], [62, 70, 30], { flip: true }), A('carry', [30, 93, 30], [34, 93, 25])] };
-    case 4: return { view: 'barn-ext', tone: 4, actors: [{ t: 'u', id: 'maple', facts: ['sore'], pos: { l: [82, 85, 40], p: [80, 69, 28] }, flip: true }, T(['easy'], [58, 88, 36], [54, 71, 27], { flip: true }), A('idle', [30, 93, 30], [28, 93, 25])] };
-    case 5: return { view: 'barn-ext', tone: 5, actors: [T(['easy'], [58, 88, 38], [58, 71, 29], { flip: true }), A('stroke', [38, 93, 30], [34, 93, 25])] };
-    default: return { view: 'barn-ext', tone: 3, actors: [T(['easy'], [66, 90, 46], [60, 72, 34], { flip: true, mood: 'glad' }), A('glad', [24, 93, 30], [26, 93, 25])] };
+    case 0: return { view: 'barn-ext', tone: 1, actors: [T(['scared'], [56, 82, 30], [52, 81, 26], { flip: true }), A('lantern', [18, 93, 30], [24, 86, 25])] };
+    case 1: return { view: 'barn-ext', tone: 1, actors: [T(['wary'], [51, 82, 36], [52, 81, 28], { flip: true }), A('sit', [17, 94, 30], [22, 94, 25])] };
+    case 2: return { view: 'barn-ext', tone: 2, actors: [T(['wary'], [56, 84, 38], [56, 82, 29], { flip: true, mood: 'glance' }), A('hold', [20, 93, 30], [24, 86, 25])] };
+    case 3: return { view: 'barn-ext', tone: 3, actors: [T(['wary'], [62, 87, 40], [60, 84, 30], { flip: true }), A('carry', [30, 93, 30], [34, 86, 25])] };
+    case 4: return { view: 'barn-ext', tone: 4, actors: [{ t: 'u', id: 'maple', facts: ['sore'], pos: { l: [82, 85, 40], p: [80, 84, 30] }, flip: true }, T(['easy'], [58, 88, 36], [56, 86, 28], { flip: true }), A('idle', [30, 93, 30], [28, 86, 25])] };
+    case 5: return { view: 'barn-ext', tone: 5, actors: [T(['easy'], [58, 88, 38], [58, 86, 29], { flip: true }), A('stroke', [38, 93, 30], [34, 86, 25])] };
+    default: return { view: 'barn-ext', tone: 3, actors: [T(['easy'], [66, 90, 46], [60, 88, 34], { flip: true, mood: 'glad' }), A('glad', [24, 93, 30], [26, 86, 25])] };
   }
 }
 
@@ -41,7 +41,7 @@ export function openTitle(app) {
   const main = story
     ? fbtn({ name: 'continue', label: UI.title.continue, ic: 'next', size: 'main', cls: 'b-main', onPress: () => { app.felt.play('button'); app.resume(); } })
     : fbtn({ name: 'begin', label: UI.title.begin, ic: 'next', size: 'main', cls: 'b-main', onPress: () => { app.felt.play('button'); app.begin(); } });
-  if (story) main.append(h('span', { class: 'sub' }, sub));
+  if (story) { main.classList.add('has-sub'); main.append(h('span', { class: 'sub' }, sub)); }
   const btns = [main];
   if (story) btns.push(fbtn({ name: 'newgame', label: UI.title.newGame, ic: 'startover', tone: 'raspberry', size: 'sec', cls: 'b-new', onPress: () => { app.felt.play('button'); app.askNewGame(); } }));
   btns.push(fbtn({ name: 'sewing', label: UI.title.sewing, ic: 'sewing', tone: 'raspberry', size: 'main', cls: 'b-sew', onPress: () => { app.felt.play('button'); app.go('sewing'); } }));

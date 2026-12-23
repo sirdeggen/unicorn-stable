@@ -45,7 +45,6 @@ export function openPatch(app) {
   const sync = () => { for (const [k, b] of Object.entries(toolBtns)) b.classList.toggle('on', k === tool); shapes.hidden = tool !== 'felt'; for (const c of colors.children) c.classList.toggle('on', c.dataset.btn === `color:${color}`); for (const c of shapes.children) c.classList.toggle('on', c.dataset.btn === `shape:${shape}`); };
   const undoFn = () => { const p = undo.pop(); if (!p) return; const o = JSON.parse(p); sq.bg = o.bg; sq.items = o.items; draw(); sync(); };
   app.chrome.set({ undo: true, strip: false }, { undo: undoFn });
-  app.say([['narrator', UI.sewingMore.pickThread]], { speak: false });
   draw(); sync();
   return { el, strip: 'top', state: () => ({}), destroy() { app.chrome.set({}); } };
 }

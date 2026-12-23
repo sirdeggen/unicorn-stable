@@ -61,7 +61,10 @@ export function createApp(root, { audio, onHome }) {
     say(lines, { who = 'narrator', speak = true } = {}) {
       const list = (Array.isArray(lines) ? lines : [lines]).map((l) => (Array.isArray(l) ? l : [who, l]));
       const text = list.map((l) => l[1]).join(' ');
-      app.session.lastLine = text; app.session.lines = list; chrome.setLine(text);
+      for (const t of app.session.seq || []) clearTimeout(t); app.session.seq = [];
+      app.session.lastLine = text; app.session.lines = list;
+      // on a narrow phone the lines come one after another, so the strip never covers the board
+      if (list.length > 1 && layout.W < 560) { chrome.setLine(list[0][1]); let at = 0; list.slice(0, -1).forEach((l, i) => { at += 1800 + 62 * l[1].length; app.session.seq.push(setTimeout(() => chrome.setLine(list[i + 1][1]), at)); }); } else chrome.setLine(text);
       voice.cancel();
       if (speak && store.get().settings.voice) {
         let chain = Promise.resolve();
