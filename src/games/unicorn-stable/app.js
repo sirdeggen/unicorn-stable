@@ -58,13 +58,13 @@ export function createApp(root, { audio, onHome }) {
     onResize(fn) { resizers.add(fn); return () => resizers.delete(fn); },
     settings: () => store.get().settings,
     /** Show lines in the strip and speak them; speech never gates anything. */
-    say(lines, { who = 'narrator', speak = true } = {}) {
+    say(lines, { who = 'narrator', speak = true, caption = true } = {}) {
       const list = (Array.isArray(lines) ? lines : [lines]).map((l) => (Array.isArray(l) ? l : [who, l]));
       const text = list.map((l) => l[1]).join(' ');
       for (const t of app.session.seq || []) clearTimeout(t); app.session.seq = [];
       app.session.lastLine = text; app.session.lines = list;
       // a long speech, or any speech on a narrow phone, comes one line after another, so the strip never covers the board or runs past three lines
-      if (list.length > 1 && (layout.W < 560 || text.length > 60)) { chrome.setLine(list[0][1]); let at = 0; list.slice(0, -1).forEach((l, i) => { at += 1800 + 62 * l[1].length; app.session.seq.push(setTimeout(() => chrome.setLine(list[i + 1][1]), at)); }); } else chrome.setLine(text);
+      if (!caption) { /* a dialog carries its own words */ } else if (list.length > 1 && (layout.W < 560 || text.length > 60)) { chrome.setLine(list[0][1]); let at = 0; list.slice(0, -1).forEach((l, i) => { at += 1800 + 62 * l[1].length; app.session.seq.push(setTimeout(() => chrome.setLine(list[i + 1][1]), at)); }); } else chrome.setLine(text);
       voice.cancel();
       if (speak && store.get().settings.voice) {
         let chain = Promise.resolve();
@@ -77,11 +77,12 @@ export function createApp(root, { audio, onHome }) {
       transitioning = true; hushPointers(600);
       const swap = async () => {
         let next;
-        try { next = openScreen(name, app, params); } catch (e) { if (name === 'title') throw e; next = openScreen('title', app, {}); }
+        let shown = name;
+        try { next = openScreen(name, app, params); } catch (e) { if (name === 'title') throw e; shown = 'title'; next = openScreen('title', app, {}); }
         if (current) { try { current.destroy?.(); } catch { /* a screen must not block the next one */ } current.el.remove(); }
-        current = next; currentName = name; screens.append(next.el); measure();
+        current = next; currentName = shown; screens.append(next.el); measure();
         chrome.setStrip(next.strip || 'top');
-        stage.dataset.screen = name;
+        stage.dataset.screen = shown;
       };
       try {
         if (instant) await swap();

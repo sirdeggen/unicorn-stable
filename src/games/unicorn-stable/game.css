@@ -168,6 +168,8 @@
 .care .tray, .pattern .bowls, .cubbies .rail, .cubbies .tagtray, .qbasket, .pour .pails, .scale .shelf, .apples .shelf, .scale .srow, .gcards { pointer-events: none; }
 .care .tray > *, .pattern .bowls > *, .cubbies .rail > *, .cubbies .tagtray > *, .qbasket > *, .pour .pails > *, .scale .shelf > *, .apples .shelf > *, .scale .srow > *, .gcards > * { pointer-events: auto; }
 .care .tray { position: absolute; left: calc(var(--pad) * 2 + 84px + 64px + 20px + env(safe-area-inset-left)); right: calc(var(--pad) * 2 + 160px + env(safe-area-inset-right)); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap-reverse; gap: 12px; justify-content: center; align-content: flex-end; }
+.stage.port:not(.narrow) .care .tray { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + 84px + 14px + env(safe-area-inset-bottom)); flex-wrap: nowrap; gap: 8px; }
+.stage.port:not(.narrow) .care .ccard.care-card { width: 88px; height: 100px; margin: 0; font-size: 16px; }
 .stage.narrow .care .tray { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + 84px + 24px + env(safe-area-inset-bottom)); }
 .ua.hit { pointer-events: auto; }
 .hintring { position: absolute; z-index: 6; border: 4px dashed #F2B31F; border-radius: 22px; pointer-events: none; animation: ringpulse 1s ease-in-out infinite; box-shadow: 0 0 18px rgba(255, 217, 102, .8); }

@@ -11,8 +11,8 @@ export function openSquare(app, { day }) {
   const hoop = h('div', { class: 'hoop' }, h('div', { class: 'sqwrap', html: daySquare(day, app.store.get()) }), h('i', { class: 'needle' }));
   el.append(hoop);
   // one Audrey, kneeling at the hoop with the day's animal looking on
-  scene.unicorn({ id: ['thimble', 'clover', 'biscuit', 'maple', 'thimble', 'thimble'][day - 1], facts: ['easy'], pos: { l: [15, 94, 31], p: [20, 90, 22] } });
-  scene.person({ who: 'audrey', pose: 'kneel', pos: { l: [86, 96, 36], p: [80, 94, 22] } });
+  scene.unicorn({ id: ['thimble', 'clover', 'biscuit', 'maple', 'thimble', 'thimble'][day - 1], facts: ['easy'], pos: { l: [15, 84, 29], p: [20, 80, 21] } });
+  scene.person({ who: 'audrey', pose: 'kneel', pos: { l: [86, 84, 32], p: [80, 82, 21] } });
   const next = fbtn({ name: 'next', label: 'Next', ic: 'next', size: 'main', cls: 'b-next', onPress: () => { app.felt.play('button'); app.rest(day, true); } }); next.hidden = true; el.append(next);
   let done = false;
   const finish = () => { if (done) return; done = true; hoop.classList.add('skip'); next.hidden = false; };

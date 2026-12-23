@@ -80,3 +80,10 @@ test('save: the patch she is stitching is kept as a draft, cleaned, and survives
   assert.equal(sanitizeSave({ v: 2, quilt: { draft: { bg: 'Q', items: [] } } }).quilt.draft, null);
   assert.equal(emptySave().quilt.draft, null);
 });
+
+test('save: a store with no storage at all (a getter that throws) still plays, in memory', () => {
+  const st = createStore(null, { schedule: () => 0, cancel: () => {} });
+  st.update((d) => { d.story.started = true; }, { now: true });
+  assert.equal(st.get().story.started, true); assert.equal(st.broken, false);
+  st.flush();
+});

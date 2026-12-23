@@ -50,7 +50,11 @@ export function freeSquare(sq, { size = 200 } = {}) {
     if (it.t === 'felt') out += `<g transform="translate(${x} ${y}) rotate(${it.r}) scale(${it.s * 1.5})">${felt(shape(it.shape, c), c.base, { deep: c.deep, seed: 5, stitch: lighter(c.base, 0.7), gap: 8, len: 3.5, fuzz: 0.3 })}</g>`;
     else if (it.t === 'button') out += button(x, y, 8 * it.s * 1.3, c.base, { holes: it.h === 4 ? 4 : 2 });
     else if (it.t === 'sequin') out += sequin(x, y, 6 * it.s * 1.2, c.base);
-    else if (it.t === 'thread' && it.pts.length > 1) out += running(`M${it.pts.map(([a, b]) => `${(a * 200).toFixed(1)} ${(b * 200).toFixed(1)}`).join('L')}`, c.base === C.cream.base ? '#7A2F66' : c.base, 4, [8, 6]);
+    else if (it.t === 'thread' && it.pts.length > 1) {
+      // a continuous round thread with a soft shadow beneath and a lighter strand along the top, so it reads as wool, not dashes
+      const d = `M${it.pts.map(([a, b]) => `${(a * 200).toFixed(1)} ${(b * 200).toFixed(1)}`).join('L')}`; const col = c.base === C.cream.base ? '#7A2F66' : c.base;
+      out += `<path d="${d}" fill="none" stroke="rgba(42,15,46,.35)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 2)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.8 -1)"/>`;
+    }
   }
   return `<svg viewBox="-6 -6 212 212" class="sq free" width="${size}" height="${size}" role="img" aria-label="A square she stitched">${out}</svg>`;
 }

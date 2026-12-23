@@ -14,7 +14,7 @@ export function openPuzzle(app, { id, day, then }) {
   const save = app.store.get();
   const replay = !!save.story.done[id] || dayComplete(save, day);
   let state = save.puzzle && save.puzzle.id === id && save.puzzle.snap ? save.puzzle.snap : rules.start(p);
-  let history = []; let solved = false; let finished = false;
+  let history = []; let solved = false; let finished = false; let reopened = false;
   const el = h('div', { class: `screen puzzle t-${p.type}`, 'data-puzzle': id });
   const def = boardLayout(boardScene(day, replay ? 3 : doneJobs(save, day).length), p.type);
   const scene = createScene(app, { view: def.view, tone: def.tone }); applyScene(scene, def); el.append(scene.el);
@@ -30,7 +30,8 @@ export function openPuzzle(app, { id, day, then }) {
     get state() { return state; }, get solved() { return solved; },
     /** Apply an action; returns the rules' answer. A good move is saved at once, so a reload finds the same board. */
     act(action) {
-      if (solved || finished) return { state, result: 'noeffect' };
+      // a finished board takes no more moves, unless she asked to look again (the other ways, the other finish)
+      if ((solved || finished) && !reopened) return { state, result: 'noeffect' };
       const o = rules.apply(p, state, action);
       if (o.result === 'done') {
         history.push(state); if (history.length > 50) history.shift(); state = o.state; hints.progress();
@@ -41,7 +42,7 @@ export function openPuzzle(app, { id, day, then }) {
       return o;
     },
     /** Replace the state without a move (apples rest, look again). */
-    set(next, opts = {}) { if (opts.keep !== false) history.push(state); state = next; app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, opts); },
+    set(next, opts = {}) { if (solved || finished) reopened = true; if (opts.keep !== false) history.push(state); state = next; app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, opts); },
     async solve() {
       if (solved) return; solved = true;
       const info = afterSolve(app.store.get(), day, id);
@@ -72,11 +73,11 @@ export function openPuzzle(app, { id, day, then }) {
   };
   const startOver = () => {
     const box = h('div', { class: 'card ask' }, h('p', { class: 'q' }, UI.puzzle.startOverAsk), h('div', { class: 'two' },
-      fbtn({ name: 'confirm-yes', label: UI.puzzle.startOverYes, ic: 'startover', tone: 'raspberry', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); state = rules.start(p); history = []; solved = false; finished = false; nextBtn.hidden = true; app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, { instant: true }); } }),
+      fbtn({ name: 'confirm-yes', label: UI.puzzle.startOverYes, ic: 'startover', tone: 'raspberry', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); state = rules.start(p); history = []; solved = false; finished = false; reopened = false; nextBtn.hidden = true; app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, { instant: true }); } }),
       fbtn({ name: 'confirm-no', label: UI.puzzle.startOverNo, ic: 'back', tone: 'teal', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); } })));
-    const ov = app.overlay('confirm', box); app.say([['narrator', UI.puzzle.startOverAsk]]);
+    const ov = app.overlay('confirm', box); app.say([['narrator', UI.puzzle.startOverAsk]], { caption: false });
   };
-  const undo = () => { if (!history.length || finished || solved) return; state = history.pop(); hints.progress(); app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, { instant: true, undo: true }); };
+  const undo = () => { if (!history.length || ((finished || solved) && !reopened)) return; state = history.pop(); hints.progress(); app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, { instant: true, undo: true }); };
   app.chrome.set({ help: true, undo: true, startover: true, strip: true }, { help, undo, startover: startOver });
   app.store.update((d) => { if (!replay) { d.story.where = { screen: 'puzzle', day, card: 0 }; d.story.day = day; } d.puzzle = d.puzzle && d.puzzle.id === id ? d.puzzle : { id, snap: rules.snapshot(state) }; }, { now: true });
   const asks = (replay ? [] : T.intro ? [T.intro] : []).concat([]);

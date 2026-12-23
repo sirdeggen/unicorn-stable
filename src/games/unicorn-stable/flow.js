@@ -62,7 +62,7 @@ export function installFlow(app) {
     const box = h('div', { class: 'card ask' }, h('span', { class: 'pic big', html: icon('quilt', { color: '#7A2F66', shadow: '#E8D2B0' }) }), h('p', { class: 'q' }, UI.confirmNew.ask), h('div', { class: 'two' },
       fbtn({ name: 'confirm-yes', label: UI.confirmNew.yes, ic: 'startover', tone: 'raspberry', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); store.reset(); app.session.rests = 0; app.session.pausedShown = false; app.go('title'); } }),
       fbtn({ name: 'confirm-no', label: UI.confirmNew.no, ic: 'back', tone: 'teal', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); } })));
-    const ov = app.overlay('confirm', box); app.say([['narrator', UI.confirmNew.ask]]);
+    const ov = app.overlay('confirm', box); app.say([['narrator', UI.confirmNew.ask]], { caption: false });
   };
   app.openGrownups = () => {
     const g = GROWNUPS; let page = 0;

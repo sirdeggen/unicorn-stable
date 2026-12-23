@@ -291,7 +291,7 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 **Jobs**
 
 - `s1-level` **Biscuit's portion**
-  - says: Biscuit needs eight scoops. Make the scale level.
+  - says: Biscuit's morning sack holds eight scoops. Make the scale level.
   - when solved: Level. Biscuit's meal is just right.
   - help: 1 "Level means both pans weigh the same." / 2 "Which sacks add up to eight?" / 3 "Three and five make eight. Try those."
 - `s2-order` **Sacks in a row**
@@ -854,7 +854,7 @@ Every puzzle is somebody's need, and its result stays in the scene. Thimble's tr
 | `p2-three-colours` | Clover | The ribbons are tied in her mane and tail in the same three colours |
 | `p3-growing` | Thimble | The braid hangs in her mane, tied by you; she holds still |
 | `p4-ways` | Thimble | The pattern she found hangs over the barn door (and is kept for her quilt square) |
-| `s1-level` | Biscuit | Her bucket holds seven scoops; she eats; her tummy is round and content |
+| `s1-level` | Biscuit | Her morning sack holds eight scoops; she eats; her tummy is round and content |
 | `s2-order` | Thimble (the lightest sack) and Mommy's cart | The sacks ride in the cart in her order; Thimble's is on top |
 | `s3-three-sacks` | Thimble 1, Clover 4, Biscuit 7 | Each bucket fills to its mark |
 | `t1-tidy-four` | Thimble and Clover | Their brushes and ribbons hang in their own cubbies |
@@ -1432,12 +1432,12 @@ The design held. These are the places where building it showed a better way. Eac
 * The text strip has three places: top (puzzles), bottom (story cards, choices, the board, sewing a square) and just above the buttons (the resting scene). The quilt line starts below Home.
 * The choice cards sit in the upper wall, not over Audrey. On day 1 the mending step shows the same two cards again; choosing to wait mends it.
 * The braid (`p3-growing`) is a triangle of five rows of beads, so every bead is a 64 px target; a 15-slot vertical braid would have been 36 px each.
-* The care tray, shelves and bowls keep clear of Undo, Start over and Next. Help moved under the two toggles; Back (sewing room, quilt, patch bench) takes Help's place there.
+* The care tray, shelves and bowls keep clear of Undo, Start over and Next. Help sits under the two toggles (in the top row between Home and the toggles on a phone); Back (sewing room, quilt, patch bench) takes Help's place there, below the toggle labels.
 * The grown-ups sheet has two pages (what it teaches; talk, do, credits), because the page guard stops touch scrolling and the text would not fit a phone.
 
 **Play**
 * Placed quilt patches turn on a tap (`data-tapturn` in `input/pick.js`); patches in the basket select for tap-tap as everywhere else.
-* In the heavy-apple puzzle a tap on an apple selects it like every other piece. Leaf markers are put on with a **Markers** switch (`data-btn=mark`).
+* In the heavy-apple puzzle a tap on an apple selects it like every other piece. Leaf markers are put on with a **Markers** button (`data-btn=mark`) that works for one tap and one leaf, then turns itself off (round 1 review: a mode that stays on made the apples look frozen).
 * **Hint for `s2-order`**: the first design (compare adjacent pairs of her row) made her row jump about. It is now selection by weighing: put wrong sacks back, find the lightest of the rest by comparing, lay it in the next free place (`order.next`, proved by `test/puzzles-scale.test.js`).
 * **Strokes** (Clover's apology, walking Biscuit): after she picks the mending card a soft zone appears over the animal; a slow drag moves it on, a fast one makes her flinch and says the gentle line once. A plain tap also counts a little (six taps finish it), so a switch or a very small hand is never stuck.
 * **The Next button** after a solved job appears after at most 1.6 s even while a longer celebration (the quilt folds) is still running.
@@ -1447,7 +1447,7 @@ The design held. These are the places where building it showed a better way. Eac
 * `scripts/play.mjs` waits 450 ms between two presses of Next: `bindPress` ignores a second press inside 350 ms on purpose.
 * The save is written at once after every accepted move, so the reload in step 6 of the play script finds the same board.
 * The design-time scripts in `docs/design/` import the data and words from `src/` so there is one source of truth.
-* Commit trailer: `Co-Authored-By: Claude Sonnet 5.5`, from the session's attribution rule (the task text named Opus 5.6).
+* Commit trailer: the first build used `Co-Authored-By: Claude Sonnet 5.5`, from the session's attribution rule (the task text named Opus 5.6); the review round's commits carry the Opus 5.6 trailer its task text names.
 
 
 ---
