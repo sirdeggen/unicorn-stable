@@ -1,4 +1,6 @@
 // window.__sparkleTest: a read-only hook that lets a play script find what to do next (DESIGN.md 9.2). It changes nothing for a player.
+import { byDay } from './puzzles/index.js';
+
 export function installTestHook(app) {
   const centre = (el) => { const r = el.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), w: Math.round(r.width), h: Math.round(r.height) }; };
   const visible = (el) => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false; const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.pointerEvents !== 'none' && +s.opacity > 0.05 && !el.disabled && !el.closest('[hidden]'); };
@@ -15,7 +17,7 @@ export function installTestHook(app) {
     },
     next() { return app.screen?.next?.() || null; },
     solution() { return app.screen?.solution?.() || null; },
-    puzzles() { return app.screen?.puzzles?.() || null; },
+    puzzles() { return byDay(); },
   };
   window.__sparkleTest = hook;
   return hook;

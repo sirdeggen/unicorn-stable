@@ -103,7 +103,7 @@ export function personSvg(who, poseName = 'idle') {
   // head
   const hx0 = cx + tilt * 0.6; const hy0 = headY;
   out += `<g transform="rotate(${tilt} ${hx0} ${hy0 + headR})">`;
-  if (s.style === 'plait') out += tube(`M${hx0 - 6} ${hy0 + headR + 40}Q${hx0 - 20} ${hy0 + headR + 80} ${hx0 - 10} ${hy0 + headR + 120}`, 22, s.hair, darker(s.hair, 0.4)) + knot(hx0 - 10, hy0 + headR + 122, 7, C.raspberry.base);
+  if (s.style === 'plait') out += tube(`M${hx0 - headR - 2} ${hy0 + headR + 24}Q${hx0 - headR - 18} ${hy0 + headR + 66} ${hx0 - headR - 6} ${hy0 + headR + 108}`, 20, s.hair, darker(s.hair, 0.4)) + knot(hx0 - headR - 6, hy0 + headR + 110, 7, C.raspberry.base);
   out += felt([[hx0 - headR, hy0], [hx0 - headR * 0.8, hy0 - headR * 0.7], [hx0, hy0 - headR - 2], [hx0 + headR * 0.8, hy0 - headR * 0.7], [hx0 + headR, hy0], [hx0 + headR * 0.8, hy0 + headR * 0.7], [hx0, hy0 + headR + 2], [hx0 - headR * 0.8, hy0 + headR * 0.7]], sk.base, { deep: sk.deep, seed: 31, fuzz: 0.4 });
   // hair on top
   const top = [[hx0 - headR - 3, hy0 + 8], [hx0 - headR + 2, hy0 - 30], [hx0 - 24, hy0 - headR + 2], [hx0, hy0 - headR - 6], [hx0 + 24, hy0 - headR + 2], [hx0 + headR - 2, hy0 - 30], [hx0 + headR + 3, hy0 + 8], [hx0 + headR - 8, hy0 - 12], [hx0 + 20, hy0 - 24], [hx0 - 6, hy0 - 16], [hx0 - 26, hy0 - 24], [hx0 - headR + 8, hy0 - 10]];
@@ -123,8 +123,8 @@ export function personSvg(who, poseName = 'idle') {
   // ponytail (separate swaying group)
   let tail = '';
   if (s.style === 'ponytail') {
-    const px = hx0 + headR - 6; const py = hy0 - 20;
-    tail = `<g class="tail" style="transform-origin:${px}px ${py}px">${[[0, 90, 26, 14], [-8, 74, 20, -12], [10, 68, 18, 8]].map(([a, l, w, c], i) => satinLock(px, py, a, l, w, i === 1 ? 'M' : 'M', c)).join('')}${knot(px - 2, py + 4, 9, s.tie)}</g>`;
+    const px = hx0 + headR - 2; const py = hy0 - 16;
+    tail = `<g class="tail" style="transform-origin:${px}px ${py}px">${[[16, 118, 24, 12], [30, 104, 18, -8], [2, 100, 16, 8]].map(([a, l, w, c], i) => satinLock(px, py, a, l, w, 'M', c)).join('')}${knot(px - 2, py + 2, 10, s.tie)}</g>`;
     out = out.replace(/(<g transform="rotate\(-?[\d.]+ [\d.]+ [\d.]+\)">)/, `${tail}$1`);
   }
   return out;
