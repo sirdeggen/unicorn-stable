@@ -91,7 +91,7 @@ export function openPuzzle(app, { id, day, then }) {
     else { solved = true; finished = true; nextBtn.hidden = false; host.info = afterSolve(app.store.get(), day, id); app.store.update((d) => { d.puzzle = null; }, { now: true }); }
   }
   return {
-    el, strip: 'top', destroy() { off(); hints.destroy(); view.destroy?.(); scene.destroy(); app.chrome.set({}); },
+    el, strip: 'top', destroy() { clearTimeout(poseT); off(); hints.destroy(); view.destroy?.(); scene.destroy(); app.chrome.set({}); },
     state: () => ({ puzzle: { id, type: p.type, solved: solved || finished, progress: host.progress() } }),
     next: () => { const step = rules.next(p, state); if (!step) return solved && !nextBtn.hidden ? null : null; const loc = view.locate(step); return loc ? { kind: loc.kind, from: loc.from, to: loc.to || null, note: loc.note || '' } : null; },
     solution: () => p.solution || p.solutions || p.solutionGrid || null,
