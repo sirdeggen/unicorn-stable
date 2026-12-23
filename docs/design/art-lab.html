@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8"><title>Unicorn Stable art lab</title>
+<style>html,body{margin:0;background:#4b2b57;height:100%} #stage{position:relative;width:100vw;height:100vh}</style>
+<div id="stage"></div>
+<script type="module">
+import { defs } from '/src/games/unicorn-stable/art/felt.js';
+import { unicornParts, UNICORNS, BOX, PART_ORDER } from '/src/games/unicorn-stable/art/unicorn.js';
+const stage = document.getElementById('stage');
+stage.innerHTML = `<svg width="0" height="0" style="position:absolute">${defs()}</svg>`;
+const names = (new URLSearchParams(location.search).get('u') || 'thimble,clover,biscuit,maple').split(',');
+names.forEach((n, i) => {
+  const parts = unicornParts(UNICORNS[n]);
+  const div = document.createElement('div');
+  const sc = +(new URLSearchParams(location.search).get('s') || 0.5);
+  div.style.cssText = `position:absolute;left:${(i % 2) * BOX.w * sc}px;top:${Math.floor(i / 2) * BOX.h * sc}px;width:${BOX.w * sc}px;height:${BOX.h * sc}px;`;
+  div.innerHTML = PART_ORDER.map((k) => `<svg viewBox="0 0 ${BOX.w} ${BOX.h}" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><g filter="url(#felt)">${parts[k].svg}</g></svg>`).join('');
+  stage.appendChild(div);
+});
+</script>

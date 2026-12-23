@@ -49,6 +49,13 @@ export function along(poly, gap, closed = false) {
 }
 const reach = along;
 
+/** Extra points along straight sides, so stitches follow a polygon. */
+export function densify(pts, closed = true, step = 6) {
+  const out = []; const n = pts.length; const last = closed ? n : n - 1;
+  for (let i = 0; i < last; i++) { const [x0, y0] = pts[i]; const [x1, y1] = pts[(i + 1) % n]; const k = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / step)); for (let j = 0; j < k; j++) out.push([x0 + ((x1 - x0) * j) / k, y0 + ((y1 - y0) * j) / k]); }
+  if (!closed) out.push(pts[n - 1]);
+  return out;
+}
 /** A zigzag outline for tags, strips and squares. */
 export function pinked(w, h, tooth = 9) {
   let d = 'M0 0';
@@ -96,14 +103,15 @@ export function satin(d, thread, { edge = 'rgba(42,15,46,.45)' } = {}) {
  * A felt piece: the shape in its colour, a puffy light across it, a fine rim, and short fibres standing off the edge.
  * pts are smoothed through; opts.stitch: colour for a blanket stitch inside the edge.
  */
-export function felt(pts, fill, { deep = null, closed = true, stitch = null, gap = 10, len = 6, fuzz = 0.5, seed = 3, puff = true, shadow = false } = {}) {
-  const d = smooth(pts, closed); const poly = sample(pts, closed, 5); const r = rng(seed);
+export function felt(pts, fill, { deep = null, closed = true, stitch = null, gap = 10, len = 6, fuzz = 0.5, seed = 3, puff = true, shadow = false, sharp = false, rim = true } = {}) {
+  const d = sharp ? `M${pts.map(([x, y]) => `${f(x)} ${f(y)}`).join('L')}${closed ? 'Z' : ''}` : smooth(pts, closed);
+  const poly = sharp ? densify(pts, closed, 6) : sample(pts, closed, 5); const r = rng(seed);
   let fibres = '';
   if (fuzz > 0) {
     const step = 5.5 / fuzz;
     for (const p of reach(poly, step, closed)) { const nx = p.ty; const ny = -p.tx; const l = 1.4 + r() * 2.4; const o = (r() - 0.5) * 0.9; fibres += `M${f(p.x + nx * -0.6)} ${f(p.y + ny * -0.6)}l${f(nx * l + o)} ${f(ny * l - o)}`; }
   }
-  return `<g>${shadow ? `<path d="${d}" fill="${PLUM}" opacity=".3" transform="translate(2.5 4)"/>` : ''}<path d="${d}" fill="${fill}"/>${fibres ? `<path d="${fibres}" fill="none" stroke="${fill}" stroke-width="1" stroke-linecap="round" opacity=".9"/>` : ''}${puff ? `<path d="${d}" fill="url(#puff)"/>` : ''}<path d="${d}" fill="none" stroke="${deep || PLUM}" stroke-opacity="${deep ? 0.55 : 0.22}" stroke-width="1.3" stroke-linejoin="round"/>${stitch ? blanket(poly, stitch, { gap, len, width: 2, inward: true, closed, seed: seed + 1 }) : ''}</g>`;
+  return `<g>${shadow ? `<path d="${d}" fill="${PLUM}" opacity=".3" transform="translate(2.5 4)"/>` : ''}<path d="${d}" fill="${fill}"/>${fibres ? `<path d="${fibres}" fill="none" stroke="${fill}" stroke-width="1" stroke-linecap="round" opacity=".9"/>` : ''}${puff ? `<path d="${d}" fill="url(#puff)"/>` : ''}${rim ? `<path d="${d}" fill="none" stroke="${deep || PLUM}" stroke-opacity="${deep ? 0.55 : 0.22}" stroke-width="1.3" stroke-linejoin="round"/>` : ''}${stitch ? blanket(poly, stitch, { gap, len, width: 2, inward: true, closed, seed: seed + 1 }) : ''}</g>`;
 }
 /** Global defs, inserted once into the page: felt filter, puff, sequin, sheen and the satin threads. */
 export function defs() {
