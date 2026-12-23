@@ -380,7 +380,7 @@
 .stage.narrow .rest .fbtn { flex-direction: column; gap: 2px; padding: 0 8px; width: 31%; font-size: 17px; line-height: 1; white-space: normal; text-align: center; }
 .stage.narrow .rest .b-r0 { left: 2%; } .stage.narrow .rest .b-r2 { right: 2%; } .stage.narrow .rest .fbtn .ico { width: 28px; height: 28px; }
 .rest.looking .b-r0 { left: 50%; transform: translateX(-50%); }
-.square .hoop { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); width: min(54%, 60vh); z-index: 2; padding: 18px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 241, 218, .12) 60%, transparent 62%); box-shadow: 0 0 0 14px #B98A56, 0 0 0 18px #7A5A3A, 0 18px 30px 14px rgba(36, 10, 43, .5); }
+.square .hoop { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); width: min(46%, 56vh); z-index: 2; padding: 18px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 241, 218, .12) 60%, transparent 62%); box-shadow: 0 0 0 14px #B98A56, 0 0 0 18px #7A5A3A, 0 18px 30px 14px rgba(36, 10, 43, .5); }
 .stage.port .square .hoop { width: min(76%, 50vh); top: 38%; }
 .square .sqwrap svg { display: block; width: 100%; height: auto; }
 .square .needle { position: absolute; left: 76%; top: 14%; width: 5px; height: 96px; border-radius: 3px; background: linear-gradient(#E8E8F0, #9A9AA8); transform: rotate(32deg); animation: stitching 1.2s ease-in-out infinite; }
@@ -392,9 +392,9 @@
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dropin { from { opacity: 0; transform: translateY(-70px); } to { opacity: 1; transform: none; } }
 @keyframes sewing { from { stroke-dasharray: 0 7; } to { stroke-dasharray: 9 7; } }
-.final .whole { position: absolute; z-index: 2; left: 50%; top: 14%; transform: translateX(-50%); width: min(66%, 720px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; border-radius: 10px; background: #5A1F4C; box-shadow: 0 0 0 4px #9A4A84, 0 18px 28px rgba(36, 10, 43, .5); }
-.stage.port .final .whole, .stage.narrow .final .whole { width: min(90%, 620px); top: 20%; }
-.stage.narrow .final .whole { top: 26%; }
+.final .whole { position: absolute; z-index: 2; left: 40%; top: 15%; transform: translateX(-50%); width: min(50%, 560px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; border-radius: 10px; background: #5A1F4C; box-shadow: 0 0 0 4px #9A4A84, 0 18px 28px rgba(36, 10, 43, .5); }
+.stage.port .final .whole, .stage.narrow .final .whole { left: 50%; width: min(84%, 540px); top: 17%; }
+.stage.narrow .final .whole { top: 25%; width: 88%; }
 .final .whole .sq { display: block; width: 100%; height: auto; }
 .final .seam { position: absolute; left: 3%; right: 3%; top: calc(50% - 22px); height: 44px; z-index: 3; touch-action: none; }
 .final .seamsvg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -402,7 +402,9 @@
 .final .seam::before { left: -14px; } .final .seam::after { right: -14px; }
 .final .seam.started::before, .final .seam.started::after { display: none; }
 @keyframes seamping { 50% { transform: scale(1.25); opacity: .55; } }
-.final .threads { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; gap: 28px; z-index: 4; }
+.final .threads { position: absolute; right: calc(var(--pad) + 8px + env(safe-area-inset-right)); top: 30%; display: flex; flex-direction: column; gap: 14px; z-index: 4; }
+.stage.port .final .threads, .stage.narrow .final .threads { right: auto; left: 50%; transform: translateX(-50%); top: 58%; flex-direction: row; gap: 24px; }
+.stage.narrow .final .threads { top: 56%; gap: 14px; }
 .final .threads .chosen .disc { box-shadow: 0 0 0 6px #FFD966, 0 4px 0 var(--deep); }
 .hoopnote { position: absolute; z-index: 3; left: 50%; top: 24%; transform: translateX(-50%); width: min(80%, 560px); text-align: center; color: #FFF1DA; font: 400 28px/1.35 Andika, sans-serif; text-shadow: 0 2px 6px rgba(42, 15, 46, .8); }
 .hoopring { width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%; box-shadow: 0 0 0 12px #B98A56, 0 0 0 16px #7A5A3A, 0 14px 24px rgba(36, 10, 43, .5); background: rgba(255, 241, 218, .12); padding: 34px; } .hoopring svg { width: 100%; height: 100%; }
