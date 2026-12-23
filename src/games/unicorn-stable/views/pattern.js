@@ -50,7 +50,7 @@ export function createPatternView(host) {
       }
       ropes.append(rope);
     });
-    if (p.useAll) { const lf = left(p, state); for (const L of letters) { const c = bowls.querySelector(`.cnt[data-letter="${L}"]`); c.textContent = '●'.repeat(Math.max(0, lf[L])); } }
+    if (p.useAll) { const lf = left(p, state); for (const L of letters) { const c = bowls.querySelector(`.cnt[data-letter="${L}"]`); c.replaceChildren(...Array.from({ length: Math.max(0, lf[L]) }, () => h('i', { class: 'dot' }))); } }
     if (p.useAll) { found.replaceChildren(...state.found.map((s) => h('span', { class: 'thumb', html: [...s].map((c) => `<i class="d d${c}"></i>`).join('') }))); lookBtn.hidden = !(state.found.length > 0 && !state.rows.some((r) => r.includes('.')) && !pattern.allFound(p, state)); if (state.found.length > lastFound && lastFound > 0) host.say([['narrator', pattern.allFound(p, state) ? T.all : T.more]], { speak: true }); lastFound = state.found.length; }
     if (o.undo) lastFound = state.found.length;
   };
