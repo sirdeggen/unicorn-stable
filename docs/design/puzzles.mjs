@@ -20,21 +20,21 @@ export const CARE = [
   },
   {
     id: 'c2-tells', chapter: 1, type: 'care', d: 2,
-    idea: 'Needs are not listed. Her body shows them: shivering, tummy, bucket.',
-    unicorns: { thimble: ['scared', 'wet', 'hungry', 'thirsty'] },
+    idea: 'Needs are not listed. Her body shows them: shivering, tummy, bucket. She trusts you a little now (wary).',
+    unicorns: { thimble: ['wary', 'wet', 'hungry', 'thirsty'] },
     cards: ['hand', 'towel', 'apple', 'water', 'brush', 'blanket', 'hum'],
     goal: [['thimble', 'asleep']],
-    solution: [['hand', 'thimble'], ['towel', 'thimble'], ['apple', 'thimble'], ['water', 'thimble'], ['blanket', 'thimble'], ['hum', 'thimble']],
+    solution: [['towel', 'thimble'], ['apple', 'thimble'], ['water', 'thimble'], ['blanket', 'thimble'], ['hum', 'thimble']],
   },
   {
     id: 'c3-two', chapter: 1, type: 'care', d: 3,
     idea: 'Two unicorns, two kinds of need. A bouncing friend frightens a shy one: help the loud one first.',
-    unicorns: { thimble: ['scared', 'wet', 'hungry'], clover: ['easy', 'excited', 'muddy'] },
+    unicorns: { thimble: ['wary', 'wet', 'hungry'], clover: ['easy', 'excited', 'muddy'] },
     loud: { source: 'clover', fact: 'excited', blocks: 'thimble' },
     uses: { thimble: ['hand', 'towel', 'apple', 'blanket', 'hum'], clover: ['run', 'brush'] }, // other cards: she politely does not need them
     cards: ['hand', 'towel', 'apple', 'blanket', 'hum', 'run', 'brush'],
     goal: [['thimble', 'asleep'], ['clover', '!muddy']],
-    solution: [['run', 'clover'], ['hand', 'thimble'], ['towel', 'thimble'], ['apple', 'thimble'], ['blanket', 'thimble'], ['hum', 'thimble'], ['brush', 'clover']],
+    solution: [['run', 'clover'], ['towel', 'thimble'], ['apple', 'thimble'], ['blanket', 'thimble'], ['hum', 'thimble'], ['brush', 'clover']],
   },
 ];
 
@@ -123,6 +123,7 @@ export const SORT = [
       { id: 'c', whose: 'L', kind: 'ribbon' }, { id: 'd', whose: 'R', kind: 'ribbon' },
     ],
     placed: {}, hidden: [],
+    solution: { a: [0, 0], b: [0, 1], c: [1, 0], d: [1, 1] },       // item id -> [row, col]
   },
   {
     id: 't2-hidden-label', chapter: 4, type: 'cubbies', d: 5,
@@ -136,15 +137,22 @@ export const SORT = [
     ],
     placed: { g: [2, 0], i: [2, 2] },       // item id -> [row, col], already in place and locked
     hidden: [{ axis: 'row', index: 2 }],
+    solution: { a: [0, 0], b: [0, 1], c: [0, 2], d: [1, 0], e: [1, 1], f: [1, 2], g: [2, 0], h: [2, 1], i: [2, 2] },
   },
   {
     id: 't3-make-labels', chapter: 4, type: 'cubbies-free', d: 7,
     idea: 'There is more than one good way to sort. Choose two labels so each cubby holds exactly one thing.',
     // 9 things, 3 facts each (a Latin square: any two facts name every thing exactly once).
-    items: 'latin3',
+    items: [
+      { id: 'a', whose: 'L', kind: 'brush', trim: 'running' }, { id: 'b', whose: 'L', kind: 'blanket', trim: 'blanket-stitch' }, { id: 'c', whose: 'L', kind: 'ribbon', trim: 'cross' },
+      { id: 'd', whose: 'R', kind: 'brush', trim: 'blanket-stitch' }, { id: 'e', whose: 'R', kind: 'blanket', trim: 'cross' }, { id: 'f', whose: 'R', kind: 'ribbon', trim: 'running' },
+      { id: 'g', whose: 'T', kind: 'brush', trim: 'cross' }, { id: 'h', whose: 'T', kind: 'blanket', trim: 'running' }, { id: 'i', whose: 'T', kind: 'ribbon', trim: 'blanket-stitch' },
+    ],
     tags: { whose: ['L', 'R', 'T'], kind: ['brush', 'blanket', 'ribbon'], trim: ['running', 'blanket-stitch', 'cross'] },
-    // valid answers: any two different facts, one for rows, one for columns: 6 families.
+    // valid answers: any two different facts, one for rows and one for columns: 6 families (and any order of the three tags in each).
     families: 6,
+    // one stored answer for the hint: rows = kind, columns = whose, tags in the order below
+    solution: { rowAttr: 'kind', colAttr: 'whose', rowTags: ['brush', 'blanket', 'ribbon'], colTags: ['L', 'R', 'T'] },
   },
 ];
 
@@ -223,6 +231,9 @@ export const APPLES = {
   id: 'r2-golden-apple', chapter: 6, type: 'apples', d: 9,
   idea: 'Three outcomes (left, right, level) can find one in nine in only two weighings.',
   count: 9, heavy: 5, weighingsPerTry: 2,
+  // groups of three: weigh [0 1 2] against [3 4 5]. Tilts left: heavy is in 0-2. Tilts right: in 3-5. Level: in 6-8.
+  // Then weigh two apples of that group. Tilts: the heavy one. Level: the third.
+  strategy: { first: [[0, 1, 2], [3, 4, 5]], groups: [[0, 1, 2], [3, 4, 5], [6, 7, 8]] },
 };
 
 export const ALL_IDS = [

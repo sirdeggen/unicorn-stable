@@ -79,6 +79,24 @@ for (const p of CARE) {
   ok(`${p.id}: ${r.states} states, shortest ${r.min} steps, ${r.minWays} shortest orders, no dead ends`);
 }
 
+
+// ----- hint solver for care: the next step from ANY state (not from the start) --------------------
+export function careNext(p, state) {
+  if (careGoal(p, state)) return null;
+  const acts = []; for (const c of p.cards) for (const u of Object.keys(p.unicorns)) acts.push([c, u]);
+  const q = [[state, null]]; const seen = new Set([careKey(state)]);
+  while (q.length) { const [s, first] = q.shift();
+    for (const [c, u] of acts) { const o = careApply(p, s, c, u); if (o.result !== 'done') continue; const k = careKey(o.state); if (seen.has(k)) continue; seen.add(k);
+      const f = first || [c, u]; if (careGoal(p, o.state)) return f; q.push([o.state, f]); } }
+  return undefined;
+}
+for (const p of CARE) { // from every reachable state the hint exists, and following hints always ends
+  const start = careStart(p); const all = new Map([[careKey(start), start]]); const todo = [start];
+  while (todo.length) { const s = todo.pop(); for (const c of p.cards) for (const u of Object.keys(p.unicorns)) { const o = careApply(p, s, c, u); if (o.result === 'done' && !all.has(careKey(o.state))) { all.set(careKey(o.state), o.state); todo.push(o.state); } } }
+  for (const s of all.values()) { let cur = s; let n = 0; while (!careGoal(p, cur)) { const a = careNext(p, cur); assert.ok(a, `${p.id} hint from ${careKey(cur)}`); cur = careApply(p, cur, a[0], a[1]).state; assert.ok(++n < 12); } }
+  ok(`${p.id}: hint ladder has a next step from all ${all.size} reachable states`);
+}
+
 // ===== PATTERN ================================================================
 const repeat = (unit, n) => unit.repeat(Math.ceil(n / unit.length)).slice(0, n);
 export function periodicOk(seq, { minPeriod = 2, maxPeriod = 4 }) {
@@ -142,13 +160,14 @@ const sum = (a) => a.reduce((x, y) => x + y, 0);
     assert.equal(cells.size, p.items.length, `${p.id} one cubby each`); assert.equal(p.items.length, p.rows.values.length * p.cols.values.length);
   }
   const t2 = SORT[1]; for (const [id, [r, c]] of Object.entries(t2.placed)) { const it = t2.items.find((i) => i.id === id); assert.equal(t2.rows.values.indexOf(it.kind), r); assert.equal(t2.cols.values.indexOf(it.whose), c); }
-  ok('t1 and t2: each item has exactly one cubby; the hidden row of t2 is fixed by the placed ribbons');
+  for (const p of SORT.slice(0, 2)) for (const it of p.items) { const [r, c] = p.solution[it.id]; assert.equal(p.rows.values[r], it.kind); assert.equal(p.cols.values[c], it.whose); }
+  ok('t1 and t2: each item has exactly one cubby; the stored solutions fit; the hidden row of t2 is fixed by the placed ribbons');
 }
-export const LATIN = (() => { const W = ['L', 'R', 'T']; const K = ['brush', 'blanket', 'ribbon']; const Tm = ['running', 'blanket-stitch', 'cross']; const items = []; let n = 0;
-  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) items.push({ id: 'abcdefghi'[n++], whose: W[a], kind: K[b], trim: Tm[(a + b) % 3] }); return items; })();
+const LATIN = SORT[2].items;
 { const attrs = ['whose', 'kind', 'trim']; let fam = 0;
   for (const rowAttr of attrs) for (const colAttr of attrs) { if (rowAttr === colAttr) continue; const cells = new Set(LATIN.map((i) => `${i[rowAttr]}|${i[colAttr]}`)); if (cells.size === 9) fam++; }
-  assert.equal(fam, SORT[2].families); ok(`t3-make-labels: ${fam} valid label families (every ordered pair of different facts), 3!x3! label orders each`); }
+  assert.equal(fam, SORT[2].families); { const sol = SORT[2].solution; const cell = new Set(LATIN.map((i) => `${i[sol.rowAttr]}|${i[sol.colAttr]}`)); assert.equal(cell.size, 9); assert.deepEqual(new Set(sol.rowTags), new Set(SORT[2].tags[sol.rowAttr])); }
+  ok(`t3-make-labels: ${fam} valid label families (every ordered pair of different facts), 3!x3! label orders each`); }
 
 // ===== QUILT ==================================================================
 export const rot90 = ([n, e, s, w]) => [w, n, e, s];
