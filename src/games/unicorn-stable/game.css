@@ -144,9 +144,13 @@
 .bigword::before { content: ''; position: absolute; inset: 5px; border: 2.5px dashed #D83C78; border-radius: 12px; opacity: .55; }
 .bigword .k { font: 700 15px/1.2 Andika, sans-serif; color: #7A2F66; } .bigword .v { font: 800 34px/1.1 Sniglet, sans-serif; color: #D83C78; }
 .stage.narrow .bigword { top: calc(var(--pad) + 84px + 14px + env(safe-area-inset-top)); }
-.jcards { position: absolute; z-index: 3; left: 8%; right: 8%; top: 17%; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-.stage.port .jcards { top: 16%; left: 6%; right: 6%; }
-.stage.narrow .jcards { top: 27%; }
+.jboard { position: absolute; z-index: 3; left: 7%; right: 7%; top: 17%; padding: 40px 22px 26px; border-radius: 16px; background: var(--grain), repeating-linear-gradient(90deg, #A5714A 0 86px, #8A5A3A 86px 89px); background-size: 256px, auto; background-blend-mode: soft-light, normal; box-shadow: 0 8px 0 #4A2E1A, 0 18px 26px rgba(36, 10, 43, .5); }
+.jboard::before { content: ''; position: absolute; inset: 9px; border: 3px dashed #F6E3A6; border-radius: 11px; opacity: .6; pointer-events: none; }
+.jcards { position: relative; display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+.stage.port .jboard { top: 16%; left: 5%; right: 5%; }
+.stage.narrow .jboard { top: 27%; left: var(--pad); right: var(--pad); padding: 36px 10px 20px; }
+.jcard::after { content: ''; position: absolute; left: 50%; top: -30px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #F6E3A6; box-shadow: 0 3px 0 #6A4630, 0 0 0 3px #8A5A3A; }
+.jcard .cordl { display: none; }
 .jcard { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 200px; height: 150px; border-radius: 18px; color: #3A1E3C; background: var(--grain), #FFF1DA; background-size: 256px, auto; background-blend-mode: soft-light, normal; box-shadow: 0 5px 0 #E8D2B0, 0 12px 16px rgba(36, 10, 43, .45); font: 800 22px/1.1 Sniglet, sans-serif; text-align: center; padding: 8px; touch-action: none; }
 .jcard::before { content: ''; position: absolute; inset: 6px; border-radius: 13px; border: 3px dashed #7A2F66; opacity: .45; pointer-events: none; }
 .jcard .pic { position: relative; width: 56px; height: 56px; display: block; border-radius: 50%; background: #D83C78; padding: 8px; box-shadow: 0 3px 0 #8C1F4E; }

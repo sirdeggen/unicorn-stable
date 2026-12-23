@@ -45,12 +45,12 @@ export function boardScene(day, done) {
   const { x, trust } = thimblePlace(day, done);
   const th = (l, p, o = {}) => U('thimble', [trust], l, p, { flip: true, ...o });
   switch (day) {
-    case 1: return S('int', { x: 0, y: 0, z: 1 }, [th([x, 82, 34], [Math.min(x, 74), 62, 24]), P('audrey', 'idle', [24, 94, 30], [28, 90, 24])]);
-    case 2: return S('paddock', { x: 0, y: 0, z: 1 }, [th([x, 86, 34], [Math.max(x, 30), 62, 24]), P('audrey', 'idle', [34, 94, 30], [40, 92, 24])]);
-    case 3: return S('shed', { x: 0, y: 0, z: 1 }, [th([x, 90, 30], [Math.min(x, 82), 62, 22]), U('biscuit', [], [64, 90, 42], [58, 66, 30], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
-    case 4: return S('tack', { x: 0, y: 0, z: 1 }, [th([x, 92, 30], [Math.min(x, 82), 62, 22]), U('maple', ['sore'], [68, 92, 46], [56, 68, 32], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
-    case 5: return S('int5', { x: 0, y: 0, z: 1 }, [th([x, 90, 34], [Math.min(x, 70), 64, 24]), U('maple', ['sore'], [84, 90, 40], [80, 66, 28], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
-    default: return S('meadow', { x: 0, y: 0, z: 1 }, [th([x, 88, 34], [Math.min(x, 70), 70, 24]), P('audrey', 'idle', [22, 94, 30], [26, 92, 24])]);
+    case 1: return S('int', { x: 0, y: 0, z: 1 }, [th([x, 82, 34], [Math.min(x, 74), 78, 24]), P('audrey', 'idle', [24, 94, 30], [28, 90, 24])]);
+    case 2: return S('paddock', { x: 0, y: 0, z: 1 }, [th([x, 86, 34], [Math.max(x, 30), 80, 24]), P('audrey', 'idle', [34, 94, 30], [40, 92, 24])]);
+    case 3: return S('shed', { x: 0, y: 0, z: 1 }, [th([x, 90, 30], [Math.min(x, 82), 80, 22]), U('biscuit', [], [64, 90, 42], [58, 80, 30], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
+    case 4: return S('tack', { x: 0, y: 0, z: 1 }, [th([x, 92, 30], [Math.min(x, 82), 80, 22]), U('maple', ['sore'], [68, 92, 46], [56, 80, 32], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
+    case 5: return S('int5', { x: 0, y: 0, z: 1 }, [th([x, 90, 34], [Math.min(x, 70), 80, 24]), U('maple', ['sore'], [84, 90, 40], [80, 80, 28], { flip: true }), P('audrey', 'idle', [26, 94, 30], [28, 90, 24])]);
+    default: return S('meadow', { x: 0, y: 0, z: 1 }, [th([x, 88, 34], [Math.min(x, 70), 80, 24]), P('audrey', 'idle', [22, 94, 30], [26, 92, 24])]);
   }
 }
 /** The place a day ends in, for the closing lines. */
@@ -59,8 +59,8 @@ export const endScene = (day) => boardScene(day, 3);
 export function restScene(day) {
   const d = boardScene(day, 3);
   // the squares hang along the top, so the figures stand low and no taller than a third of the screen
-  const big = (pos, k) => (pos ? [pos[0], 67, Math.min(34, pos[2] * k)] : pos);
-  return { ...d, actors: d.actors.map((a) => ({ ...a, pos: { l: big(a.pos.l, 1.0), p: a.pos.p ? [a.pos.p[0], 62, Math.min(26, a.pos.p[2] * 1.0)] : a.pos.p } })) };
+  const big = (pos, k) => (pos ? [pos[0], 73, Math.min(34, pos[2] * k)] : pos);
+  return { ...d, actors: d.actors.map((a) => ({ ...a, pos: { l: big(a.pos.l, 1.0), p: a.pos.p ? [a.pos.p[0], 77, Math.min(26, a.pos.p[2] * 1.0)] : a.pos.p } })) };
 }
 
 /** Put a scene description onto a live scene. */

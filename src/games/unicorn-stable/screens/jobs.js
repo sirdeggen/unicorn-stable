@@ -26,7 +26,7 @@ export function openJobs(app, { day }) {
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); app.felt.play('button'); app.openPuzzle(id, day); });
     row.append(b);
   }
-  el.append(word, row);
+  el.append(word, h('div', { class: 'jboard' }, row));
   if (complete) el.append(fbtn({ name: 'days', label: UI.quiltView.days, ic: 'quilt', tone: 'teal', size: 'sec', cls: 'b-days', onPress: () => { app.felt.play('button'); app.go('quiltview'); } }));
   if (!complete) app.store.update((d) => { d.story.where = { screen: 'jobs', day, card: 0 }; d.story.day = day; });
   app.chrome.set({ strip: false });

@@ -14,7 +14,7 @@ export const CARE = [
     id: 'c1-hello', chapter: 1, type: 'care', d: 1,
     idea: 'A scared foal must meet your hand before anything else.',
     unicorns: { thimble: ['scared', 'wet'] },
-    cards: ['hand', 'towel', 'blanket'],
+    cards: ['hand', 'towel', 'apple', 'blanket', 'hum'],   // an apple and a hum are tried and politely refused while she is scared
     goal: [['thimble', 'warm'], ['thimble', '!wet']],
     solution: [['hand', 'thimble'], ['towel', 'thimble'], ['blanket', 'thimble']],
   },
