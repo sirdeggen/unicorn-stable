@@ -151,6 +151,7 @@ export const SORT = [
 // ---------- QUILT (symmetry) ----------------------------------------------------
 // A patch is [n,e,s,w] = colours of its four triangles, clockwise from the top.
 // Rotating 90 clockwise: [w,n,e,s]. Mirror left-right: [n,w,s,e]. Mirror top-bottom: [s,e,n,w].
+const P = (str) => [...str];             // 'RRLL' -> ['R','R','L','L']
 const solid = (c) => [c, c, c, c];
 const hst = (a, b) => [a, a, b, b];        // half-square triangle: a over the top-right, b bottom-left
 export const QUILT = [
@@ -165,7 +166,7 @@ export const QUILT = [
     ],
     basket: [solid('T'), solid('R'), solid('R'), solid('M'), solid('L'), solid('T')],
     rotate: false,
-    solutionGrid: null,                     // filled by verify.mjs output, see DESIGN.md
+    solutionGrid: [['RRRR','TTTT','TTTT','RRRR'],['MMMM','RRRR','RRRR','MMMM'],['TTTT','LLLL','LLLL','TTTT']],
   },
   {
     id: 'q2-two-folds', chapter: 5, type: 'quilt', d: 6,
@@ -176,16 +177,30 @@ export const QUILT = [
       [1, 0, [ 'T', 'L', 'T', 'L' ]], [1, 1, hst('T', 'M')],
     ],
     rotate: true,
-    solutionGrid: null,
+    basket: [P('MMMM'), P('RLLR'), P('TMMT'), P('TLTL'), P('TLTL'), P('MTTM'), P('MMTT'), P('TLTL'), P('LRRL'), P('MMMM'), P('MMMM'), P('LLRR')], // neutral orientation; she turns each patch
+    solutionGrid: [['RRLL','MMMM','MMMM','RLLR'],['TLTL','TTMM','TMMT','TLTL'],['TLTL','MTTM','MMTT','TLTL'],['LRRL','MMMM','MMMM','LLRR']],
   },
   {
     id: 'q3-fold-or-turn', chapter: 5, type: 'quilt', d: 8,
     idea: 'A mirror and a half-turn are different symmetries. The same patches can finish the quilt either way.',
     cols: 4, rows: 4, axes: ['h-or-half-turn'],
-    // top two rows given (filled in by verify.mjs search, see DESIGN.md)
+    // rows 0-1 given and locked; she places the other eight patches. Found by the search in verify.mjs.
     rotate: true,
-    given: null,
-    solutionGrid: null,
+    given: [
+      [0, 0, P('LTTL')],
+      [0, 1, P('MMRR')],
+      [0, 2, P('RRRR')],
+      [0, 3, P('TTLL')],
+      [1, 0, P('TLLT')],
+      [1, 1, P('LRRL')],
+      [1, 2, P('TTLL')],
+      [1, 3, P('RRLL')],
+    ],
+    basket: [P('LLTT'), P('RRLL'), P('LTTL'), P('LRRL'), P('TTLL'), P('RMMR'), P('RRRR'), P('LTTL')], // neutral orientation; she turns each patch
+    solutionGrid: {
+      mirror: [['LTTL','MMRR','RRRR','TTLL'], ['TLLT','LRRL','TTLL','RRLL'], ['LLTT','RRLL','LTTL','LRRL'], ['TTLL','RMMR','RRRR','LTTL']],
+      halfTurn: [['LTTL','MMRR','RRRR','TTLL'], ['TLLT','LRRL','TTLL','RRLL'], ['LLRR','LLTT','RLLR','LTTL'], ['LLTT','RRRR','RRMM','TLLT']],
+    },
   },
 ];
 
@@ -195,11 +210,13 @@ export const POUR = [
     id: 'r1-five-and-three', chapter: 6, type: 'pour', d: 7,
     idea: 'A pail is a measure. Pouring until one is full or empty leaves a leftover you can use.',
     caps: [5, 3], start: [0, 0], well: true, goal: { anyEquals: 4 },
+    solution: [['fill', 0], ['pour', 0, 1], ['empty', 1], ['pour', 0, 1], ['fill', 0], ['pour', 0, 1]],
   },
   {
     id: 'r3-share-the-barrel', chapter: 6, type: 'pour', d: 10,
     idea: 'No water can be added or lost: only moved. Share exactly half with only three pails.',
     caps: [8, 5, 3], start: [8, 0, 0], well: false, goal: { twoEqual: 4 },
+    solution: [['pour', 0, 1], ['pour', 1, 2], ['pour', 2, 0], ['pour', 1, 2], ['pour', 0, 1], ['pour', 1, 2], ['pour', 2, 0]],
   },
 ];
 export const APPLES = {

@@ -171,13 +171,13 @@ const emptyGrid = (r, c) => Array.from({ length: r }, () => Array(c).fill(null))
   const p = QUILT[0]; const g = emptyGrid(p.rows, p.cols); for (const [r, c, x] of p.given) g[r][c] = x;
   const need = []; for (const [r, c, x] of p.given) { const t = mirLR(x); g[r][p.cols - 1 - c] = t; need.push(canon(t)); }
   assert.ok(quiltSolved(p, g)); assert.deepEqual(need.sort(), p.basket.map(canon).sort());
-  p.solutionGrid = g.map((row) => row.map((x) => x.join(''))); ok(`q1-fold-in-half: basket = mirror of the left half; solution ${JSON.stringify(p.solutionGrid)}`);
+  assert.deepEqual(p.solutionGrid, g.map((row) => row.map((x) => x.join('')))); ok(`q1-fold-in-half: basket = mirror of the left half; unique solution ${JSON.stringify(p.solutionGrid)}`);
 }
 { // q2: two axes
   const p = QUILT[1]; const g = emptyGrid(4, 4); for (const [r, c, x] of p.given) g[r][c] = x;
   for (const [r, c, x] of p.given) { g[r][3 - c] = mirLR(x); g[3 - r][c] = mirTB(x); g[3 - r][3 - c] = mirTB(mirLR(x)); }
-  assert.ok(quiltSolved(p, g)); p.basket = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!(r < 2 && c < 2)) p.basket.push(g[r][c]);
-  p.solutionGrid = g.map((row) => row.map((x) => x.join('')));
+  assert.ok(quiltSolved(p, g)); const need = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!(r < 2 && c < 2)) need.push(g[r][c]);
+  assert.deepEqual(p.basket.map(canon).sort(), need.map(canon).sort()); assert.deepEqual(p.solutionGrid, g.map((row) => row.map((x) => x.join(''))));
   const types = new Set(p.basket.map(canon)); ok(`q2-two-folds: 12 patches to place, ${types.size} kinds; solution ${JSON.stringify(p.solutionGrid)}`);
 }
 { // q3: search a top half where the mirror finish and the half-turn finish differ, nothing else works
@@ -197,12 +197,14 @@ const emptyGrid = (r, c) => Array.from({ length: r }, () => Array(c).fill(null))
     if (symTB(b) || symRot180(a)) { why.both = (why.both||0)+1; continue; }                          // each finish is only one kind of symmetry
     best = { top, a, b, diff }; break;
   }
-  assert.ok(best, 'q3 found'); const p = QUILT[2]; p.given = [];
-  best.top.forEach((row, r) => row.forEach((x, c) => p.given.push([r, c, x])));
-  p.basket = [best.a[2], best.a[3]].flat();                                       // the eight patches needed (types equal for both finishes)
+  assert.ok(best, 'q3 found'); const p = QUILT[2];
+  const frozenTop = [[], []]; for (const [r, c, x] of p.given) frozenTop[r][c] = x;
+  assert.deepEqual(frozenTop, best.top, 'frozen q3 data equals the search result');
+  const toGrid = (rows) => rows.map((row) => row.map((s) => [...s]));
+  assert.ok(quiltSolved(p, toGrid(p.solutionGrid.mirror)) && quiltSolved(p, toGrid(p.solutionGrid.halfTurn)));
+  assert.deepEqual(toGrid(p.solutionGrid.mirror), best.a); assert.deepEqual(toGrid(p.solutionGrid.halfTurn), best.b);
+  assert.deepEqual(p.basket.map(canon).sort(), [best.a[2], best.a[3]].flat().map(canon).sort());
   assert.deepEqual(p.basket.map(canon).sort(), [best.b[2], best.b[3]].flat().map(canon).sort());
-  p.solutionGrid = { mirror: best.a.map((row) => row.map((x) => x.join(''))), halfTurn: best.b.map((row) => row.map((x) => x.join(''))) };
-  assert.ok(quiltSolved(p, best.a) && quiltSolved(p, best.b));
   console.log('     q3 given (rows 0-1):', JSON.stringify(best.top.map((row) => row.map((x) => x.join('')))));
   console.log('     q3 mirror finish   :', JSON.stringify(p.solutionGrid.mirror)); console.log('     q3 half-turn finish:', JSON.stringify(p.solutionGrid.halfTurn));
   ok(`q3-fold-or-turn: two different finishes (${best.diff} of 16 patches differ), both use the same 8 patches, no other symmetry works`);
@@ -216,7 +218,7 @@ function pourGoal(g, s) { return g.anyEquals !== undefined ? s.includes(g.anyEqu
 for (const p of POUR) {
   const key = (s) => s.join(','); const q = [[p.start, []]]; const seen = new Set([key(p.start)]); let found = null;
   while (q.length && !found) { const [s, path] = q.shift(); for (const m of pourMoves(p.caps, p.well)) { const t = pourApply(p.caps, s, m); if (key(t) === key(s)) continue; if (seen.has(key(t))) continue; seen.add(key(t)); const np = [...path, m]; if (pourGoal(p.goal, t)) { found = np; break; } q.push([t, np]); } }
-  assert.ok(found, `${p.id} solvable`); p.solution = found; assert.ok(Math.abs(p.caps.reduce((a, b) => a + b, 0)) > 0);
+  assert.ok(found, `${p.id} solvable`); assert.deepEqual(found, p.solution, `${p.id} stored solution is the shortest`); assert.ok(Math.abs(p.caps.reduce((a, b) => a + b, 0)) > 0);
   ok(`${p.id}: shortest solution ${found.length} moves: ${found.map((m) => (m[0] === 'pour' ? `pour ${p.caps[m[1]]}->${p.caps[m[2]]}` : `${m[0]} ${p.caps[m[1]]}`)).join(', ')}`);
 }
 { const p = POUR[1]; assert.equal(p.caps[0], p.start[0]); }
