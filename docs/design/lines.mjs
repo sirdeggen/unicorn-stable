@@ -1,3 +1,5 @@
+import { VOICE_CREDIT } from '../../src/voice/index.js';
+
 // Every word the game says or shows. Source of truth: the engineer moves this to src/games/unicorn-stable/lines.js.
 // who: narrator | audrey | mommy | daddy | mia | hugh. Audrey's lines are only the ones she chooses.
 // Rules (checked by `node docs/design/lines-check.mjs`): at most 12 words a line, plain and warm, no baby talk,
@@ -12,6 +14,10 @@ export const UI = {
   hint: { aria: 'Help', quiet: 'Need a hand?' },
   quilt: { title: 'The quilt', free: 'Sewing room squares', back: 'Back' },
   sewing: { intro: 'Plum is a felt unicorn. She likes new clothes.', dress: 'Dress Plum', patch: 'Stitch a patch', mix: 'Mix it up', keep: 'Keep it', pegs: 'My outfits' },
+  puzzle: { startOverAsk: 'Start over? Your pieces go back to the start.', startOverYes: 'Start over', startOverNo: 'Keep going', fold: 'Fold', foldAcross: 'Fold across', foldDown: 'Fold down', turn: 'Turn', weigh: 'Weigh', giveTo: 'Give it to Thimble', lookAgain: 'Look again', otherWay: 'Try the other way', again: 'Do again', big: 'The big word' },
+  quiltView: { full: 'The quilt is full. Take one square off to add another.', first: 'Your first square waits for Day one.', takeOff: 'Take it off the quilt', takeOffAsk: 'Take this square off the quilt?', takeOffYes: 'Take it off', takeOffNo: 'Keep it on', days: 'The days' },
+  wardrobe: { coat: 'Coat', maneColor: 'Mane colour', maneStyle: 'Mane style', horn: 'Horn', wings: 'Wings', cutie: 'Mark', extras: 'Extras', takeOffPeg: 'Take it off the peg', takeOffPegAsk: 'Take this outfit off the peg?', yes: 'Take it off', no: 'Keep it on' },
+  patchTools: { thread: 'Thread', felt: 'Felt shapes', buttons: 'Buttons', sequins: 'Sequins', small: 'Small', middle: 'Middle', big: 'Big', turn: 'Turn' },
   stroke: { gentle: 'Slow and soft. That is how she likes it.', fast: 'Too fast. Try slower.' },
 };
 
@@ -27,12 +33,13 @@ export const GROWNUPS = {
   ],
   ask: 'Talk about it: How could you tell Thimble was frightened without any words?',
   doAway: 'Try this away from the screen: fold a sheet of paper in half, cut a shape in the fold, and open it.',
-  credits: ['Made for Audrey.', 'Fonts: Sniglet and Andika, both under the SIL Open Font Licence.', 'Voices are made by a computer (Supertonic 3).'],
+  credits: ['Made for Audrey.', 'Fonts: Sniglet and Andika, both under the SIL Open Font Licence.', VOICE_CREDIT],
 };
 
 // ---------- the story --------------------------------------------------------------------------
-// between: lines shown when that NUMBER of jobs is done, whichever jobs they were (jobs are open in any order).
-// card = one illustrated page: scene id (see DESIGN.md section 8) and one or two lines.
+// jobs come ONE AT A TIME in this order the first time through a day (the story state flows from job to job);
+// between: lines shown when that NUMBER of jobs is done. settle (in a choice) is said when the choice is finished.
+// card = one illustrated page: scene id (see DESIGN.md section 6.7) and one or two lines.
 // interlude = a choice after a job. Both options are kind to the story; one has a visible consequence that she mends.
 export const CHAPTERS = [
   {
@@ -47,7 +54,7 @@ export const CHAPTERS = [
     choice: {
       after: 0, scene: 'c1-corner', ask: ['narrator', 'Thimble is in the far corner. What do you do?'],
       options: [
-        { id: 'walk', label: 'Walk up to her', say: 'I will go to her.', result: [['narrator', 'Thimble backs into the wall. Her ears go flat.'], ['mommy', 'Too fast and too tall. Try making yourself small.']], mend: 'wait' },
+        { id: 'walk', label: 'Walk up to her', say: 'I will go to her.', result: [['narrator', 'Thimble backs into the wall, head high, eyes wide.'], ['mommy', 'Too fast and too tall. Try making yourself small.']], mend: 'wait' },
         { id: 'wait', label: 'Sit down and wait', say: 'I will sit and wait.', result: [['narrator', 'You sit still. One ear turns toward you.'], ['mommy', 'Well done. Waiting is a way of asking.']] },
       ],
     },
@@ -73,6 +80,7 @@ export const CHAPTERS = [
         { id: 'sharp', label: 'Clover, stop that!', say: 'Clover, stop that!', result: [['narrator', 'Your voice was sharp. Clover hides her face. Thimble steps back.'], ['mia', 'She was only happy. She did not mean it.']], mend: 'sorry' },
       ],
       mend: { id: 'sorry', label: 'Say sorry and stroke her', say: 'I am sorry, Clover.', result: [['narrator', 'You stroke her neck, slow and soft. Her ears come up again.']] },
+      settle: ['narrator', 'You and Mia hang the flags again, side by side.'],
     },
     jobs: ['p1-over-under', 'p2-three-colours', 'p3-growing', 'p4-ways'],
     between: { 2: [['narrator', 'The sun climbs. The mist begins to lift.']] },
@@ -113,9 +121,11 @@ export const CHAPTERS = [
     choice: {
       after: 1, scene: 'c4-gate', ask: ['mommy', 'The paddock latch was open this morning. Do you know why?'],
       options: [
-        { id: 'tell', label: 'Say: it was me', say: 'It was me. I forgot the latch.', result: [['mommy', 'Thank you for telling me. Now we can fix it.'], ['daddy', 'Check it twice. That is how we keep them safe.']] },
-        { id: 'quiet', label: 'Say nothing', say: '', result: [['narrator', 'Maple stares at you. Thimble nudges your elbow.'], ['narrator', 'You tell Mommy after all.'], ['mommy', 'Telling late is better than never. Nobody wandered out this time.']] },
+        { id: 'tell', label: 'Say: it was me', say: 'It was me. I forgot the latch.', result: [['mommy', 'Thank you for telling me. Now we can fix it.']] },
+        { id: 'quiet', label: 'Say nothing', say: '', result: [['narrator', 'Maple stares at you. Thimble nudges your elbow.']], mend: 'tell' },
       ],
+      mend: { id: 'tell', label: 'Tell Mommy now', say: 'It was me. I forgot the latch.', result: [['mommy', 'Telling late is better than never. Nobody wandered out this time.']] },
+      settle: ['daddy', 'Check it twice. That is how we keep them safe.'],
     },
     jobs: ['t1-tidy-four', 't2-hidden-label', 't3-make-labels'],
     between: { 1: [['narrator', 'Thimble follows you in and waits behind the door.']] },
@@ -135,8 +145,9 @@ export const CHAPTERS = [
       after: 0, scene: 'c5-flash', ask: ['daddy', 'Lightning is close. You may go in and rest. Or stay.'],
       options: [
         { id: 'stay', label: 'Stay with Thimble', say: 'I will stay with Thimble.', result: [['narrator', 'You stay. Thimble leans her whole head on your shoulder.']] },
-        { id: 'rest', label: 'Go in and rest', say: 'I will go in and rest.', result: [['narrator', 'You go in. Through the window, you see the lantern glow.'], ['narrator', 'A soft whinny calls you back out.'], ['daddy', 'Maple kept her company until you came.']] },
+        { id: 'rest', label: 'Go in and rest', say: 'I will go in and rest.', result: [['narrator', 'You go in. Through the window, you see the lantern glow.'], ['narrator', 'A soft whinny calls from the stable.']], mend: 'back' },
       ],
+      mend: { id: 'back', label: 'Go back out', say: 'I am coming, Thimble.', result: [['narrator', 'You hurry back. Thimble leans on you.'], ['daddy', 'Maple kept her company until you came.']] },
     },
     jobs: ['q1-fold-in-half', 'q2-two-folds', 'q3-fold-or-turn'],
     between: { 1: [['narrator', 'The thunder is nearer. Thimble does not run. She waits for you.']] },
@@ -169,8 +180,8 @@ export const CHAPTERS = [
 // hints: [look here, partial step, show me]. Level 3 is spoken as the helper hand shows the step.
 export const PUZZLES = {
   'c1-hello': { name: 'Say hello', ask: ['Thimble is cold and scared. Help her, one step at a time.'], glad: 'Thimble is warm and dry. She is watching you.', hints: ['Look at her ears and her tail.', 'She wants to sniff your hand first.', 'Hand, then towel, then blanket. Try the hand.'] },
-  'c2-tells': { name: 'What she needs', ask: ['Watch her body. It tells you what she needs.'], glad: 'Thimble is asleep. Her ears are soft and low.', hints: ['Is she shivering? Is she looking at something?', 'She shivers, her tummy grumbles, and she eyes the bucket.', 'Towel, apple, water, blanket. Then hum.'] },
-  'c3-two': { name: 'Two at the door', ask: ['Clover is bouncing and Thimble is scared. Who needs help first?'], glad: 'Both are calm now. Clover is clean and Thimble sleeps.', hints: ['Watch Thimble when Clover bounces.', 'Calm the bouncy one first. A run will help.', 'Run with Clover. Then care for Thimble.'] },
+  'c2-tells': { name: 'What she needs', intro: 'Later, a leak wets her blanket. She wakes cold, hungry and thirsty.', ask: ['Watch her body. It tells you what she needs.'], glad: 'Thimble is asleep. Her ears are soft and low.', hints: ['Is she shivering? Is she looking at something?', 'She shivers, her tummy grumbles, and she eyes the bucket.', 'Towel, apple, water, blanket. Then hum.'] },
+  'c3-two': { name: 'Two at the door', intro: 'Clover shakes rain over sleeping Thimble. She wakes wet and hungry.', ask: ['Clover is bouncing and Thimble is scared. Who needs help first?'], glad: 'Both are calm now. Clover is clean and Thimble sleeps.', hints: ['Watch Thimble when Clover bounces.', 'Calm the bouncy one first. A run will help.', 'Run with Clover. Then care for Thimble.'] },
   'p1-over-under': { name: 'Ribbons on the fence', ask: ['Find the group that repeats.', 'Hang the flags to keep it going.'], glad: 'The pattern keeps going. Thimble watches every flag.', hints: ['Say the colours out loud, one by one.', 'Find where the group starts again.', 'Watch the glow. It shows the next flag.'] },
   'p2-three-colours': { name: 'Three colours', ask: ['This group has three colours. Two flags are missing.'], glad: 'Raspberry, teal, marigold, again and again.', hints: ['Look for the group of three.', 'Look at both sides of the hole.', 'Watch the glow. It shows the missing flag.'] },
   'p3-growing': { name: 'Thimble\'s braid', intro: 'Thimble steps to the door. She lets you touch her mane.', ask: ['This pattern grows. Each group is one longer.'], glad: 'Thimble lets you tie the last bead. She does not pull away.', hints: ['Count the beads in each group.', 'One, two, three, four. The next group has five.', 'Five raspberry beads. Watch the glow.'] },
@@ -185,7 +196,7 @@ export const PUZZLES = {
   'q2-two-folds': { name: 'Two folds', ask: ['Now fold two ways. Turn each triangle patch to fit.'], glad: 'Folded either way, the quilt matches.', hints: ['Fold across, then fold down.', 'Turn a triangle patch until its colours meet its twin.', 'Watch the glow. It shows a patch and its turn.'] },
   'q3-fold-or-turn': { name: 'Fold or turn', ask: ['Finish the quilt so a fold or a half turn matches.'], glad: 'A fold and a turn are different. Both are symmetry.', hints: ['Try folding along the line. Try turning it halfway.', 'Pick one: mirror the top, or turn it upside down.', 'Watch the glow. It shows a patch and its turn.'], more: 'The other finish works too. Want to find it?' },
   'r1-five-and-three': { name: 'Four from five and three', ask: ['Fetch exactly four cups with a five pail and a three pail.'], glad: 'Four cups, exactly. Thimble drinks without spilling.', hints: ['Pour from one pail into another until it is full.', 'Fill the five. Pour into the three. What is left?', 'Watch. I will show you the next pour.'] },
-  'r2-heavy-apple': { name: 'The heavy apple', ask: ['One apple is heavier. Find it using the scale only twice.'], glad: 'That one! Thimble takes it from your hand, gently.', hints: ['Nine apples. Three things can happen: left, right, level.', 'Put three against three. The tilt tells you a lot.', 'Weigh three against three. Then one against one.'], rest: 'The scale needs a rest. The apples go back.' },
+  'r2-heavy-apple': { name: 'The heavy apple', ask: ['One apple is heavier. Find it using the scale only twice.'], glad: 'That one! Thimble takes it from your hand, gently.', hints: ['Nine apples. Three things can happen: left, right, level.', 'Put three against three. The tilt tells you a lot.', 'Weigh three against three. Then one against one.'], rest: 'The scale needs a rest. The apples are mixed up again.', unsure: 'Thimble only takes an apple you are sure of.' },
   'r3-share-the-barrel': { name: 'Share the barrel', ask: ['Thimble and Maple each need four cups. Pour, but never spill.'], glad: 'Four and four. Nothing spilled, nothing lost.', hints: ['Pour from the big barrel first. Nothing may be spilled.', 'Fill the five from the barrel. Pour five into three.', 'Watch. I will show you the next pour.'] },
 };
 

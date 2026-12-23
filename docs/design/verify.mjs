@@ -250,7 +250,13 @@ for (const p of POUR) {
     const r2 = w([grp[0]], [grp[1]]); const ans = r2 === 'L' ? grp[0] : r2 === 'R' ? grp[1] : grp[2]; return { ans, count: 2 }; };
   for (let h = 0; h < n; h++) { const r = strategy(h); assert.equal(r.ans, h); }
   assert.ok(3 ** 1 < n && 3 ** 2 >= n); assert.ok(APPLES.heavy < n);
-  ok('r2-heavy-apple: 3-3-3 then 1-1-1 finds any of the nine in two weighings; one weighing cannot (3 outcomes < 9 apples)'); }
+  // the certainty rule: Thimble only takes an apple when the log leaves exactly one candidate
+  const candidates = (log) => { let c = [...Array(n).keys()]; for (const [L, R, res] of log) c = res === '=' ? c.filter((i) => !L.includes(i) && !R.includes(i)) : res === 'L' ? c.filter((i) => L.includes(i)) : c.filter((i) => R.includes(i)); return c; };
+  const weigh = (L, R, h) => (L.includes(h) ? 'L' : R.includes(h) ? 'R' : '=');
+  for (let h = 0; h < n; h++) { const g = [[0, 1, 2], [3, 4, 5], [6, 7, 8]]; const r1 = weigh(g[0], g[1], h); const grp = r1 === 'L' ? g[0] : r1 === 'R' ? g[1] : g[2];
+    const log = [[g[0], g[1], r1], [[grp[0]], [grp[1]], weigh([grp[0]], [grp[1]], h)]]; assert.deepEqual(candidates(log), [h]);
+    assert.ok(candidates([log[0]]).length === 3 && candidates([[[0], [1], weigh([0], [1], h)]]).length > 1, 'a poor log is not certain'); }
+  ok('r2-heavy-apple: 3-3-3 then 1-1-1 finds any of the nine in two weighings; one weighing cannot (3 outcomes < 9 apples); candidates(log) is exactly one apple after the two good weighings and more after poor ones'); }
 
 // ===== registry ===============================================================
 assert.equal(new Set(ALL_IDS).size, ALL_IDS.length); assert.equal(ALL_IDS.length, 19);

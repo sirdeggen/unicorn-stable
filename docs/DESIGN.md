@@ -60,7 +60,7 @@ The current build is one screen: a wooden-toy unicorn on a beige wall, a dock of
 
 | Rule | How this design keeps it |
 |---|---|
-| Self-chosen work | A day opens as a **job board**: all of that day's jobs lie open as felt cards in any order. She may repeat any job ("Do again"). Free play is on the title from the first minute. |
+| Self-chosen work | She chooses what to do next: the day (any finished day again, or the next one), repeating any finished job ("Do again"), the quilt, or the sewing room, which is on the title from the first minute and on every resting scene. **Inside a first run of a day the jobs come one at a time in story order**, because each one starts from where the last one left Thimble (a care job ends with her asleep, the next begins when something wakes her). Nothing is shown locked or dimmed: the board shows only the finished jobs and the next one. After a day is finished all its jobs are open in any order. |
 | One difficulty at a time | Every puzzle has exactly one new idea (section 4), and says it in its `idea` field. Chapters add one mechanic each. |
 | Concrete before abstract | Weights are sacks with dots (numbers appear only as tags after she has balanced). Patterns are felt flags. Water is felt pails with cup marks. Sorting uses things she knows. |
 | Control of error in the material | The thing shows what is wrong: the foal steps back, the scale tilts, the bunting sags between holes, the cubby header pulses, the quilt fold shows a gap, the pail pours only what fits. Table in 3.4. |
@@ -80,13 +80,13 @@ Audrey is the player. She has no lines of her own except the words she chooses a
 
 | Unicorn | Who | Feeling and body language (true horse signals) | What she needs |
 |---|---|---|---|
-| **Thimble** | A foal, shy | Starts scared: ears flat back, head low, tail clamped, trembling. Over six days: wary, easy, glad. | To meet your hand first, to be dry, fed and warm; later quiet company in a storm. |
-| **Clover** | Mia's young unicorn | Excited: head high, ears up, bouncing, tail flagged. | A run before anything else. Too bouncy for a shy foal. |
+| **Thimble** | A foal, shy | Starts scared: head high, eyes wide with the white showing, nostrils flared, ears stiff and swivelling at every sound, tail clamped, trembling, backed into a corner. Over six days: wary, easy, glad. | To meet your hand first, to be dry, fed and warm; later quiet company in a storm. |
+| **Clover** | Mia's young unicorn | Excited: head high, ears pricked forward, soft bright eyes, bouncing, tail flagged high. | A run before anything else. Too bouncy for a shy foal. |
 | **Biscuit** | Hugh's round, polite, always hungry unicorn | Leans on the bin, big eyes. A full tummy rumbles and she sits down heavily. | The right amount, little and often. |
-| **Maple** | Daddy's old mare | Cross because her near foreleg is stiff: ears pinned, tail lashes, rests the sore leg on its toe. Ears come forward when she is looked after. | A tidy place where her things are easy to find; patience; she is the calm one in the storm. |
+| **Maple** | Daddy's old mare | Cross because her near foreleg is stiff: ears pinned flat back (anger or pain, not fear), tail lashes, rests the sore leg on its toe. Ears come forward when she is looked after. | A tidy place where her things are easy to find; patience; she is the calm one in the storm. |
 | **Plum** | A felt toy unicorn in the sewing room | Only a doll: button eyes, visible seams. Free play only. | Clothes. |
 
-Facts that are taught are true for horses (unicorns are horses with a horn): ears and tail show feeling; a scared animal needs to sniff your hand first; a wet horse must be dried before a blanket goes on; horses eat small meals often and too much grain gives a tummy ache (colic); fresh water; old horses stiffen; horses are calmed by a steady companion in thunder; a pinwheel quilt block looks the same when turned but not when mirrored.
+Facts that are taught are true for horses (unicorns are horses with a horn). The signals follow standard equine behaviour: a **frightened** horse holds its head high, shows the white of its eye, flares its nostrils, swivels stiff ears and clamps its tail; **pinned-flat ears** mean anger or pain; a **relaxed** horse carries its head low, with soft loose ears, a drooping lower lip and a resting hind hoof. ears and tail show feeling; a scared animal needs to sniff your hand first; a wet horse must be dried before a blanket goes on; horses eat small meals often and too much grain gives a tummy ache (colic); fresh water; old horses stiffen; horses are calmed by a steady companion in thunder; a pinwheel quilt block looks the same when turned but not when mirrored.
 
 ### 2.2 The six days (chapters)
 
@@ -103,7 +103,7 @@ Unicorn of the day: Thimble (1), Clover (2), Biscuit (3), Maple (4), Thimble wit
 
 ### 2.3 How the virtue shows in play (never as a lecture)
 
-* **Gentleness**: the care cards are slow things. Stroking (Clover's apology, walking Biscuit, the last stitch) only works when the finger moves slowly: faster than 450 px/s the animal's ears go back a little and the stroke does nothing ("Slow and soft. That is how she likes it."). There is no penalty; the hand lifts and tries again.
+* **Gentleness**: the care cards are slow things. Stroking (Clover's apology, walking Biscuit, the last stitch) only works when the finger moves slowly: faster than 450 px/s the animal's head lifts a little and the stroke does nothing ("Slow and soft. That is how she likes it."). There is no penalty; the hand lifts and tries again.
 * **Responsibility**: she is trusted with the evening care (Mommy: "I think you should look after her"), the right amount of food, the tack room, a night shift in a storm, the water for everyone. Her jobs have consequences that stay on screen: a wet foal shivers until dried; a dropped bunting stays on the ground until it is hung again.
 * **Honesty about a mistake** (Day 4) and **staying when it is hard** (Day 5) are chosen, not told.
 * **Thimble's trust is only shown in the world**: her place on the screen and her body, never a meter.
@@ -114,16 +114,16 @@ Each is a full-screen moment with two equal felt cards (picture, words, and her 
 
 | Day | Moment | Option A | Option B | Consequence and mending |
 |---|---|---|---|---|
-| 1 | Thimble in the corner (before the jobs) | Walk up to her | Sit down and wait | A: she backs into the wall, ears flat; Mommy tells her to make herself small; the same two cards return (mending = choosing to wait). B: one ear turns to her. |
-| 2 | Clover tumbles the bunting (after "Ribbons on the fence") | Gently, Clover | Clover, stop that! | B: Clover hides her face, Thimble steps back; a third card appears, "Say sorry and stroke her", a slow stroke on Clover's neck (the gentle stroke rule) mends it: her ears come up. |
+| 1 | Thimble in the corner (before the jobs) | Walk up to her | Sit down and wait | A: she backs into the wall, head high, eyes wide; Mommy tells her to make herself small; the same two cards return (mending = choosing to wait). B: one ear turns to her. |
+| 2 | Clover tumbles the bunting (after "Ribbons on the fence") | Gently, Clover | Clover, stop that! | B: Clover hides her face, Thimble steps back; a third card appears, "Say sorry and stroke her", a slow stroke on Clover's neck (the gentle stroke rule) mends it: her ears come up. In both, the tumbled flags of the first job lie on the ground until the line `settle` ("You and Mia hang the flags again, side by side.") and they hang again, as she made them. |
 | 3 | Biscuit begs (after "Biscuit's portion") | Give one more scoop | Say that is enough | A: her tummy rumbles loudly, she sits; "Walk her slowly" (slow drag of the rope around the yard) mends it. B: she licks your hand. |
-| 4 | The paddock latch (after "Brushes and ribbons") | Say: it was me | Say nothing | B: Maple stares, Thimble nudges your elbow, and she tells Mommy after all. Both end with the latch checked twice. |
-| 5 | Lightning (before the jobs) | Stay with Thimble | Go in and rest | B: a soft whinny calls her back out; Maple kept Thimble company. Both end with Thimble beside her. |
+| 4 | The paddock latch (after "Brushes and ribbons") | Say: it was me | Say nothing | B: Maple stares, Thimble nudges your elbow, and a card appears, **Tell Mommy now**: she taps it and says it (Audrey's voice). Both end with Daddy's line about checking the latch twice. |
+| 5 | Lightning (before the jobs) | Stay with Thimble | Go in and rest | B: a soft whinny calls from the stable and a card appears, **Go back out**: she taps it and runs back; Daddy says Maple kept Thimble company. Both end with Thimble beside her. |
 
 ### 2.5 Pacing
 
 * A day is: 4 story cards (about 30 seconds of reading) then the job board. Day 1 and Day 5 put the choice before the jobs; Days 2 to 4 after the first job (the `after` field in `lines.mjs`). Day 6 has no choice and ends with the **final stitch**.
-* When a given **number** of jobs is done (not which jobs: they are open in any order) a short "between" line shows Thimble moving (`between` in `lines.mjs`). Lines that depend on a particular job live in that job's own `intro`.
+* Jobs come **in story order** the first time through a day. When a given **number** of jobs is done a short "between" line shows Thimble moving (`between` in `lines.mjs`). A job whose start state needs explaining has an `intro` (c2: a leak wets her blanket; c3: Clover shakes rain over her) said when the job opens. The start state of each care job is in the data and follows from the end of the one before.
 * The big word of the day is spoken once on the story card and kept on the job board as a stitched label she can tap to hear again.
 * End of a day: closing lines, the square is sewn (6 s, skippable by tap), then the **resting scene**: the quilt on a line in the day's evening light, Thimble in her new place, and three equal buttons: **Stay and look** (explore the scene, tap the animals), **Next day**, **Sewing room**. A fourth, **Goodnight** (goes Home), appears only on the pause screen below.
 * **Pause**: the third time in one sitting that the resting scene opens (the counter lives in memory, not in the save), the scene shows the two pause lines (`UI.rest.pause`) once. Nothing else changes; the buttons stay equal.
@@ -463,7 +463,7 @@ Every piece she moves (care card, flag, bead, sack, label, item, patch, pail, ap
 1. **Drag**: pointer down on a piece lifts it (scale 1.08, softer shadow offset +6 px, `pluck` sound). It follows the finger with 0 lag (set `transform` directly, no tween). Valid targets within **max(56 px, 0.08 x min(width, height))** of the piece centre get a stitched dashed ring, the nearest one is brighter. Release over the nearest valid target: it settles with a 150 ms spring and a `sew` sound. Release anywhere else: it returns along a 250 ms arc, no sound but a faint `whisp`.
 2. **Tap-tap**: a quick tap (less than 10 px of movement, less than 400 ms) selects the piece: it bobs gently and wears a dashed ring, and the valid targets pulse once. A tap on a target moves the piece there along an arc (250 ms). A tap on the same piece, or on empty space, drops the selection. No mode button: the finger decides.
 3. **Pick up again**: a placed piece (not a locked one) can be dragged out or tapped to select, and put somewhere else, or dropped on the tray to put it back.
-4. **Hold-still rule for strokes** (Clover, Biscuit, the last stitch, the sorry): a stroke is a drag on a body. Speed is measured over the last 120 ms; at or under 450 px/s it counts as "slow and soft" and progresses a stroke meter (visible only as the animal relaxing: ears, breath), over 450 px/s the ears go back a little and nothing progresses. The hand never "fails": lifting the finger keeps what was done.
+4. **Hold-still rule for strokes** (Clover, Biscuit, the last stitch, the sorry): a stroke is a drag on a body. Speed is measured over the last 120 ms; at or under 450 px/s it counts as "slow and soft" and progresses a stroke meter (visible only as the animal relaxing: ears, breath), over 450 px/s the animal's head lifts and its ears swivel and nothing progresses. The hand never "fails": lifting the finger keeps what was done.
 5. **Two fingers** do nothing special; a second finger is ignored while one drag is live (but never blocks Home, Help, Undo).
 6. **Keyboard and switch control** (aria): every piece and target is a `button` in a sensible order; Enter picks, Enter places; the arrow keys move between targets; the same state machine runs.
 7. Use `bindPress` (`src/press.js`) for plain buttons, and `hushPointers(600)` whenever a screen opens under a finger, as the old game did (`OVERLAY_QUIET_MS`).
@@ -504,7 +504,7 @@ Never: red, a cross, a buzzer, a shaking screen, a lives or score counter, a "wr
 
 | Puzzle type | What is wrong looks like | What the player can read from it |
 |---|---|---|
-| Care | The unicorn flinches back (head dips, ears flatten for 0.8 s, one step back) and recovers; the card goes home | Which fact stopped the card: scared (she keeps backing), wet (shivering continues), hungry (head toward basket) |
+| Care | The unicorn flinches back (head jerks up, the white of the eye shows, ears snap toward the card, tail clamps, one step back, 0.8 s) and recovers; the card goes home | Which fact stopped the card: scared (she keeps backing), wet (shivering continues), hungry (head toward basket) |
 | Bunting, braid | The thread under the first flag that breaks the pattern droops into a slack loop and that flag tilts 6 degrees. Fix it and the thread pulls taut and glints. | Exactly where the pattern stops repeating |
 | Scale (level) | The pans tilt in proportion to the difference (up to 14 degrees); the heavier side sinks | By how much and which way |
 | Scale (order) | Direction only | Which of two is heavier |
@@ -876,11 +876,11 @@ Sizes in CSS px at 1024 x 768; scale with the layout rules in 6.6. Every board s
 
 **Pour (`pour`, r1, r3).** *Surface*: felt pails with stitched cup marks (1 to cap) side by side on the grass; a well on the right for r1 (tap a pail while holding it over the well or tap the well then the pail to fill it), a flower bed on the left (tip a pail onto it to empty it), the trough at the top where Thimble waits. r3: the big barrel (8) is a pail too, and there is no well and no flower bed (nothing may be spilled). *Move*: drag a pail over another pail (the source tilts 40 degrees and the water level falls and rises smoothly over 700 ms) or tap the source then the target. Pour amount = `min(source, cap(target) - target)`. Fill and empty (r1 only) are explicit: drag a pail to the well or to the flowers. *Solved moment*: when the goal is true, the right pail empties into the trough and Thimble (and Maple in r3) drinks. *Snapshot*: `{ amounts: [4, 0], moves: [['fill', 0], ...] }`.
 
-**Apples (`apples`, r2).** *Surface*: a balance with two pans (up to 4 apples each), nine felt apples in a basket (identical but each with a stitched number 1 to 9 on its leaf), two spools of thread above the scale (the two weighings of this try), a big **Weigh** ribbon-pull button below the beam (84 px). *Move*: apples onto the pans; **Weigh** spends a spool and shows only the direction of the tilt (left, right or level; the heavy apple weighs 1.25 and the others 1, but the tilt is always the same angle). Tap an apple on the basket to pin a felt leaf marker on it (none, a green leaf for "maybe", a grey leaf for "not it"); the markers are hers and persist across tries. After two weighings: the line `rest`, apples return, spools refill. **Name it**: drag an apple to Thimble when she believes it is the one. Right: solved. Wrong: Thimble sniffs and turns away, the apple goes back (nothing is lost, spools are as they were). On replay the heavy index is random (`heavy` stored in the snapshot). *Snapshot*: `{ heavy: 5, markers: { 3: 'maybe' }, spools: 1, log: [[[0,1,2],[3,4,5],'<'], ...] }`.
+**Apples (`apples`, r2).** *Surface*: a balance with two pans (up to 4 apples each), nine felt apples in a basket (identical but each with a stitched number 1 to 9 on its leaf), two spools of thread above the scale (the two weighings of this try), a big **Weigh** ribbon-pull button below the beam (84 px). *Move*: apples onto the pans; **Weigh** spends a spool and shows only the direction of the tilt (left, right or level; the heavy apple weighs 1.25 and the others 1, but the tilt is always the same angle). Tap an apple on the basket to pin a felt leaf marker on it (none, a green leaf for "maybe", a grey leaf for "not it"); the markers are hers and belong to this try. After two weighings she must be sure, or: the line `rest`, the apples are mixed up again (**a new random heavy apple, a clean log and no markers**: every try is a fresh problem solved in at most two weighings), and the spools refill. **Giving**: drag an apple to Thimble. Thimble only takes an apple the log makes certain (the candidate set from the weighings so far has exactly one apple, `candidates(log)`); if it has more, she waits and the line `unsure` is said and nothing is lost. When certain, the apple is the heavy one by construction: solved. Brute force is therefore impossible: only a log that really singles one out opens her mouth. *Snapshot*: `{ heavy: 5, markers: { 3: 'maybe' }, spools: 1, log: [[[0,1,2],[3,4,5],'<'], ...] }` (`heavy` is random per try; the stored `APPLES.heavy` is only the first try's).
 
 ### 4.2 Pace inside a day
 
-Jobs are open in any order. The job board lists the day's jobs left to right in difficulty order, the next undone one gets a small marigold thread loop on its corner (not a lock, and the others stay open). A finished job shows a small stitched check made of a running stitch and is still tappable ("Do again"). When all of a day's jobs are done once, the closing lines play and the square is sewn.
+First time through a day the **job board** shows the finished jobs of the day (stitched, with a running-stitch check, still tappable: "Do again") and **one** card for the next job (a small marigold thread loop on its corner). No empty slots, no dimmed or locked cards are drawn. When the last job is done once, the closing lines play and the square is sewn. After that, the day's job board shows all its jobs, open in any order; a job opened again is practice on a neutral stage: the puzzle's own start state, no intro line, the day's set with Thimble in her end-of-day place. Replays never change the story state (they only raise `story.done[id]`). An `intro` line is said in the text strip when its job opens; it never blocks play.
 
 ---
 
@@ -990,7 +990,7 @@ Get them with `npm pack @fontsource/sniglet @fontsource/andika` in a temp folder
 * **Queue**: one bake at a time (`await` in a single promise chain), characters first, then the set, then the next scene's set in idle time (`requestIdleCallback` with a 500 ms fallback timeout).
 * **Cache**: a `Map` keyed by `` `${asset}@${scale}:${paletteKey}` `` for the session. Unicorn parts are keyed by part and coat colours, so Plum changing a mane colour re-bakes only the mane. No `localStorage` of bitmaps.
 * **Progressive**: every baked layer first appears as its *flat* version (the same SVG without the `felt` filter, inline, instant), then crossfades to the baked version in 250 ms. So the first frame is already a finished drawing, both the 1.2 s gate screenshot and a slow iPad look good.
-* **Element stability** (the gate compares the first 80 `button`, `canvas`, `svg` elements after a delayed stylesheet): the title creates all its buttons, canvases and svgs synchronously in `mount()`, with fixed CSS sizes (no measuring in script), then only *fills* canvases later. Do not add or remove canvases on the title after mount. Start the game through `whenStyled(() => mount(root, { audio, onHome }))` (`src/ready.js`, from `sparkle-studio/shared`) and relayout from a `ResizeObserver` on the stage, not only `resize`.
+* **Element stability** (the gate compares the first 80 `button`, `canvas`, `svg` elements after a delayed stylesheet): the title creates all its buttons, canvases and svgs synchronously in `mount()`, with fixed CSS sizes (no measuring in script), then only *fills* canvases later. Do not add or remove canvases on the title after mount. The **flat inline SVG stays in the DOM at the same size and position** for the life of the scene (after the crossfade it is `opacity: 0`, `pointer-events: none`), and the baked canvas exists from mount (empty until its bake ends): element counts and sizes are the same at 0.6 s and at 2.6 s whether the bake has finished or not. Start the game through `whenStyled(() => mount(root, { audio, onHome }))` (`src/ready.js`, from `sparkle-studio/shared`) and relayout from a `ResizeObserver` on the stage, not only `resize`.
 * **No live `feTurbulence` or `feDisplacementMap` on anything that moves or on anything that appears more than once per scene.** The filter is used only inside bakes.
 * Pause every loop when `document.hidden`; `prefers-reduced-motion: reduce` stops all idle loops except a very slow breath (0.5% scale).
 
@@ -1033,22 +1033,22 @@ All characters are built from felt parts with a visible stitch on every edge, be
 
 Parts and pivots (as % of the part box): `body` centre; `neckHead` pivot at the base of the neck (30% x, 90% y); `earNear`, `earFar` at their bases; `tail` at its root (90% x, 10% y); `legFN`, `legFF`, `legHN`, `legHF` at their tops; `maneBack`, `maneMid`, `forelock` hang from the neck top; `eye` lids; `tongue`; overlays: `blanket`, `mud` (6 brown felt splodges on legs and belly), `wet` (darker multiply layer clipped to the body with the same silhouette via `mask-image`) and `drops` (running-stitch drips), `zzz`.
 
-**One pose per fact** (true horse signals; each readable by silhouette and motion, never by colour alone). Values for Thimble facing right: rotations clockwise-positive in degrees; head "dip" lowers the head.
+**One pose per fact** (true horse signals; each readable by silhouette and motion, never by colour alone). The three "head high" states differ at a glance: `scared` = stiff swivelling ears, white ring, clamped tail and trembling; `excited` = pricked soft ears, flagged tail and bouncing; `cross` = head low, ears flat, tail lashing. Values for Thimble facing right: rotations clockwise-positive in degrees; head "dip" lowers the head.
 
 | Fact or state | Pose and motion |
 |---|---|
-| `scared` | Head dip +22 and turned away; ears flat back (-65, both); eye shows a white ring and a small pupil; tail clamped down (root +35); weight back (body -10 px) and legs braced apart (+6 px); tremor 1.2 px at 9 Hz; backs away one step when anything approaches |
-| `wary` | Head dip +4, neck stretched forward 10 px (sniffing); one ear toward you (+10), one back (-25); near foreleg lifted (-14); tail still, slightly lifted; slow blink |
-| `easy` | Head level; ears loose and soft (+8, +6); lower lip relaxed; one hind hoof resting on its toe (-4); tail hanging; soft blink every 3 to 6 s |
+| `scared` | **Head high (-14) and turned toward you**, neck raised and stiff; **white of the eye shows** (a cream ring round the bead) and nostrils flare (two small stitched ovals widen); ears **stiff and swivelling** toward you and the door (alternating +16 and +28, jerking at every sound), not flat; tail **clamped** down (root +35); weight back (body -10 px), legs braced apart (+6 px); tremor 1.2 px at 9 Hz; backs away one step when anything approaches |
+| `wary` | Head level (dip 0), neck stretched forward 10 px (sniffing); one ear toward you (+10), one sideways (-10); near foreleg lifted (-14); tail still, slightly lifted; eye softer, white ring gone; slow blink |
+| `easy` | **Head lower** (dip +12, at shoulder height); ears loose and soft to the sides (+8, -8); lower lip drooping; one hind hoof resting on its toe (-4); tail hanging; soft blink every 3 to 6 s |
 | `glad` (after a success) | Head up -10; ears up (+14); tail swishing +-14 degrees at 1.2 Hz; a small hop (5 px) |
 | `wet` (cold) | Back hunched (spine curve -4 px), body tremor 1.6 px at 12 Hz, `wet` overlay (coat darker by 18% and flatter), `drops` dripping from the belly |
 | `hungry` | Head turned toward the apple basket (dip +14), ears forward at it, nostrils flare, three small zig-zag stitches "rumble" at the belly, pulsing at 1 Hz; she licks her lips (tongue peek) |
 | `thirsty` | Nose toward the bucket, a dry tongue peeks and licks at 0.5 Hz |
 | `muddy` | 6 mud splodges on legs and belly; she stamps a foreleg every 2.5 s |
-| `excited` (Clover) | Head high (-16); ears up (+18); wide eyes; bounce 10 px at 2.4 Hz; tail flagged high (-40); paws alternate |
+| `excited` (Clover) | Head high (-16); ears **pricked forward and soft** (+18, even); bright wide eyes with no white ring; nostrils relaxed; bounce 10 px at 2.4 Hz; tail **flagged high** (-40); paws alternate |
 | `warm` | The blanket sits on her back, the tremor stops, ears soften |
 | `asleep` | Eyes shut (a curved stitch), head dip +34, ears droop sideways (-20), a hind leg cocked and lifted 6 px, breath 2.2% at 0.12 Hz, stitched "z" letters rising and fading in a loop |
-| `cross` (Maple) | Ears pinned (-60), head dip +8, tail lashes +-24 at 1.8 Hz, a foreleg stamp every 2.5 s, a stitched frown above the eye |
+| `cross` (Maple) | Ears **pinned flat back** (-70, both: the only pose that does this), head dip +8, nostrils wrinkled, tail lashes +-24 at 1.8 Hz, a foreleg stamp every 2.5 s, a stitched frown above the eye |
 | `sore` (Maple) | Near foreleg unweighted, resting on its toe (the bandage visible), head dip +10, slow breath; after Day 4 her ears come forward |
 | `thinking` | Head tilt (roll +6), one ear forward one back, pupils up-left, tail still |
 | `idle` | Breath 1.5% at 0.22 Hz; blink; an ear flick every 5 to 9 s; tail sway +-3 degrees at 0.3 Hz |
@@ -1072,7 +1072,7 @@ Every animation has a still version (reduced motion: the pose without motion).
 | **Title** | Full-bleed day set (see 6.10). Banner hangs between two posts at x 18 to 82, y 3 to 30 (the name is satin-stitched into it). Audrey bottom-left, height 28%, x 8 to 24. Thimble (state by progress) centre-right, height 40%, x 52 to 76. Buttons: Continue/Begin (84 px high, 280 wide) bottom-centre x 34 to 66, y 80 to 92; New game beside it at x 68 to 84 (64 high); **Sewing room** and **Quilt** (84 px, icon + word) at x 6 to 30 and 70 to 94, y 66 to 78; **Grown-ups** (64 x 64 icon + 15 px word under it) bottom-right x 90 to 98, y 88 to 98. Nothing covers Thimble's face or the lantern. | Banner x 6 to 94, y 2 to 22. Thimble x 40 to 92, y 32 to 62 (height 30%). Audrey x 4 to 34, y 48 to 76 (28% of 1024). Buttons stacked bottom: Continue y 78 to 88 (x 12 to 88), New game y 89 to 96 (x 12 to 60), Sewing room and Quilt side by side y 64 to 75, Grown-ups bottom-right. |
 | **Story card** | Illustration full-bleed (camera on the set). Text strip bottom-centre x 8 to 78, y 78 to 94, 2 lines at 26 px. Next button bottom-right 96 px. Actors in the illustration: figures 26% to 42% high at the lower third. | Illustration full-bleed. Strip x 5 to 95, y 70 to 88. Next bottom-right. Actors lower half. |
 | **Choice** | The scene as a story card, the two option cards (each 300 x 150 felt tags with an embroidered picture, the words 22 px, and the spoken `say` line) side by side x 12 to 88, y 52 to 74. | The two cards stacked, x 8 to 92, y 46 to 62 and y 64 to 80 (each 150 high). |
-| **Job board** | The day's set. Jobs as felt cards (200 x 150, picture + name + a thread loop on the next) lie on a pinned cloth: row x 8 to 92, y 56 to 80. The big-word label (stitched, tap to hear) y 6 to 14, x 28 to 72. Thimble in her day place at right, height 34%; Audrey at left, height 28%. | Two columns of cards x 8 to 92, y 52 to 82; Thimble and Audrey upper half, y 20 to 50. |
+| **Job board** | The day's set. Jobs as felt cards (200 x 150, picture + name; the next one has a thread loop) lie on a pinned cloth: row x 8 to 92, y 56 to 80, the next job's card in the middle and finished ones to its left. The big-word label (stitched, tap to hear) y 6 to 14, x 28 to 72. Thimble in her day place at right, height 34%; Audrey at left, height 28%. | Two columns of cards x 8 to 92, y 52 to 82; Thimble and Audrey upper half, y 20 to 50. |
 | **Care puzzle** | Backdrop interior of the day (day 1). Audrey left x 4 to 26, y 40 to 92 (reach pose; height 26% min). Unicorn(s) right x 44 to 92, y 22 to 82 (height 55%); two unicorns split x 34 to 62 and 66 to 94. Card tray along the bottom y 78 to 98, x 6 to 80 (cards 96 x 120). Help/toggles top-right. | Unicorns y 20 to 52 (height 32%), Audrey y 46 to 70 left, card tray two rows y 74 to 98 (cards 96 x 110, up to 4 a row). |
 | **Bunting** | Day 2 set. Rope across x 6 to 94, y 24 to 44 between two fence posts, slots on it; Thimble watching from the barn door lower right; flags bowls bottom x 8 to 70, y 70 to 94. Audrey left y 50 to 90. | Rope y 20 to 36 (wraps to two rows y 20 to 44 above 10 slots); bowls y 78 to 96; the animals and Audrey in the middle band y 46 to 74. |
 | **Braid** | Close on Thimble's neck: braid hangs x 48 to 64, y 14 to 84 (vertical slots); bowls bottom-left; Audrey at left. | Braid x 40 to 60, y 16 to 66; bowls bottom. |
@@ -1101,7 +1101,7 @@ Layers back to front: sky, far hills (quilted, 0.2 parallax), mid set (0.5), nea
 | 5 | Indigo night, rain on the window | Two stalls (Thimble's and Maple's), the quilting frame, a hanging lantern | Lightning flash of the window every 9 to 14 s (the whole stage brightens 300 ms), rain on the window, thunder shake of 2 px (not in reduced motion) |
 | 6 | Teal to cream morning, tall patchwork fields | Wide meadow, the stable far left, a gate, a well on the right, a trough, flower beds | Butterflies (felt pairs flapping), grass sway, a fluttering banner on the gate, the friends at the gate (day 6 only) |
 
-**Story card illustrations** are compositions on the day's set: a **camera** (x as a fraction of the set width, zoom), plus actors with a pose. The 29 card scene ids in `lines.mjs`:
+**Story card illustrations** are compositions on the day's set: a **camera** (x as a fraction of the set width, zoom), plus actors with a pose. The 30 card scene ids in `lines.mjs`:
 
 | Scene id | Camera and actors |
 |---|---|
@@ -1180,7 +1180,7 @@ A living illustration of the barn exactly as she left it, so it is different eac
 
 | Level (days finished) | Sky and weather | Thimble | Audrey |
 |---|---|---|---|
-| 0 (new) | Dusk rain, lantern | Only her eyes and ears in the dark of the barn door (scared, ears back), a lit pair of eyes | Standing at the left with a lantern (carry pose), looking toward the door |
+| 0 (new) | Dusk rain, lantern | Only her eyes and ears in the dark of the barn door (scared: wide eyes with the white showing, stiff pricked ears) | Standing at the left with a lantern (carry pose), looking toward the door |
 | 1 | Night rain easing | In the doorway, wary | Sitting on the straw (sit pose), her hand out |
 | 2 | Misty dawn | At the door, one hoof outside, head up | Standing with a ribbon in hand |
 | 3 | Noon | Sniffing a bucket held by Audrey | Holding the bucket |
@@ -1238,7 +1238,7 @@ Character: a **felt marimba and cloth**. Soft sine and triangle notes with a gen
 
 **Ambient beds** (one per day, gain 0.05 at most, fade 1.5 s in and out, off with the Sound toggle, paused when hidden): 1 rain (pink noise lowpass 3 kHz, plus roof drops: sine 1.2 to 2.4 kHz, 15 ms, 0.02, every 80 to 300 ms); 2 dawn (two sines D3 and A3 at 0.012 and two bird tweets, triangle 2.4 to 3.2 kHz, every 9 s); 3 noon (a faint insect hum: noise bandpass 4 kHz with 40 Hz tremolo, 0.008); 4 afternoon (a clock tick: sine 2 kHz 8 ms at 1 Hz, 0.01, and a very low creak every 12 s); 5 storm (the rain bed plus thunder 1 to 2 s after each flash: noise lowpass 160 Hz, attack 0.3 s, decay 3 s, 0.12); 6 meadow (wind: noise bandpass 400 to 900 Hz slowly modulated, 0.02, and birds).
 
-**Thimble's tune** (the resting scene, the square sewing and the final stitch; felt marimba 0.06 with a D3 and A3 pad 0.012): at 72 BPM, quarter notes: D4 F#4 A4 | F#4 D4 E4 | F#4 E4 D4 | (rest). On Day 1 only the first bar plays; each later day adds one bar; Day 6 plays all four with the pad.
+**Thimble's tune** (the resting scene, the square sewing and the final stitch; felt marimba 0.06 with a D3 and A3 pad 0.012): at 72 BPM, quarter notes: D4 F#4 A4 | F#4 D4 E4 | F#4 E4 D4 | (rest). Days 1 to 4 add one bar each (Day 1 plays bar one, Day 4 all four); Day 5 adds the pad; Day 6 plays all four bars with the pad and the final stitch ends on a high D5.
 
 ---
 
@@ -1340,7 +1340,7 @@ window.__sparkleTest = {
   puzzles(),   // { 1: [ids], ..., 6: [ids] }
 };
 ```
-`busy` is true during screen transitions and any pose or tilt animation (so a script waits for `!busy`). Screen names: `title`, `cards`, `choice`, `jobs`, `puzzle`, `rest`, `square`, `quiltview`, `sewing`, `patch`, `grownups`, `confirm`.
+`busy` is true during screen transitions, **the 600 ms input hush after a screen opens** (`hushPointers`), and any pose or tilt animation, so a script that waits for `!busy` never taps into a swallowed window. Screen names: `title`, `cards`, `choice`, `jobs`, `puzzle`, `rest`, `square`, `quiltview`, `sewing`, `patch`, `grownups`, `confirm`.
 
 ### 9.3 `scripts/play.mjs` (the gate contract)
 
@@ -1368,7 +1368,7 @@ Both orientations work because every coordinate comes from `buttons()` and `next
 | `test/puzzles-sort.test.js` | t1 and t2 one cubby per item and the hidden row; t3 has 6 valid label families; placement and tag acceptance rules |
 | `test/puzzles-quilt.test.js` | `mirLR`, `mirTB`, `rot90`, `canon`; Q1 unique; Q2 frozen `solutionGrid` is symmetric on both axes; Q3 both frozen finishes are solved, differ in 8 of 16 patches and use the same basket; `symTB`, `symRot180` |
 | `test/puzzles-pour.test.js` | `pourApply` never exceeds capacity, conserves total when no fill or empty; R1 shortest 6; R3 shortest 7 and conserves 8; the stored solutions replay to the goal |
-| `test/puzzles-apples.test.js` | for all 9 positions the strategy finds the heavy apple in two weighings; one weighing cannot (3 < 9); the candidate-set tracker |
+| `test/puzzles-apples.test.js` | for all 9 positions the strategy finds the heavy apple in two weighings; one weighing cannot (3 < 9); `candidates(log)` is one apple exactly when two weighings were well chosen, and more than one otherwise; Thimble's refusal rule |
 | `test/lines.test.js` | port of `lines-check.mjs` (12 words, known speakers, every job has text, `between` keys, `after` within range) |
 | `test/save.test.js` | `emptySave`; round trip; v1 to v2 migration with a copy of a real v1 payload (look, album, wishes, seen) including a wrapped-present id; the gate's broken strings (`{"v":99,"x":[1,` and `{"v":2,"chapter":"zz","done":7,"progress":null}`); `getItem` and `setItem` throwing; limits (13 outfits, 61 patch items, huge numbers); `puzzle.snap` rejected by `restore` |
 | `test/story.test.js` | the flow: cards, choice slot, between lines by count, closing, square, rest, pause counter after three rests in memory, no auto next day |

@@ -21,6 +21,7 @@ function script() {
       const c = ch.choice; out.push('', `**Choice** (${c.after === 0 ? 'before the jobs' : `after ${c.after} job${c.after > 1 ? 's' : ''}`}, scene \`${c.scene}\`)`, '', line(c.ask));
       for (const o of c.options) { out.push(`- Option **${o.label}**${o.say ? ` (she says: "${o.say}")` : ''}${o.mend ? `, leads to the mending card "${o.mend}"` : ''}`); o.result.forEach((l) => out.push(`  ${line(l)}`)); }
       if (c.mend) { out.push(`- Mending card **${c.mend.label}** (she says: "${c.mend.say}")`); c.mend.result.forEach((l) => out.push(`  ${line(l)}`)); }
+      if (c.settle) out.push(`- Then, whichever she chose: ${line(c.settle).slice(2)}`);
     } else out.push('', '**Choice**: none (the final stitch instead).');
     const b = Object.entries(ch.between || {});
     if (b.length) { out.push('', '**Between jobs** (when this number of jobs is done)'); for (const [n, ls] of b) ls.forEach((l) => out.push(`- after ${n}: ${line(l).slice(2)}`)); }
@@ -28,7 +29,7 @@ function script() {
     if (ch.finalStitch) out.push(`- **Final stitch**: ${ch.finalStitch.ask} Then: "${ch.finalStitch.done}"`);
     out.push('', `**Square caption**: ${ch.square}`, '');
     out.push('**Jobs**', '');
-    ch.jobs.forEach((j) => { const p = PUZZLES[j]; out.push(`- \`${j}\` **${p.name}**`, `  - says: ${(Array.isArray(p.ask) ? p.ask : [p.ask]).join(' / ')}`); if (p.intro) out.push(`  - on entry: ${p.intro}`); out.push(`  - when solved: ${p.glad}`, `  - help: 1 "${p.hints[0]}" / 2 "${p.hints[1]}" / 3 "${p.hints[2]}"`); for (const k of ['more', 'all', 'weighed', 'early', 'rest']) if (p[k]) out.push(`  - ${k}: ${Array.isArray(p[k]) ? p[k].join(' / ') : p[k]}`); });
+    ch.jobs.forEach((j) => { const p = PUZZLES[j]; out.push(`- \`${j}\` **${p.name}**`, `  - says: ${(Array.isArray(p.ask) ? p.ask : [p.ask]).join(' / ')}`); if (p.intro) out.push(`  - on entry: ${p.intro}`); out.push(`  - when solved: ${p.glad}`, `  - help: 1 "${p.hints[0]}" / 2 "${p.hints[1]}" / 3 "${p.hints[2]}"`); for (const k of ['more', 'all', 'weighed', 'early', 'rest', 'unsure']) if (p[k]) out.push(`  - ${k}: ${Array.isArray(p[k]) ? p[k].join(' / ') : p[k]}`); });
     out.push('');
   }
   return out.join('\n');
