@@ -1,5 +1,5 @@
 // The puzzle host: owns the chrome, the autosave, undo, start over, the hint ladder and the test links (DESIGN.md 9.1).
-import { PUZZLES, UI } from '../lines.js';
+import { PUZZLES, UI, CARE_TRY } from '../lines.js';
 import { boardScene, boardLayout, applyScene } from '../scenes.js';
 import { createScene } from '../scene.js';
 import { createHints } from '../hint.js';
@@ -65,7 +65,8 @@ export function openPuzzle(app, { id, day, then }) {
     const rung = hints.press(); const step = rules.next(p, state); clearRings();
     if (!step) { app.say([['narrator', T.hints[Math.min(2, rung - 1)]]]); return; }
     const loc = view.locate(step);
-    app.say([['narrator', T.hints[rung - 1]]]);
+    // a care puzzle names the card the real next step needs, so the words follow her board, not a fixed list
+    app.say([['narrator', rung === 2 && step.kind === 'card' && CARE_TRY[step.card] ? CARE_TRY[step.card] : T.hints[rung - 1]]]);
     if (!loc) return;
     if (rung === 1) for (const e of loc.look || []) ring(e);
     else if (rung === 2) for (const e of loc.step || []) ring(e);
