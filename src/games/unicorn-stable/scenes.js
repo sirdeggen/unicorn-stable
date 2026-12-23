@@ -66,10 +66,21 @@ export function restScene(day) {
 /** Put a scene description onto a live scene. */
 export function applyScene(scene, def) {
   scene.camera(def.cam || {}, 0);
-  for (const a of def.actors || []) { if (a.t === 'u') scene.unicorn(a); else scene.person(a); }
+  // in portrait the floor of every place begins at about 76%: nobody stands higher up the wall
+  const grounded = (a) => (a.pos && a.pos.p && a.pos.p[1] < 76 ? { ...a, pos: { ...a.pos, p: [a.pos.p[0], 76, a.pos.p[2]] } } : a);
+  for (const a of (def.actors || []).map(grounded)) { if (a.t === 'u') scene.unicorn(a); else scene.person(a); }
   return scene;
 }
 export const VIEW_OF_DAY = { 1: V.int, 2: V.paddock, 3: V.shed, 4: V.tack, 5: V.int5, 6: V.meadow };
+
+/**
+ * Pages with a caption along the bottom: whoever would stand behind the caption stands just above it instead
+ * (close-ups that are meant to run off the edge are left alone).
+ */
+export function aboveCaption(def) {
+  const lift = (pos, cap, k) => (pos && pos[1] > cap && pos[1] <= 100 ? [pos[0], cap, pos[2] * k] : pos);
+  return { ...def, actors: (def.actors || []).map((a) => ({ ...a, pos: { l: lift(a.pos.l, 84, 0.93), p: lift(a.pos.p, 82, 0.93) } })) };
+}
 
 /**
  * On the boards (cubbies and the quilt) the board fills the middle and the top, so the people and animals stand in a band along the floor

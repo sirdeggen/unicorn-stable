@@ -1,5 +1,5 @@
 // One real, safe choice a day: two equal cards, a visible consequence, and a way to mend it (DESIGN.md 2.4).
-import { applyScene, CARD_SCENES } from '../scenes.js';
+import { aboveCaption, applyScene, CARD_SCENES } from '../scenes.js';
 import { createScene } from '../scene.js';
 import { choiceState, chapterOf } from '../story.js';
 import { createStroke } from '../input/stroke.js';
@@ -13,7 +13,7 @@ const tone = (i) => (i ? 'tone-t' : 'tone-r');
 
 export function openChoice(app, { day, then }) {
   const ch = chapterOf(day).choice; const el = h('div', { class: 'screen choice' });
-  const def = CARD_SCENES[ch.scene]; const scene = createScene(app, { view: def.view, tone: def.tone }); applyScene(scene, def); scene.layout(); el.append(scene.el);
+  const def = CARD_SCENES[ch.scene]; const scene = createScene(app, { view: def.view, tone: def.tone }); applyScene(scene, aboveCaption(def)); scene.layout(); el.append(scene.el);
   const cards = h('div', { class: 'ccards' }); el.append(cards);
   const next = fbtn({ name: 'next', label: 'Next', ic: 'next', size: 'main', cls: 'b-next', onPress: () => { app.felt.play('button'); step(); } }); next.hidden = true; el.append(next);
   let phase = 'ask'; let queue = []; let after = null;
