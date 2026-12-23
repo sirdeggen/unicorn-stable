@@ -91,12 +91,13 @@ export const hasStory = (s) => s.story.started || Object.keys(s.story.done).leng
 /** How many days are finished (a day is finished when all its jobs are done once). */
 export const daysFinished = (s) => { let n = 0; for (const c of CHAPTERS) { if (c.jobs.every((id) => s.story.done[id])) n++; else break; } return n; };
 
+const safeStorage = () => { try { return globalThis.localStorage; } catch { return null; } };
 export function readStorage(storage) { try { return sanitizeSave(JSON.parse(storage.getItem(STORAGE_KEY) || 'null')); } catch { return emptySave(); } }
 
 /** The store keeps the live save in memory; if storage throws, the game still plays. */
-export function createStore(storage = globalThis.localStorage, { delay = 250, schedule = (fn, ms) => setTimeout(fn, ms), cancel = (t) => clearTimeout(t) } = {}) {
+export function createStore(storage = safeStorage(), { delay = 250, schedule = (fn, ms) => setTimeout(fn, ms), cancel = (t) => clearTimeout(t) } = {}) {
   let state = readStorage(storage); let timer = null; let broken = false;
-  const write = () => { timer = null; if (broken) return; try { storage.setItem(STORAGE_KEY, JSON.stringify(encodeSave(state))); } catch { broken = true; } };
+  const write = () => { timer = null; if (broken || !storage) return; try { storage.setItem(STORAGE_KEY, JSON.stringify(encodeSave(state))); } catch { broken = true; } };
   const api = {
     get: () => state,
     /** fn(draft) edits the state in place; { now: true } writes at once (a solved puzzle, a choice, a kept creation). */

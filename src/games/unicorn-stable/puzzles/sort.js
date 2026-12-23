@@ -7,9 +7,9 @@ const cols = (p) => p.cols.values.length;
 export const cubbies = {
   start: (p) => ({ placed: Object.fromEntries(Object.entries(p.placed).map(([k, v]) => [k, [...v]])) }),
   isLocked: (p, id) => !!p.placed[id],
-  /** A covered label lifts when the first correct item sits in its row/column. */
+  /** A covered label lifts when she places the first item of her own in its row/column; the given ones are the clue, not the proof. */
   coverLifted(p, st, h) {
-    return p.items.some((it) => { const pos = st.placed[it.id]; return pos && (h.axis === 'row' ? pos[0] === h.index : pos[1] === h.index); });
+    return p.items.some((it) => { if (p.placed[it.id]) return false; const pos = st.placed[it.id]; return pos && (h.axis === 'row' ? pos[0] === h.index : pos[1] === h.index); });
   },
   /** { item, to: [r, c] } or { item, to: 'rail' }. A wrong cubby says which of the two facts is wrong: ['row','col']. */
   apply(p, st, { item, to }) {

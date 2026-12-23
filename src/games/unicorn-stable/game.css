@@ -87,6 +87,9 @@
 [data-strip="bottom"] .strip { bottom: calc(var(--pad) + env(safe-area-inset-bottom)); left: 8%; right: 22%; }
 .stage.narrow [data-strip="top"] .strip { top: calc(var(--pad) + 84px + 18px + env(safe-area-inset-top)); left: var(--pad); right: var(--pad); font-size: 24px; }
 .stage.narrow .chrome .home.s84 .disc { width: 72px; height: 72px; }
+.stage.narrow .chrome .help { right: auto; left: calc(var(--pad) * 2 + 72px + env(safe-area-inset-left)); top: calc(var(--pad) + env(safe-area-inset-top)); }
+.stage.narrow [data-strip="bottom"] .strip { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + 96px + 16px + env(safe-area-inset-bottom)); padding-left: 24px; font-size: 24px; }
+.stage.narrow [data-strip="bottom"] .strip .hear { position: absolute; left: 0; top: calc(100% + 32px); }
 .stage.narrow { --pad: 12px; }
 
 /* ---- title */

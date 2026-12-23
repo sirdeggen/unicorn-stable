@@ -73,6 +73,7 @@ export function resumeTarget(save) {
   const count = doneJobs(save, cur).length;
   if (count === 0) {
     if (choiceDue(save, cur, 0) && w && w.day === cur && w.screen === 'choice') return { screen: 'choice', day: cur };
+    if (w && w.day === cur && w.screen === 'jobs') return { screen: 'jobs', day: cur };
     if (cur > 1 && !(w && w.day === cur && (w.screen === 'cards' || w.screen === 'choice'))) return { screen: 'rest', day: cur - 1 };
     return { screen: 'cards', day: cur, card: w && w.day === cur && w.screen === 'cards' ? w.card : 0 };
   }

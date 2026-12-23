@@ -59,7 +59,7 @@ test('story: Continue never lands on a screen with no way on', () => {
   assert.deepEqual(resumeTarget(s), { screen: 'cards', day: 1, card: 0 });
   s.story.where = { screen: 'cards', day: 1, card: 3 }; assert.deepEqual(resumeTarget(s), { screen: 'cards', day: 1, card: 3 });
   s.story.where = { screen: 'choice', day: 1, card: 0 }; assert.deepEqual(resumeTarget(s), { screen: 'choice', day: 1 });
-  s.story.choices[1] = 'wait'; s.story.where = { screen: 'jobs', day: 1, card: 0 }; assert.deepEqual(resumeTarget(s), { screen: 'cards', day: 1, card: 0 });
+  s.story.choices[1] = 'wait'; s.story.where = { screen: 'jobs', day: 1, card: 0 }; assert.deepEqual(resumeTarget(s), { screen: 'jobs', day: 1 });
   for (const id of ['c1-hello']) s.story.done[id] = 1;
   assert.deepEqual(resumeTarget(s), { screen: 'jobs', day: 1 });
   s.puzzle = { id: 'c2-tells', snap: null }; assert.deepEqual(resumeTarget(s), { screen: 'puzzle', id: 'c2-tells', day: 1 }); s.puzzle = null;
@@ -76,4 +76,11 @@ test('story: Continue never lands on a screen with no way on', () => {
   all.story.where = { screen: 'jobs', day: 3, card: 0 }; assert.deepEqual(resumeTarget(all), { screen: 'finalstitch', day: 6 });
   all.story.finished = true; assert.deepEqual(resumeTarget(all), { screen: 'rest', day: 6 });
   assert.equal(dayOfPuzzle('r2-heavy-apple'), 6);
+});
+
+test('resume: Continue from an empty job board goes back to the board, not to the story cards', () => {
+  const s = emptySave(); s.story.started = true; s.story.where = { screen: 'jobs', day: 1, card: 0 }; s.story.choices[1] = 'wait'; s.story.mended[1] = true;
+  assert.deepEqual(resumeTarget(s), { screen: 'jobs', day: 1 });
+  s.story.where = { screen: 'cards', day: 1, card: 2 };
+  assert.equal(resumeTarget(s).screen, 'cards');
 });

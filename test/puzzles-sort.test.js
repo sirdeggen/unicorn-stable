@@ -24,7 +24,8 @@ test('cubbies: a wrong cubby says which fact is wrong; the covered label lifts w
   assert.equal(cubbies.apply(t1, st, { item: 'b', to: [0, 0] }).result, 'notyet:taken');
   assert.equal(cubbies.apply(t1, st, { item: 'a', to: 'rail' }).result, 'done');
   const s2 = cubbies.start(t2);
-  assert.ok(cubbies.coverLifted(t2, s2, t2.hidden[0]), 'the placed ribbons already show the row');
+  assert.equal(cubbies.coverLifted(t2, s2, t2.hidden[0]), false, 'the given ribbons are a clue; the label stays covered at the start');
+  assert.equal(cubbies.coverLifted(t2, cubbies.apply(t2, s2, { item: 'h', to: [2, 1] }).state, t2.hidden[0]), true, 'it lifts when she places a ribbon of her own');
   assert.equal(cubbies.apply(t2, s2, { item: 'g', to: 'rail' }).result, 'notyet:locked');
   const done = run(cubbies, t2, s2, cubbies.apply);
   assert.ok(cubbies.isSolved(t2, done));

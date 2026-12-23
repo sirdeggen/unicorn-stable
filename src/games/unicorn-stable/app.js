@@ -76,15 +76,21 @@ export function createApp(root, { audio, onHome }) {
       if (transitioning) return;
       transitioning = true; hushPointers(600);
       const swap = async () => {
-        const next = openScreen(name, app, params);
+        let next;
+        try { next = openScreen(name, app, params); } catch (e) { if (name === 'title') throw e; next = openScreen('title', app, {}); }
         if (current) { try { current.destroy?.(); } catch { /* a screen must not block the next one */ } current.el.remove(); }
         current = next; currentName = name; screens.append(next.el); measure();
         chrome.setStrip(next.strip || 'top');
         stage.dataset.screen = name;
       };
-      if (instant) await swap();
-      else await wipe(swap);
-      transitioning = false; busyUntil = performance.now() + 600;
+      try {
+        if (instant) await swap();
+        else await wipe(swap);
+      } finally {
+        transitioning = false; flap.hidden = true; stage.classList.remove('fade');
+        // the hush counts from the first painted frame, so the busy window must outlast it on a slow frame
+        busyUntil = performance.now() + 1200;
+      }
     },
     /** A picture-and-words card above everything: the grown-ups sheet, the New game question. */
     overlay(name, el) {

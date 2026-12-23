@@ -25,6 +25,7 @@ export function openPuzzle(app, { id, day, then }) {
     get state() { return state; }, get solved() { return solved; },
     /** Apply an action; returns the rules' answer. A good move is saved at once, so a reload finds the same board. */
     act(action) {
+      if (solved || finished) return { state, result: 'noeffect' };
       const o = rules.apply(p, state, action);
       if (o.result === 'done') {
         history.push(state); if (history.length > 50) history.shift(); state = o.state; hints.progress();
@@ -66,11 +67,11 @@ export function openPuzzle(app, { id, day, then }) {
   };
   const startOver = () => {
     const box = h('div', { class: 'card ask' }, h('p', { class: 'q' }, UI.puzzle.startOverAsk), h('div', { class: 'two' },
-      fbtn({ name: 'confirm-yes', label: UI.puzzle.startOverYes, ic: 'startover', tone: 'raspberry', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); state = rules.start(p); history = []; solved = false; nextBtn.hidden = true; app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, { instant: true }); } }),
+      fbtn({ name: 'confirm-yes', label: UI.puzzle.startOverYes, ic: 'startover', tone: 'raspberry', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); state = rules.start(p); history = []; solved = false; finished = false; nextBtn.hidden = true; app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, { instant: true }); } }),
       fbtn({ name: 'confirm-no', label: UI.puzzle.startOverNo, ic: 'back', tone: 'teal', size: 'main', onPress: () => { app.felt.play('button'); ov.close(); } })));
     const ov = app.overlay('confirm', box); app.say([['narrator', UI.puzzle.startOverAsk]]);
   };
-  const undo = () => { if (!history.length || finished) return; state = history.pop(); hints.progress(); app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, { instant: true, undo: true }); };
+  const undo = () => { if (!history.length || finished || solved) return; state = history.pop(); hints.progress(); app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, { instant: true, undo: true }); };
   app.chrome.set({ help: true, undo: true, startover: true, strip: true }, { help, undo, startover: startOver });
   app.store.update((d) => { if (!replay) { d.story.where = { screen: 'puzzle', day, card: 0 }; d.story.day = day; } d.puzzle = d.puzzle && d.puzzle.id === id ? d.puzzle : { id, snap: rules.snapshot(state) }; }, { now: true });
   const asks = (replay ? [] : T.intro ? [T.intro] : []).concat([]);
@@ -80,7 +81,10 @@ export function openPuzzle(app, { id, day, then }) {
   el.addEventListener('pointerdown', anyInput, true);
   const off = app.onResize(() => { scene.layout(); view.layout?.(); });
   scene.layout(); view.render(state, { instant: true, first: true });
-  if (rules.isSolved(p, state) && !solved && !replay) host.solve();
+  if (rules.isSolved(p, state) && !solved) {
+    if (!replay) host.solve();
+    else { solved = true; finished = true; nextBtn.hidden = false; host.info = afterSolve(app.store.get(), day, id); app.store.update((d) => { d.puzzle = null; }, { now: true }); }
+  }
   return {
     el, strip: 'top', destroy() { off(); hints.destroy(); view.destroy?.(); scene.destroy(); app.chrome.set({}); },
     state: () => ({ puzzle: { id, type: p.type, solved: solved || finished, progress: host.progress() } }),
