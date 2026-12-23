@@ -158,7 +158,7 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 
 - **Narrator**: Thimble is in the far corner. What do you do?
 - Option **Walk up to her** (she says: "I will go to her."), leads to the mending card "wait"
-  - **Narrator**: Thimble backs into the wall. Her ears go flat.
+  - **Narrator**: Thimble backs into the wall, head high, eyes wide.
   - **Mommy**: Too fast and too tall. Try making yourself small.
 - Option **Sit down and wait** (she says: "I will sit and wait.")
   - **Narrator**: You sit still. One ear turns toward you.
@@ -182,10 +182,12 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
   - help: 1 "Look at her ears and her tail." / 2 "She wants to sniff your hand first." / 3 "Hand, then towel, then blanket. Try the hand."
 - `c2-tells` **What she needs**
   - says: Watch her body. It tells you what she needs.
+  - on entry: Later, a leak wets her blanket. She wakes cold, hungry and thirsty.
   - when solved: Thimble is asleep. Her ears are soft and low.
   - help: 1 "Is she shivering? Is she looking at something?" / 2 "She shivers, her tummy grumbles, and she eyes the bucket." / 3 "Towel, apple, water, blanket. Then hum."
 - `c3-two` **Two at the door**
   - says: Clover is bouncing and Thimble is scared. Who needs help first?
+  - on entry: Clover shakes rain over sleeping Thimble. She wakes wet and hungry.
   - when solved: Both are calm now. Clover is clean and Thimble sleeps.
   - help: 1 "Watch Thimble when Clover bounces." / 2 "Calm the bouncy one first. A run will help." / 3 "Run with Clover. Then care for Thimble."
 
@@ -216,6 +218,7 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
   - **Mia**: She was only happy. She did not mean it.
 - Mending card **Say sorry and stroke her** (she says: "I am sorry, Clover.")
   - **Narrator**: You stroke her neck, slow and soft. Her ears come up again.
+- Then, whichever she chose: **Narrator**: You and Mia hang the flags again, side by side.
 
 **Between jobs** (when this number of jobs is done)
 - after 2: **Narrator**: The sun climbs. The mist begins to lift.
@@ -322,11 +325,11 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 - **Mommy**: The paddock latch was open this morning. Do you know why?
 - Option **Say: it was me** (she says: "It was me. I forgot the latch.")
   - **Mommy**: Thank you for telling me. Now we can fix it.
-  - **Daddy**: Check it twice. That is how we keep them safe.
-- Option **Say nothing**
+- Option **Say nothing**, leads to the mending card "tell"
   - **Narrator**: Maple stares at you. Thimble nudges your elbow.
-  - **Narrator**: You tell Mommy after all.
+- Mending card **Tell Mommy now** (she says: "It was me. I forgot the latch.")
   - **Mommy**: Telling late is better than never. Nobody wandered out this time.
+- Then, whichever she chose: **Daddy**: Check it twice. That is how we keep them safe.
 
 **Between jobs** (when this number of jobs is done)
 - after 1: **Narrator**: Thimble follows you in and waits behind the door.
@@ -375,9 +378,11 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 - **Daddy**: Lightning is close. You may go in and rest. Or stay.
 - Option **Stay with Thimble** (she says: "I will stay with Thimble.")
   - **Narrator**: You stay. Thimble leans her whole head on your shoulder.
-- Option **Go in and rest** (she says: "I will go in and rest.")
+- Option **Go in and rest** (she says: "I will go in and rest."), leads to the mending card "back"
   - **Narrator**: You go in. Through the window, you see the lantern glow.
-  - **Narrator**: A soft whinny calls you back out.
+  - **Narrator**: A soft whinny calls from the stable.
+- Mending card **Go back out** (she says: "I am coming, Thimble.")
+  - **Narrator**: You hurry back. Thimble leans on you.
   - **Daddy**: Maple kept her company until you came.
 
 **Between jobs** (when this number of jobs is done)
@@ -443,7 +448,8 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
   - says: One apple is heavier. Find it using the scale only twice.
   - when solved: That one! Thimble takes it from your hand, gently.
   - help: 1 "Nine apples. Three things can happen: left, right, level." / 2 "Put three against three. The tilt tells you a lot." / 3 "Weigh three against three. Then one against one."
-  - rest: The scale needs a rest. The apples go back.
+  - rest: The scale needs a rest. The apples are mixed up again.
+  - unsure: Thimble only takes an apple you are sure of.
 - `r3-share-the-barrel` **Share the barrel**
   - says: Thimble and Maple each need four cups. Pour, but never spill.
   - when solved: Four and four. Nothing spilled, nothing lost.
@@ -823,7 +829,7 @@ OK   q2-two-folds: 12 patches to place, 4 kinds; solution [["RRLL","MMMM","MMMM"
 OK   q3-fold-or-turn: two different finishes (8 of 16 patches differ), both use the same 8 patches, no other symmetry works
 OK   r1-five-and-three: shortest solution 6 moves: fill 5, pour 5->3, empty 3, pour 5->3, fill 5, pour 5->3
 OK   r3-share-the-barrel: shortest solution 7 moves: pour 8->5, pour 5->3, pour 3->8, pour 5->3, pour 8->5, pour 5->3, pour 3->8
-OK   r2-heavy-apple: 3-3-3 then 1-1-1 finds any of the nine in two weighings; one weighing cannot (3 outcomes < 9 apples)
+OK   r2-heavy-apple: 3-3-3 then 1-1-1 finds any of the nine in two weighings; one weighing cannot (3 outcomes < 9 apples); candidates(log) is exactly one apple after the two good weighings and more after poor ones
 OK   19 puzzles, unique ids
 
 21 checks passed

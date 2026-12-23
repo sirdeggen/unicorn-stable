@@ -255,7 +255,7 @@ for (const p of POUR) {
   const weigh = (L, R, h) => (L.includes(h) ? 'L' : R.includes(h) ? 'R' : '=');
   for (let h = 0; h < n; h++) { const g = [[0, 1, 2], [3, 4, 5], [6, 7, 8]]; const r1 = weigh(g[0], g[1], h); const grp = r1 === 'L' ? g[0] : r1 === 'R' ? g[1] : g[2];
     const log = [[g[0], g[1], r1], [[grp[0]], [grp[1]], weigh([grp[0]], [grp[1]], h)]]; assert.deepEqual(candidates(log), [h]);
-    assert.ok(candidates([log[0]]).length === 3 && candidates([[[0], [1], weigh([0], [1], h)]]).length > 1, 'a poor log is not certain'); }
+    assert.equal(candidates([log[0]]).length, 3, 'one weighing is not certain'); assert.ok(candidates([[[0, 1], [2, 3], weigh([0, 1], [2, 3], h)]]).length > 1, 'a poor weighing is not certain'); }
   ok('r2-heavy-apple: 3-3-3 then 1-1-1 finds any of the nine in two weighings; one weighing cannot (3 outcomes < 9 apples); candidates(log) is exactly one apple after the two good weighings and more after poor ones'); }
 
 // ===== registry ===============================================================
