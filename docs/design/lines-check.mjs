@@ -12,7 +12,7 @@ for (const ch of CHAPTERS) {
   if (ch.word) add(`ch${ch.id}.word`, ch.word[1]); if (ch.wordLine) pair(`ch${ch.id}.wordLine`, ch.wordLine);
   if (ch.choice) { pair(`ch${ch.id}.choice.ask`, ch.choice.ask); for (const o of ch.choice.options) { add(`ch${ch.id}.opt.${o.id}.label`, o.label); add(`ch${ch.id}.opt.${o.id}.say`, o.say); o.result.forEach((l, i) => pair(`ch${ch.id}.opt.${o.id}.r${i}`, l)); }
     if (ch.choice.mend) { add(`ch${ch.id}.mend`, ch.choice.mend.label); add(`ch${ch.id}.mend.say`, ch.choice.mend.say); ch.choice.mend.result.forEach((l, i) => pair(`ch${ch.id}.mend.r${i}`, l)); } }
-  for (const [k, ls] of Object.entries(ch.between || {})) ls.forEach((l, i) => pair(`ch${ch.id}.between.${k}.${i}`, l));
+  for (const [k, ls] of Object.entries(ch.between || {})) { if (!/^[1-9]$/.test(k)) fail(`between key ${k} must be a number of jobs`); } for (const [k, ls] of Object.entries(ch.between || {})) ls.forEach((l, i) => pair(`ch${ch.id}.between.${k}.${i}`, l));
   ch.closing.forEach((l, i) => pair(`ch${ch.id}.closing.${i}`, l)); add(`ch${ch.id}.square`, ch.square); if (ch.finalStitch) add(`ch${ch.id}.final`, ch.finalStitch);
   for (const j of ch.jobs) if (!PUZZLES[j]) fail(`no text for ${j}`);
 }

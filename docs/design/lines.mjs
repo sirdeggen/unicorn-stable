@@ -31,6 +31,7 @@ export const GROWNUPS = {
 };
 
 // ---------- the story --------------------------------------------------------------------------
+// between: lines shown when that NUMBER of jobs is done, whichever jobs they were (jobs are open in any order).
 // card = one illustrated page: scene id (see DESIGN.md section 8) and one or two lines.
 // interlude = a choice after a job. Both options are kind to the story; one has a visible consequence that she mends.
 export const CHAPTERS = [
@@ -41,6 +42,7 @@ export const CHAPTERS = [
       { scene: 'c1-door', lines: [['mommy', 'Audrey, come and see. A foal was left at our door.']] },
       { scene: 'c1-foal', lines: [['narrator', 'She is small and wet, and she is shaking.'], ['mommy', 'She is frightened. I think you should look after her.']] },
       { scene: 'c1-tag', lines: [['narrator', 'A tag on her halter says Thimble.']] },
+      { scene: 'c1-mia', lines: [['mia', 'I heard about the foal. This is Clover. She is bouncy.']] },
     ],
     choice: {
       after: 0, scene: 'c1-corner', ask: ['narrator', 'Thimble is in the far corner. What do you do?'],
@@ -51,10 +53,7 @@ export const CHAPTERS = [
     },
     wordLine: ['narrator', 'Body language is how a body says what it feels.'],
     jobs: ['c1-hello', 'c2-tells', 'c3-two'],
-    between: {
-      'c1-hello': [['narrator', 'Thimble is warm now. She watches you from under the blanket.']],
-      'c2-tells': [['narrator', 'Hoofbeats outside. Mia is at the door with her unicorn.'], ['mia', 'This is Clover. She wanted to say hello.']],
-    },
+    between: { 1: [['narrator', 'Thimble\'s ears turn to follow you.']], 2: [['narrator', 'Thimble is less afraid. She watches your hands.']] },
     closing: [['narrator', 'Thimble sleeps. Her ears are soft and her tail is loose.'], ['mommy', 'Goodnight, little one. You were gentle with her, Audrey.']],
     square: 'Day one. Thimble.',
   },
@@ -76,9 +75,7 @@ export const CHAPTERS = [
       mend: { id: 'sorry', label: 'Say sorry and stroke her', say: 'I am sorry, Clover.', result: [['narrator', 'You stroke her neck, slow and soft. Her ears come up again.']] },
     },
     jobs: ['p1-over-under', 'p2-three-colours', 'p3-growing', 'p4-ways'],
-    between: {
-      'p2-three-colours': [['narrator', 'Thimble steps to the door. She lets you touch her mane.']],
-    },
+    between: { 2: [['narrator', 'The sun climbs. The mist begins to lift.']] },
     closing: [['narrator', 'Thimble takes one step out into the morning.'], ['mia', 'Look! She likes our pattern.']],
     square: 'Day two. Clover came to visit.',
   },
@@ -100,7 +97,7 @@ export const CHAPTERS = [
       mend: { id: 'walk', label: 'Walk her slowly', say: 'Come on, Biscuit. Slowly.', result: [['narrator', 'You walk Biscuit round the yard, slowly. Her tummy settles.']] },
     },
     jobs: ['s1-level', 's2-order', 's3-three-sacks'],
-    between: { 's1-level': [['narrator', 'At the edge of the shed, Thimble sniffs a scoop.']] },
+    between: { 1: [['narrator', 'At the edge of the shed, Thimble sniffs a scoop.']] },
     closing: [['mommy', 'The right amount is a way of caring.'], ['narrator', 'Thimble eats from the bucket you hold. Just one mouthful.']],
     square: 'Day three. Biscuit\'s lunch.',
   },
@@ -121,7 +118,7 @@ export const CHAPTERS = [
       ],
     },
     jobs: ['t1-tidy-four', 't2-hidden-label', 't3-make-labels'],
-    between: { 't1-tidy-four': [['narrator', 'Thimble follows you in and waits behind the door.']] },
+    between: { 1: [['narrator', 'Thimble follows you in and waits behind the door.']] },
     closing: [['daddy', 'A tidy room is a kind of care.'], ['narrator', 'Maple\'s ears come forward. She nudges the new brush with her nose.']],
     square: 'Day four. Maple\'s tack room.',
   },
@@ -142,7 +139,7 @@ export const CHAPTERS = [
       ],
     },
     jobs: ['q1-fold-in-half', 'q2-two-folds', 'q3-fold-or-turn'],
-    between: { 'q1-fold-in-half': [['narrator', 'The thunder is nearer. Thimble does not run. She waits for you.']] },
+    between: { 1: [['narrator', 'The thunder is nearer. Thimble does not run. She waits for you.']] },
     closing: [['narrator', 'The storm passes. Thimble sleeps under the new quilt.'], ['mommy', 'You stayed calm, so she could stay calm.']],
     square: 'Day five. The storm quilt.',
   },
@@ -157,7 +154,7 @@ export const CHAPTERS = [
     ],
     choice: null,
     jobs: ['r1-five-and-three', 'r2-heavy-apple', 'r3-share-the-barrel'],
-    between: { 'r1-five-and-three': [['narrator', 'Thimble walks to the gate by herself.']] },
+    between: { 1: [['narrator', 'Thimble walks to the gate by herself.']] },
     closing: [
       ['narrator', 'Thimble trots to you across the whole meadow.'], ['narrator', 'She puts her nose into your hand.'],
       ['mommy', 'Look how far she has come. And so have you.'],
@@ -176,7 +173,7 @@ export const PUZZLES = {
   'c3-two': { name: 'Two at the door', ask: ['Clover is bouncing and Thimble is scared. Who needs help first?'], glad: 'Both are calm now. Clover is clean and Thimble sleeps.', hints: ['Watch Thimble when Clover bounces.', 'Calm the bouncy one first. A run will help.', 'Run with Clover. Then care for Thimble.'] },
   'p1-over-under': { name: 'Ribbons on the fence', ask: ['Find the group that repeats.', 'Hang the flags to keep it going.'], glad: 'The pattern keeps going. Thimble watches every flag.', hints: ['Say the colours out loud, one by one.', 'Find where the group starts again.', 'Watch the glow. It shows the next flag.'] },
   'p2-three-colours': { name: 'Three colours', ask: ['This group has three colours. Two flags are missing.'], glad: 'Raspberry, teal, marigold, again and again.', hints: ['Look for the group of three.', 'Look at both sides of the hole.', 'Watch the glow. It shows the missing flag.'] },
-  'p3-growing': { name: 'Thimble\'s braid', ask: ['This pattern grows. Each group is one longer.'], glad: 'Thimble lets you tie the last bead. She does not pull away.', hints: ['Count the beads in each group.', 'One, two, three, four. The next group has five.', 'Five raspberry beads. Watch the glow.'] },
+  'p3-growing': { name: 'Thimble\'s braid', intro: 'Thimble steps to the door. She lets you touch her mane.', ask: ['This pattern grows. Each group is one longer.'], glad: 'Thimble lets you tie the last bead. She does not pull away.', hints: ['Count the beads in each group.', 'One, two, three, four. The next group has five.', 'Five raspberry beads. Watch the glow.'] },
   'p4-ways': { name: 'Many ways', ask: ['Use all nine flags. Make a pattern that repeats.'], glad: 'That works. There are other ways. Do you want to find them?', hints: ['You have five raspberry and four teal.', 'Try raspberry, teal. Then try two of each.', 'Watch the glow. It shows one way.'], more: 'There is another way. Look again?', all: 'You found every way. Three patterns from the same flags.' },
   's1-level': { name: 'Biscuit\'s portion', ask: ['Biscuit needs seven scoops. Make the scale level.'], glad: 'Level. Biscuit\'s meal is just right.', hints: ['Level means both pans weigh the same.', 'Which sacks add up to seven?', 'Three and four make seven. Try those.'] },
   's2-order': { name: 'Sacks in a row', ask: ['Put the four sacks in a row, lightest first.', 'Mommy will load the heaviest at the bottom.'], glad: 'Lightest to heaviest. The lightest sack is Thimble\'s.', hints: ['Put two sacks on the scale. The low pan is heavier.', 'Find the lightest one first.', 'Watch the glow. It shows two sacks to compare.'] },
