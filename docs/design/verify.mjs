@@ -147,12 +147,13 @@ const sum = (a) => a.reduce((x, y) => x + y, 0);
 { const p = SCALE[1]; const w = p.hidden; const order = [0, 1, 2, 3].sort((a, b) => w[a] - w[b]); assert.deepEqual(order, p.solution); assert.equal(new Set(w).size, 4);
   // comparisons needed: 4! = 24 orders, each weighing 2 outcomes -> at least 5 weighings; insertion by binary search needs 5.
   ok('s2-order: four distinct hidden weights, right order D A C B; information bound is 5 weighings, free to repeat'); }
-{ const p = SCALE[2]; for (const t of p.targets) { let found = 0; const sh = p.shelf; const n = sh.length;
-    for (let m = 0; m < 3 ** n; m++) { let x = m; const l = []; const r = []; for (let i = 0; i < n; i++) { const q = x % 3; x = Math.floor(x / 3); if (q === 1) l.push(sh[i]); if (q === 2) r.push(sh[i]); } if (t + sum(l) === sum(r)) found++; }
-    assert.ok(found > 0, `target ${t}`); const direct = subsets(sh).some((s) => sum(s) === t);
-    console.log(`     target ${t}: ${found} placements, reachable with right pan only: ${direct}`); }
-  assert.ok(!subsets(p.shelf).some((s) => sum(s) === 4) && !subsets(p.shelf).some((s) => sum(s) === 7) && !subsets(p.shelf).some((s) => sum(s) === 1));
-  for (const [t, l, r] of p.solutions) assert.equal(t + sum(l), sum(r)); ok('s3-both-pans: targets 4, 7 and 1 cannot be matched on one pan, each is solved with weights on both pans'); }
+{ const p = SCALE[2]; const sh = p.shelf; const n = sh.length;
+  for (const sk of p.sacks) { let found = 0;
+    for (let m = 0; m < 3 ** n; m++) { let x = m; const l = []; const r = []; for (let i = 0; i < n; i++) { const q = x % 3; x = Math.floor(x / 3); if (q === 1) l.push(sh[i]); if (q === 2) r.push(sh[i]); } if (sk.w + sum(l) === sum(r)) found++; }
+    assert.ok(found > 0, `sack ${sk.id}`); assert.ok(!subsets(sh).some((s) => sum(s) === sk.w), `sack ${sk.id} cannot be matched on one pan`);
+    const [l, r] = p.solutions[sk.id]; assert.equal(sk.w + sum(l), sum(r)); console.log(`     sack of ${sk.w}: ${found} level placements, none with weights on the right pan only`); }
+  assert.deepEqual(p.sacks.map((s) => s.w).sort(), Object.values(p.needs).sort());
+  ok('s3-three-sacks: weights 7, 1 and 4 cannot be matched on one pan, each is found with weights on both pans, and they fit the three needs'); }
 
 // ===== SORT ===================================================================
 { for (const p of SORT.slice(0, 2)) {
@@ -249,7 +250,7 @@ for (const p of POUR) {
     const r2 = w([grp[0]], [grp[1]]); const ans = r2 === 'L' ? grp[0] : r2 === 'R' ? grp[1] : grp[2]; return { ans, count: 2 }; };
   for (let h = 0; h < n; h++) { const r = strategy(h); assert.equal(r.ans, h); }
   assert.ok(3 ** 1 < n && 3 ** 2 >= n); assert.ok(APPLES.heavy < n);
-  ok('r2-golden-apple: 3-3-3 then 1-1-1 finds any of the nine in two weighings; one weighing cannot (3 outcomes < 9 apples)'); }
+  ok('r2-heavy-apple: 3-3-3 then 1-1-1 finds any of the nine in two weighings; one weighing cannot (3 outcomes < 9 apples)'); }
 
 // ===== registry ===============================================================
 assert.equal(new Set(ALL_IDS).size, ALL_IDS.length); assert.equal(ALL_IDS.length, 19);

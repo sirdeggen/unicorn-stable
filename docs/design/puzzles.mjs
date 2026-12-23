@@ -97,16 +97,14 @@ export const SCALE = [
     solution: [3, 0, 2, 1],          // indexes in the right order: D A C B
   },
   {
-    id: 's3-both-pans', chapter: 3, type: 'scale-targets', d: 6,
-    idea: 'Weights can go on both pans. The difference is what counts.',
-    shelf: [3, 3, 3, 5, 5],
-    targets: [4, 7, 1],              // three sealed sacks, one after another
-    goal: 'level',
-    solutions: [
-      [4, [5], [3, 3, 3]],            // [target, with target on left, on right]
-      [7, [3], [5, 5]],
-      [1, [5], [3, 3]],
-    ],
+    id: 's3-three-sacks', chapter: 3, type: 'scale-weigh', d: 6,
+    idea: 'Weights can go on both pans. The difference is what counts. A balanced scale tells you a weight you could not see.',
+    shelf: [3, 3, 3, 5, 5],          // brass weights, only these exist
+    sacks: [{ id: 'x', w: 7 }, { id: 'y', w: 1 }, { id: 'z', w: 4 }], // hidden until the scale is level with the sack on the left pan
+    needs: { thimble: 1, clover: 4, biscuit: 7 },
+    goal: 'weigh-then-give',
+    // one level arrangement per sack: [sack weight on left pan with these extra weights, on right pan]
+    solutions: { x: [[3], [5, 5]], y: [[5], [3, 3]], z: [[5], [3, 3, 3]] },
   },
 ];
 
@@ -228,7 +226,7 @@ export const POUR = [
   },
 ];
 export const APPLES = {
-  id: 'r2-golden-apple', chapter: 6, type: 'apples', d: 9,
+  id: 'r2-heavy-apple', chapter: 6, type: 'apples', d: 9,
   idea: 'Three outcomes (left, right, level) can find one in nine in only two weighings.',
   count: 9, heavy: 5, weighingsPerTry: 2,
   // groups of three: weigh [0 1 2] against [3 4 5]. Tilts left: heavy is in 0-2. Tilts right: in 3-5. Level: in 6-8.
