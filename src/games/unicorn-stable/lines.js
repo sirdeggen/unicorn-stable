@@ -1,4 +1,4 @@
-import { VOICE_CREDIT } from '../../src/voice/index.js';
+import { VOICE_CREDIT } from '../../voice/index.js';
 
 // Every word the game says or shows. Source of truth: the engineer moves this to src/games/unicorn-stable/lines.js.
 // who: narrator | audrey | mommy | daddy | mia | hugh. Audrey's lines are only the ones she chooses.

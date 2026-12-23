@@ -1,6 +1,6 @@
 // Every line at most 12 words, every speaker known, every job has text. `node docs/design/lines-check.mjs`
-import { UI, GROWNUPS, CHAPTERS, PUZZLES, CARE_PLEASED, CARE_NOT_YET } from './lines.mjs';
-import { ALL_IDS } from './puzzles.mjs';
+import { UI, GROWNUPS, CHAPTERS, PUZZLES, CARE_PLEASED, CARE_NOT_YET } from '../../src/games/unicorn-stable/lines.js';
+import { ALL_IDS } from '../../src/games/unicorn-stable/puzzles/data.js';
 const WHO = new Set(['narrator', 'audrey', 'mommy', 'daddy', 'mia', 'hugh']);
 const lines = []; const add = (where, text) => { if (typeof text === 'string' && text) lines.push([where, text]); else if (Array.isArray(text)) text.forEach((t, i) => add(`${where}[${i}]`, t)); else if (text && typeof text === 'object') for (const [k, v] of Object.entries(text)) add(`${where}.${k}`, v); };
 let bad = 0; const fail = (m) => { bad += 1; console.log('FAIL', m); };

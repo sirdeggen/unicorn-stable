@@ -1,7 +1,7 @@
 // Reference rules and solvers for every designed puzzle. `node docs/design/verify.mjs` must print only OK lines.
 // The engineer ports these functions into src/games/unicorn-stable/puzzles/*.js and tests them with node --test.
 import assert from 'node:assert/strict';
-import { CARE, PATTERN, SCALE, SORT, QUILT, POUR, APPLES, ALL_IDS } from './puzzles.mjs';
+import { CARE, PATTERN, SCALE, SORT, QUILT, POUR, APPLES, ALL_IDS } from '../../src/games/unicorn-stable/puzzles/data.js';
 
 let checks = 0;
 const ok = (msg) => { checks += 1; console.log('OK  ', msg); };

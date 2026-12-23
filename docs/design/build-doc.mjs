@@ -3,8 +3,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { CHAPTERS, PUZZLES } from './lines.mjs';
-import { CARE, PATTERN, SCALE, SORT, QUILT, POUR, APPLES } from './puzzles.mjs';
+import { CHAPTERS, PUZZLES } from '../../src/games/unicorn-stable/lines.js';
+import { CARE, PATTERN, SCALE, SORT, QUILT, POUR, APPLES } from '../../src/games/unicorn-stable/puzzles/data.js';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const docPath = `${here}../DESIGN.md`;
