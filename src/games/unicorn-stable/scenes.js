@@ -26,7 +26,7 @@ export const CARD_SCENES = {
   'c3-begs': S('shed', { x: 0, y: 0, z: 1.2 }, [U('biscuit', ['hungry'], [60, 114, 90], [56, 106, 68], { flip: true })]),
   'c4-light': S('tack', { x: 0.03, y: 0, z: 1.1 }, [U('maple', ['sore'], [66, 92, 54], [62, 84, 40], { flip: true }), P('audrey', 'think', [30, 94, 34], [30, 90, 26])]),
   'c4-maple': S('tack', { x: 0, y: 0, z: 1.1 }, [P('daddy', 'point', [30, 94, 46], [30, 90, 38]), U('maple', ['cross', 'sore'], [66, 92, 58], [62, 84, 44], { flip: true })]),
-  'c4-ears': S('tack', { x: 0.05, y: 0, z: 1.3 }, [U('maple', ['cross', 'sore'], [60, 116, 92], [56, 108, 70], { flip: true })]),
+  'c4-ears': S('tack', { x: 0.05, y: 0, z: 1.3 }, [U('maple', ['cross', 'sore'], [58, 104, 80], [54, 100, 62], { flip: true })]),
   'c4-hooks': S('tack', { x: -0.04, y: 0, z: 1.2 }, [P('daddy', 'point', [44, 96, 52], [46, 92, 42])]),
   'c4-gate': S('tack', { x: 0.05, y: 0, z: 1.2 }, [P('mommy', 'hips', [38, 100, 58], [40, 94, 46])]),
   'c5-dark': S('ext5', { x: 0, y: -0.04, z: 1.15 }, [P('daddy', 'lantern', [34, 100, 52], [36, 94, 40])]),
