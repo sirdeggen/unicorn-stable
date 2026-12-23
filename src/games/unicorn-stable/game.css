@@ -100,7 +100,7 @@
 .strip .rbtn .disc { width: 64px; height: 64px; }
 [data-strip="top"] .strip { top: calc(var(--pad) + env(safe-area-inset-top)); left: calc(var(--pad) * 2 + 84px + env(safe-area-inset-left)); right: calc(var(--pad) * 3 + 128px + env(safe-area-inset-right)); }
 [data-strip="bottom"] .strip { bottom: calc(var(--pad) + env(safe-area-inset-bottom)); left: 8%; right: 22%; }
-.stage.narrow [data-strip="top"] .strip { top: calc(var(--pad) + 84px + 18px + env(safe-area-inset-top)); left: var(--pad); right: var(--pad); font-size: 24px; }
+.stage.narrow [data-strip="top"] .strip { top: calc(var(--pad) + 84px + 32px + env(safe-area-inset-top)); left: var(--pad); right: var(--pad); font-size: 24px; }
 .stage.narrow .chrome .home.s84 .disc { width: 72px; height: 72px; }
 .stage.narrow .chrome .help { right: auto; left: calc(var(--pad) * 2 + 72px + env(safe-area-inset-left)); top: calc(var(--pad) + env(safe-area-inset-top)); }
 .stage.narrow [data-strip="bottom"] .strip { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + 96px + 16px + env(safe-area-inset-bottom)); padding-left: 24px; font-size: 24px; }
@@ -118,12 +118,12 @@
 .stage.land .title .b-new { right: calc(2.5% + 64px + 22px + env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); }
 .stage.land .title .b-sew { left: calc(2% + env(safe-area-inset-left)); top: 19%; }
 .stage.land .title .b-quilt { right: calc(2% + env(safe-area-inset-right)); top: 19%; }
-.stage.land .title .b-gu { right: calc(2.5% + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); }
+.stage.land .title .b-gu { right: calc(2.5% + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); }
 .stage.port .title .b-main { left: 12%; right: 12%; bottom: 12%; }
 .stage.port .title .b-new { left: 12%; bottom: 4.5%; }
 .stage.port .title .b-sew { left: 4%; top: 36%; }
 .stage.port .title .b-quilt { right: 4%; top: 36%; }
-.stage.port .title .b-gu { right: calc(2.5% + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); }
+.stage.port .title .b-gu { right: calc(2.5% + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); }
 .title .b-sew, .title .b-quilt { flex-direction: column; gap: 4px; height: 100px; width: 128px; padding: 0 8px; font-size: 19px; line-height: 1.05; white-space: normal; text-align: center; }
 .title .b-sew .ico, .title .b-quilt .ico { width: 34px; height: 34px; }
 .title .fbtn .sub { font-size: 17px; }
@@ -545,7 +545,7 @@
 .stage.narrow .cubbies .tagtray { gap: 0; top: 67%; left: 50%; right: var(--pad); width: auto; transform: none; }
 .stage.narrow .cubbies .tagtray .piece { width: 64px; height: 52px; margin: 0 -8px; }
 .stage.narrow .cubbies.free .rail { left: var(--pad); right: 50%; }
-.stage.narrow .cubbies.free .rail .piece { width: 64px; height: 52px; margin: 0 -8px; }
+.stage.narrow .cubbies.free .rail .piece { width: 64px; height: 64px; margin: 0 -8px; }
 .stage.narrow .quilt { --qc: min(62px, calc((var(--W) - 56px) / var(--cols))); }
 .stage.narrow .qbasket .piece { width: 64px; height: 64px; }
 .stage.narrow .qbtns .b-fold { height: 64px; font-size: 18px; padding: 0 14px; }

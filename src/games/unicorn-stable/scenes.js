@@ -101,12 +101,12 @@ export function boardLayout(def, type) {
     }) };
   }
   if (type !== 'cubbies' && type !== 'cubbies-free' && type !== 'quilt') return def;
-  const us = def.actors.filter((a) => a.t === 'u'); const slots = { l: [[37, 96, 33], [54, 96, 35]], p: [[46, 81, 26], [76, 81, 27]] };
+  const us = def.actors.filter((a) => a.t === 'u'); const slots = { l: [[37, 96, 33], [54, 96, 35]], p: [[46, 79, 21], [76, 79, 22]] };
   let ui = 0;
   return { ...def, actors: def.actors.map((a) => {
     // the free-labels board has two trays to hold in portrait, so nobody stands there; the barn is still behind it
     const pp = type === 'cubbies-free' ? null : undefined;
-    if (a.t === 'p') return { ...a, pose: 'idle', pos: { l: [20, 96, 29], p: pp === null ? null : [16, 81, 23] } };
+    if (a.t === 'p') return { ...a, pose: 'idle', pos: { l: [20, 96, 29], p: pp === null ? null : [15, 80, 20] } };
     const k = Math.min(ui++, 1); void us;
     return { ...a, pos: { l: slots.l[k], p: pp === null ? null : slots.p[k] } };
   }) };
