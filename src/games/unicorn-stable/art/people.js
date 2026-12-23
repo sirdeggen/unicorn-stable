@@ -32,12 +32,18 @@ export const POSES = {
   point: { lh: [58, 262], rh: [230, 176], legs: 'stand', smile: 0 },
   hips: { lh: [40, 244], rh: [200, 244], legs: 'stand', smile: 0 },
   hold: { lh: [96, 236], rh: [144, 236], legs: 'stand', smile: 0 },
+  // a grown-up bending a little to talk to a child: one hand open, the head tilted toward her
+  tell: { lh: [64, 250], rh: [206, 196], legs: 'stand', smile: 1, lean: 9, tilt: -6 },
 };
 
 const tube = (d, w, fill, deep) => `<path d="${d}" fill="none" stroke="${deep}" stroke-width="${w + 3}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="${w * 0.3}" stroke-linecap="round" transform="translate(-${w * 0.18} -${w * 0.18})"/>`;
 
+/** A child's or grown-up's hand: a palm, four fingers (the middle two longer) fanned a little, and a thumb, each with a soft outline and two stitched finger lines. The arm ends at (0,0); the fingers point away along +y. */
 function mitten(x, y, ang, r, skin) {
-  return `<g transform="translate(${x} ${y}) rotate(${ang})"><ellipse cx="0" cy="${r * 0.2}" rx="${r}" ry="${r * 1.12}" fill="${skin.deep}" opacity=".5" transform="translate(1.4 2)"/><ellipse cx="0" cy="${r * 0.2}" rx="${r}" ry="${r * 1.12}" fill="${skin.base}"/><ellipse cx="${-r * 0.88}" cy="${r * 0.35}" rx="${r * 0.38}" ry="${r * 0.62}" fill="${skin.base}" transform="rotate(25 ${-r * 0.88} ${r * 0.35})"/><path d="M${-r * 0.3} ${r * 0.1}v${r * 0.8}M${r * 0.2} ${r * 0.1}v${r * 0.85}M${r * 0.66} ${r * 0.15}v${r * 0.7}" stroke="${skin.deep}" stroke-width="1.6" stroke-linecap="round"/></g>`;
+  const line = `stroke="${skin.deep}" stroke-opacity=".55" stroke-width="1.2"`;
+  const fingers = [[-0.56, 0.78, 0.5, 12], [-0.19, 0.98, 0.58, 4], [0.2, 1.0, 0.58, -4], [0.56, 0.82, 0.5, -12]].map(([fx, fy, ry, rot]) => `<ellipse cx="${(fx * r).toFixed(1)}" cy="${(fy * r + r * 0.55).toFixed(1)}" rx="${(r * 0.23).toFixed(1)}" ry="${(r * ry).toFixed(1)}" fill="${skin.base}" ${line} transform="rotate(${rot} ${(fx * r).toFixed(1)} ${(fy * r).toFixed(1)})"/>`).join('');
+  const thumb = `<ellipse cx="${(-r * 0.92).toFixed(1)}" cy="${(r * 0.5).toFixed(1)}" rx="${(r * 0.3).toFixed(1)}" ry="${(r * 0.62).toFixed(1)}" fill="${skin.base}" ${line} transform="rotate(32 ${(-r * 0.92).toFixed(1)} ${(r * 0.5).toFixed(1)})"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${ang})"><ellipse cx="0" cy="${r * 0.5}" rx="${r * 0.95}" ry="${r * 1.2}" fill="${skin.deep}" opacity=".45" transform="translate(1.4 2)"/>${fingers}<ellipse cx="0" cy="${r * 0.18}" rx="${r * 0.9}" ry="${r * 0.82}" fill="${skin.base}" ${line}/>${thumb}<path d="M${-r * 0.12} ${r * 1.1}v${r * 0.55}M${r * 0.3} ${r * 1.1}v${r * 0.55}" stroke="${skin.deep}" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></g>`;
 }
 
 /** The whole person as one SVG string (the ponytail is a separate group, class "tail", so it can sway). */
@@ -71,9 +77,13 @@ function build(who, poseName = 'idle') {
     out += felt([[cx - 70, hipY + 22], [cx - 30, hipY + 30], [cx - 34, hipY + 50], [cx - 74, hipY + 44]], s.boots, { deep: darker(s.boots, 0.4), seed: 7, fuzz: 0.3 }) + felt([[cx + 20, hipY + 38], [cx + 62, hipY + 26], [cx + 66, hipY + 50], [cx + 22, hipY + 56]], s.boots, { deep: darker(s.boots, 0.4), seed: 8, fuzz: 0.3 });
   }
   // torso
-  const tw = adult ? 50 : 56; const tl = cx - tw + lean * 0.3;
+  const tw = adult ? 42 : 56; const tl = cx - tw + lean * 0.3;
   const sleeve = s.cardigan || s.top; const sleeveDeep = darker(sleeve, 0.3);
-  const torso = [[tl + 8, torsoTop + 6], [cx + tw + lean * 0.3 - 8, torsoTop + 6], [cx + tw + 4 + lean * 0.3, torsoTop + torsoH * 0.5], [cx + tw - 2 + lean * 0.3, hipY + 6], [tl + 2, hipY + 6], [tl - 4, torsoTop + torsoH * 0.5]];
+  // a grown-up is wide at the shoulder, gently narrower at the waist, then straight to the hip (a child stays round)
+  const hw = (dy) => (adult ? [30, 42, 41, 36, 35, 38][dy] : 0); const ty = (f) => torsoTop + torsoH * f;
+  const torso = adult
+    ? [[cx + hw(0) + lean * 0.3, ty(0.04)], [cx + hw(1) + lean * 0.3, ty(0.14)], [cx + hw(2) + lean * 0.3, ty(0.36)], [cx + hw(3) + lean * 0.3, ty(0.62)], [cx + hw(4) + lean * 0.3, ty(0.84)], [cx + hw(5) + lean * 0.3, hipY + 4], [cx - hw(5) + lean * 0.3, hipY + 4], [cx - hw(4) + lean * 0.3, ty(0.84)], [cx - hw(3) + lean * 0.3, ty(0.62)], [cx - hw(2) + lean * 0.3, ty(0.36)], [cx - hw(1) + lean * 0.3, ty(0.14)], [cx - hw(0) + lean * 0.3, ty(0.04)]]
+    : [[tl + 8, torsoTop + 6], [cx + tw + lean * 0.3 - 8, torsoTop + 6], [cx + tw + 4 + lean * 0.3, torsoTop + torsoH * 0.5], [cx + tw - 2 + lean * 0.3, hipY + 6], [tl + 2, hipY + 6], [tl - 4, torsoTop + torsoH * 0.5]];
   // arms behind the torso for a hand far from the body would hide under it; draw sleeves after
   out += felt(torso, s.cardigan ? s.top : s.top, { deep: darker(s.top, 0.3), seed: 11, fuzz: 0.5 });
   if (s.bib) {
@@ -90,7 +100,7 @@ function build(who, poseName = 'idle') {
   const sh = [[cx - tw + 8, torsoTop + 22], [cx + tw - 8, torsoTop + 22]];
   const hands = [pose.lh, pose.rh];
   hands.forEach((h, i) => {
-    const [sx, sy] = sh[i]; const hx = h[0]; const hy = h[1] + drop * (pose.legs === 'stand' ? 0 : 0.7) - (drop ? 14 : 0) + lean * 0;
+    const [sx, sy] = sh[i]; const hx = adult ? cx + (h[0] - cx) * 0.9 : h[0]; const hy = (adult ? sy + (h[1] - 150) * 0.84 : h[1]) + drop * (pose.legs === 'stand' ? 0 : 0.7) - (drop ? 14 : 0) + lean * 0;
     const mx = (sx + hx) / 2 + (i ? 10 : -10); const my = (sy + hy) / 2 + 16;
     const d = `M${sx} ${sy}Q${mx} ${my} ${hx} ${hy}`;
     out += tube(d, adult ? 26 : 30, sleeve, sleeveDeep);

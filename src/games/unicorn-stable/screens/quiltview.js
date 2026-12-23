@@ -10,7 +10,7 @@ import { quiltLine } from './rest.js';
 
 export function openQuiltView(app) {
   const save = app.store.get(); const el = h('div', { class: 'screen quiltview' }); const n = daysFinished(save);
-  const def = { view: 'barn-ext', tone: 4, cam: { x: 0, y: 0, z: 1 }, actors: [{ t: 'u', id: 'thimble', facts: [n > 3 ? 'easy' : 'wary'], pos: { l: [14, 94, 40], p: [20, 96, 30] }, flip: false }] };
+  const def = { view: 'barn-ext', tone: 4, cam: { x: 0, y: 0, z: 1 }, actors: [{ t: 'u', id: 'thimble', facts: [n > 3 ? 'easy' : 'wary'], pos: { l: [32, 94, 40], p: [34, 96, 30] }, flip: false }] };
   const scene = createScene(app, { view: def.view, tone: def.tone }); applyScene(scene, def); scene.layout(); el.append(scene.el);
   void endScene;
   if (n === 0 && !save.quilt.free.length) {

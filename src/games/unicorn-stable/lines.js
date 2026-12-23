@@ -10,7 +10,7 @@ export const UI = {
   confirmNew: { ask: 'Start the story again? Your sewing room things stay.', yes: 'Hold to start again', no: 'Keep my story' },
   mendAsk: 'Make it right. What will you do?',
   common: { home: 'Home', help: 'Help', undo: 'Undo', startOver: 'Start over', next: 'Next', hear: 'Hear', close: 'Close', sound: 'Sound', voice: 'Voice', done: 'Done', save: 'Keep it' },
-  rest: { look: 'Stay and look', next: 'Next day', sew: 'Sewing room', goodnight: 'Goodnight', pause: ['The lamp is low. This is a good place to rest.', 'The stable will be here tomorrow.'] },
+  rest: { tap: { thimble: 'Thimble nudges your hand.', clover: 'Clover blows a warm breath on your hair.', biscuit: 'Biscuit nibbles your sleeve, hoping for oats.', maple: 'Maple rests her cheek against you.', audrey: 'You wave. They are glad you stayed.' }, look: 'Stay and look', next: 'Next day', sew: 'Sewing room', goodnight: 'Goodnight', pause: ['The lamp is low. This is a good place to rest.', 'The stable will be here tomorrow.'] },
   jobs: { heading: 'Jobs for today', again: 'Do again' },
   hint: { aria: 'Help', quiet: 'Need a hand?' },
   quilt: { title: 'The quilt', free: 'Sewing room squares', back: 'Back' },

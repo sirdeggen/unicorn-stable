@@ -10,7 +10,7 @@ const S = (v, cam, actors = []) => ({ view: V[v][0], tone: V[v][1], cam, actors 
 export const CARD_SCENES = {
   'c1-roof': S('ext', { x: -0.06, y: -0.1, z: 1.3 }, [P('audrey', 'think', [30, 100, 38], [32, 96, 28])]),
   'c1-door': S('ext', { x: 0, y: 0.04, z: 1.45 }, [P('mommy', 'lantern', [44, 98, 66], [44, 90, 52]), P('audrey', 'idle', [64, 98, 44], [66, 92, 36])]),
-  'c1-foal': S('int', { x: 0.04, y: 0, z: 1.1 }, [U('thimble', ['scared', 'wet'], [76, 84, 46], [66, 70, 36], { flip: true }), P('mommy', 'idle', [26, 94, 48], [24, 86, 40]), P('audrey', 'idle', [44, 96, 34], [48, 88, 28])]),
+  'c1-foal': S('int', { x: 0.04, y: 0, z: 1.1 }, [U('thimble', ['scared', 'wet'], [76, 84, 46], [66, 70, 36], { flip: true }), P('mommy', 'tell', [26, 94, 48], [24, 86, 40]), P('audrey', 'idle', [44, 96, 34], [48, 88, 28])]),
   'c1-tag': S('int', { x: 0.08, y: 0.04, z: 1.35 }, [U('thimble', ['scared'], [62, 116, 92], [58, 108, 68], { flip: true })]),
   'c1-mia': S('ext', { x: 0, y: 0.04, z: 1.3 }, [P('mia', 'wave', [32, 94, 38], [30, 90, 30]), U('clover', ['excited'], [66, 90, 52], [66, 80, 38], { flip: true })]),
   'c1-corner': S('int', { x: 0, y: 0, z: 1 }, [U('thimble', ['scared'], [84, 80, 26], [72, 66, 20], { flip: true }), P('audrey', 'idle', [26, 94, 30], [30, 88, 26])]),
@@ -31,7 +31,7 @@ export const CARD_SCENES = {
   'c4-gate': S('tack', { x: 0.05, y: 0, z: 1.2 }, [P('mommy', 'hips', [38, 100, 58], [40, 94, 46])]),
   'c5-dark': S('ext5', { x: 0, y: -0.04, z: 1.15 }, [P('daddy', 'lantern', [34, 100, 52], [36, 94, 40])]),
   'c5-lantern': S('int5', { x: 0, y: 0, z: 1.1 }, [P('daddy', 'lantern', [38, 94, 48], [40, 90, 38])]),
-  'c5-maple': S('int5', { x: 0, y: 0, z: 1.05 }, [U('maple', ['sore'], [64, 90, 56], [58, 82, 42], { flip: true }), U('thimble', ['scared'], [84, 90, 40], [78, 80, 30], { flip: true }), P('mommy', 'idle', [20, 94, 42], [22, 90, 34])]),
+  'c5-maple': S('int5', { x: 0, y: 0, z: 1.05 }, [U('maple', ['sore'], [64, 90, 56], [58, 82, 42], { flip: true }), U('thimble', ['scared'], [84, 90, 40], [78, 80, 30], { flip: true }), P('mommy', 'tell', [20, 94, 42], [22, 90, 34])]),
   'c5-quilt': S('int5', { x: 0.04, y: 0, z: 1.2 }, [P('audrey', 'think', [40, 96, 40], [42, 92, 32])]),
   'c5-flash': S('int5', { x: 0, y: 0, z: 1.1 }, [P('audrey', 'stroke', [40, 96, 36], [38, 90, 30]), U('thimble', ['scared'], [66, 92, 52], [62, 84, 40], { flip: true })]),
   'c6-meadow': S('meadow', { x: 0, y: 0, z: 1.1 }, [U('thimble', ['easy'], [62, 92, 46], [60, 84, 34], { flip: true }), P('audrey', 'glad', [30, 96, 36], [30, 90, 28])]),

@@ -179,7 +179,7 @@
 .stage.port:not(.narrow) .care .tray { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + 84px + 14px + env(safe-area-inset-bottom)); flex-wrap: nowrap; gap: 8px; }
 .stage.port:not(.narrow) .care .ccard.care-card { width: 88px; height: 100px; margin: 0; font-size: 16px; }
 .stage.narrow .care .tray { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + 84px + 24px + env(safe-area-inset-bottom)); }
-.ua.hit { pointer-events: auto; }
+.ua.hit, .pa.hit { pointer-events: auto; }
 .hintring { position: absolute; z-index: 6; border: 4px dashed #F2B31F; border-radius: 22px; pointer-events: none; animation: ringpulse 1s ease-in-out infinite; box-shadow: 0 0 18px rgba(255, 217, 102, .8); }
 @keyframes ringpulse { 50% { transform: scale(1.04); opacity: .75; } }
 .helphand { position: absolute; z-index: 9; width: 80px; height: 80px; left: 0; top: 0; pointer-events: none; filter: drop-shadow(0 6px 6px rgba(42, 15, 46, .5)); }

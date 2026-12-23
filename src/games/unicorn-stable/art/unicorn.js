@@ -62,9 +62,20 @@ export function unicornParts(s) {
   const coat = s.coat; const farCoat = darker(coat, 0.24); const stitchC = s.doll ? THREAD : lighter(coat, 0.55);
   const hoofC = s.doll ? C.wine.base : C.raspberry.deep;
   const W = s.foal ? 44 : 52 + (by - 1) * 20;
-  const legPts = (cx, w, bend, lean) => [[cx - w * 0.64, top], [cx + w * 0.64, top - 4], [cx + w * 0.54 + lean * 0.4, top + legH * 0.36], [cx + w * 0.34 + bend, top + legH * 0.7], [cx + w * 0.3 + lean, feet - 18], [cx - w * 0.3 + lean, feet - 18], [cx - w * 0.34 + bend * 0.5, top + legH * 0.7], [cx - w * 0.52 + lean * 0.4, top + legH * 0.36]];
+  // a leg with a thigh that tapers to a slim cannon bone, a hock (behind) or knee (in front), a fetlock and a pastern, not a straight tube
+  const legPts = (cx, w, bend, lean, hind = false) => {
+    const N = 14; const R = []; const Lf = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N; const y = top + (t === 0 ? -4 : 0) + t * (legH - 18);
+      const joint = (hind ? -1 : 1) * 0.3 * w * Math.exp(-(((t - 0.52) / 0.12) ** 2));
+      const x = cx + lean * t + bend * Math.sin(Math.PI * t) + joint;
+      const hw = w * (0.64 - 0.34 * t) + w * 0.07 * Math.exp(-(((t - 0.52) / 0.09) ** 2)) + w * 0.06 * Math.exp(-(((t - 0.86) / 0.06) ** 2)) - w * 0.04 * Math.exp(-(((t - 0.93) / 0.04) ** 2));
+      R.push([x + hw, y]); Lf.unshift([x - hw, y]);
+    }
+    return [...R, ...Lf];
+  };
   const legShape = (cx, w, fill, o = {}) => {
-    const lean = o.lean || 0; let out = felt(legPts(cx, w, o.bend || 0, lean), fill, { deep: darker(fill, 0.3), seed: o.seed || 2, fuzz: 0.5 });
+    const lean = o.lean || 0; let out = felt(legPts(cx, w, o.bend || 0, lean, !!o.hind), fill, { deep: darker(fill, 0.3), seed: o.seed || 2, fuzz: 0.5 });
     if (s.marks.includes('socks') && !o.noSock) out += felt([[cx - w * 0.36 + lean, feet - 70], [cx + w * 0.36 + lean, feet - 70], [cx + w * 0.38 + lean, feet - 18], [cx - w * 0.38 + lean, feet - 18]], C.cream.base, { deep: C.cream.deep, seed: 50, puff: false, fuzz: 0.3, sharp: true, stitch: C.raspberry.base, gap: 9, len: 4 });
     if (o.band) out += felt(T([[cx - w * 0.5, feet - 138], [cx + w * 0.5, feet - 138], [cx + w * 0.5, feet - 92], [cx - w * 0.5, feet - 92]]), C.cream.base, { deep: C.cream.deep, stitch: C.raspberry.base, gap: 9, len: 4, seed: 33, fuzz: 0.4, sharp: true });
     out += felt([[cx - w * 0.4 + lean, feet - 22], [cx + w * 0.4 + lean, feet - 22], [cx + w * 0.5 + lean, feet - 2], [cx - w * 0.54 + lean, feet - 1]], hoofC, { deep: PLUM, seed: 4, puff: false, fuzz: 0.3, sharp: true });
@@ -76,14 +87,14 @@ export function unicornParts(s) {
   const hs = (inner) => (s.foal ? `<g transform="translate(-56 -39) scale(1.14)">${inner}</g>` : inner);
   const PL = s.doll && s.look && s.look.look ? s.look.look : null;
   const EX = PL ? extrasArt(s.extras || [], { hx: 500, hy: 44, eyeX: 506, eyeY: 112, tx: 108, ty: 232 + (by - 1) * -46 - lift * 0.9, coat }) : null;
-  parts.legFar = { svg: wrap(legShape(hindX + 42, W, farCoat, { bend: -3, seed: 8, noSock: false }) + legShape(foreX - 44, W, farCoat, { bend: 3, seed: 9 })), pivot: [320, 360] };
+  parts.legFar = { svg: wrap(legShape(hindX + 42, W, farCoat, { bend: -3, seed: 8, noSock: false, hind: true }) + legShape(foreX - 44, W, farCoat, { bend: 3, seed: 9 })), pivot: [320, 360] };
   // tail
   const tx = 108; const ty = 232 + (by - 1) * -46 - lift * 0.9;
   const tl = s.foal ? 0.9 : 1.1;
   const tailLocks = [[-36, 112, 20, -8, 0], [-22, 158, 22, 8, 1], [-9, 186, 21, -7, 0], [4, 182, 21, 7, 1], [17, 148, 19, -6, 0], [30, 104, 17, 5, 1]].map(([ang, len, w, c, k]) => lock(tx - 6 + k * 5, ty + k * 8, ang, len * tl, w, s.tail[k], c)).join('');
   parts.tail = { svg: wrap(tailLocks + (s.ribbon ? `<g>${felt([[tx - 16, ty + 62], [tx + 4, ty + 56], [tx + 24, ty + 72], [tx + 8, ty + 90], [tx - 22, ty + 88]], s.ribbon, { deep: darker(s.ribbon, 0.3), seed: 60, stitch: THREAD, gap: 8, len: 4 })}${knot(tx - 6, ty + 74, 6, C.marigold.base)}</g>` : '') + sequin(tx - 22, ty + 108, 5, '#FFE08A') + (EX ? EX.tail : ''), lift), pivot: [tx + 12, ty + 14 + DY - lift] };
   // body with near hind leg
-  let body = legShape(hindX, W + 6, coat, { bend: -4, seed: 5 });
+  let body = legShape(hindX, W + 6, coat, { bend: -4, seed: 5, hind: true });
   body += felt(barrel, coat, { deep: darker(coat, 0.3), seed: 1, fuzz: 0.5 });
   const belly = B([[128, 320], [200, 340], [300, 336], [372, 300], [354, 328], [300, 350], [216, 354], [144, 344]]);
   body += SEAM(sample(B([[116, 262], [150, 232], [190, 244], [206, 290]]), false, 6), stitchC, { gap: 10 });

@@ -31,8 +31,14 @@ export function openRest(app, { day, fresh = false }) {
   const back = fbtn({ name: 'rest-back', label: UI.quilt.back, ic: 'back', tone: 'teal', size: 'main', cls: 'b-r0', onPress: () => { app.felt.play('button'); explore(false); } }); back.hidden = true;
   el.append(look, next, sew, back);
   const taps = [];
-  const explore = (on) => { for (const b of [look, next, sew]) b.hidden = on; back.hidden = !on; el.classList.toggle('looking', on); for (const a of scene.actors()) a.el.classList.toggle('hit', on && a.kind === 'u'); };
-  const tapAnimal = (e) => { const a = scene.actors().find((x) => x.kind === 'u' && x.el.contains(e.target)); if (!a) return; app.felt.play('whicker'); a.rig.setMood('glad'); const t = setTimeout(() => a.rig.setMood(null), 1200); taps.push(t); };
+  const explore = (on) => { for (const b of [look, next, sew]) b.hidden = on; back.hidden = !on; el.classList.toggle('looking', on); for (const a of scene.actors()) a.el.classList.toggle('hit', on && (a.kind === 'u' || a.who === 'audrey')); };
+  let lastTap = 0;
+  const tapAnimal = (e) => {
+    const a = scene.actors().find((x) => (x.kind === 'u' || x.who === 'audrey') && x.el.contains(e.target)); if (!a) return;
+    const key = a.kind === 'u' ? a.id : 'audrey'; const now = Date.now();
+    if (a.kind === 'u') { app.felt.play('whicker'); a.rig.setMood('glad'); taps.push(setTimeout(() => a.rig.setMood(null), 1200)); } else { app.felt.play('sew', { i: 5 }); a.setPose('wave'); taps.push(setTimeout(() => a.setPose('idle'), 1400)); }
+    if (UI.rest.tap[key] && now - lastTap > 1500) { lastTap = now; app.say([['narrator', UI.rest.tap[key]]]); }
+  };
   el.addEventListener('pointerdown', (e) => { if (el.classList.contains('looking')) tapAnimal(e); });
   app.store.update((d) => { d.story.where = { screen: 'rest', day, card: 0 }; }, { now: true });
   app.chrome.set({ strip: true });
