@@ -29,6 +29,7 @@ export function targetFor(facts = [], mood = null) {
   if (mood === 'thinking') { t.neck = [6, 4, 0]; t.earN = 14; t.earF = -16; }
   if (mood === 'flinch') { t.neck = [-20, -14, -8]; t.earN = 30; t.earF = 30; t.body = [-16, 0, 1]; t.eye = 'white'; t.tail = -20; }
   if (mood === 'glance') { t.neck = [-4, 8, 0]; }
+  if (mood === 'drink') { t.neck = [34, 10, 22]; t.earN = 26; t.earF = 8; t.eye = 'shut'; t.tail = 6; t.swish = [8, 0.8]; t.tremor = [0, 0]; }
   return t;
 }
 

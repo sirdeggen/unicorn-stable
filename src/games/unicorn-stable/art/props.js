@@ -46,10 +46,18 @@ export function patch(str, { stitch = true, seed = 1 } = {}) {
 }
 export const patchSlot = () => svg('0 0 100 100', `<rect x="4" y="4" width="92" height="92" rx="6" fill="rgba(255,248,234,.07)" stroke="#FFF1DA" stroke-width="3" stroke-dasharray="9 8" opacity=".7"/>`, 'slot');
 
-/** A felt pail with cup marks; cap cups tall. */
+/**
+ * A felt bucket with a wire handle, a stitched rim band and cup marks; its height grows with the cups it holds.
+ * The viewBox is 100 wide and hh + 34 tall; the body runs from y 26 to 26 + hh (the water level uses the same numbers).
+ */
 export function pail(cap, { color = C.teal } = {}) {
-  const hh = 40 + cap * 26; const marks = Array.from({ length: cap }, (_, i) => { const y = 20 + hh - (i + 1) * ((hh - 24) / cap); return `<path d="M${14 + (i % 2) * 4} ${f1(y)}H${i % 5 === 4 ? 40 : 30}" stroke="${THREAD}" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>`; }).join('');
-  return { hh, svg: svg(`0 0 100 ${hh + 40}`, `<path d="M20 22Q50 -6 80 22" stroke="#3A1E3C" stroke-width="5" fill="none" stroke-linecap="round"/>${felt([[14, 20], [86, 20], [78, 20 + hh], [22, 20 + hh]], color.base, { sharp: true, deep: color.deep, seed: 40 + cap, stitch: THREAD, gap: 12, len: 5, shadow: true })}<rect x="16" y="20" width="68" height="8" fill="${color.deep}" opacity=".6"/>${marks}${button(50, 20 + hh * 0.55, 9, C.marigold.base)}`, 'pail') };
+  const hh = 46 + cap * 11; const bottom = 26 + hh;
+  const marks = Array.from({ length: cap }, (_, i) => { const y = bottom - 10 - (i + 1) * ((hh - 22) / cap); const x0 = 22 - (y - 26) * 0.1; return `<path d="M${f1(x0)} ${f1(y)}H${i % 5 === 4 ? 44 : 34}" stroke="${THREAD}" stroke-width="3" stroke-linecap="round" opacity=".95"/>`; }).join('');
+  const body = felt([[8, 26], [92, 26], [82, bottom], [18, bottom]], color.base, { sharp: true, deep: color.deep, seed: 40 + cap, stitch: THREAD, gap: 12, len: 5, shadow: true });
+  const band = felt([[6, 22], [94, 22], [93, 36], [7, 36]], color.deep, { sharp: true, deep: darker(color.deep, 0.3), seed: 70 + cap, stitch: lighter(color.base, 0.6), gap: 10, len: 4, fuzz: 0.5 });
+  const foot = felt([[17, bottom - 8], [83, bottom - 8], [82, bottom + 1], [18, bottom + 1]], color.deep, { sharp: true, seed: 90 + cap, puff: false, fuzz: 0.3 });
+  const handle = `<path d="M10 30Q50 -14 90 30" stroke="#3A1E3C" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M10 30Q50 -14 90 30" stroke="#8A7A9A" stroke-width="1.8" fill="none" stroke-dasharray="1 7" stroke-linecap="round" opacity=".8"/><circle cx="10" cy="30" r="4.4" fill="#F2B31F" stroke="#B07C08" stroke-width="1.4"/><circle cx="90" cy="30" r="4.4" fill="#F2B31F" stroke="#B07C08" stroke-width="1.4"/>`;
+  return { hh, H: hh + 34, svg: svg(`0 0 100 ${hh + 34}`, `${body}${foot}${marks}${band}${handle}`, 'pail') };
 }
 export const apple = (n, { leaf = true } = {}) => svg('0 0 100 100', `${felt(circlePts(50, 58, 34, 32, 11, 3), '#E04A5A', { deep: '#8A1F34', seed: 50 + n, stitch: null, shadow: true })}<path d="M50 28Q50 16 60 10" stroke="#5A3A2A" stroke-width="5" fill="none" stroke-linecap="round"/>${leaf ? felt([[56, 20], [76, 10], [72, 28]], '#6FC3A8', { sharp: true, deep: C.meadow.deep, seed: 60 + n, fuzz: 0.4 }) : ''}<ellipse cx="38" cy="46" rx="8" ry="5" fill="#fff" opacity=".3" transform="rotate(-30 38 46)"/><text x="50" y="76" text-anchor="middle" font-family="Sniglet,sans-serif" font-weight="800" font-size="24" fill="#FFF1DA" stroke="#8A1F34" stroke-width="2" paint-order="stroke">${n}</text>`, 'apple');
 export const leafMarker = (kind) => svg('0 0 40 40', felt([[6, 34], [10, 8], [34, 6], [30, 30]], kind === 'maybe' ? '#6FC3A8' : '#9A9A9A', { deep: kind === 'maybe' ? C.meadow.deep : '#5A5A5A', seed: 71, fuzz: 0.3 }), 'leafm');
