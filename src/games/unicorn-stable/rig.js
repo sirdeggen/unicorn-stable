@@ -1,7 +1,7 @@
 // DOM rigs: a unicorn built from posable parts, and a person (DESIGN.md 6.5, 6.9).
 import { approach } from '../../kit/motion.js';
 import { BOX, PART_ORDER, UNICORNS, plumSpec, unicornParts } from './art/unicorn.js';
-import { PERSON_BOX, personSvg } from './art/people.js';
+import { PERSON_BOX, personParts } from './art/people.js';
 import { reducedMotion } from './ticker.js';
 
 const PIVOT_PART = (p) => `${((p.pivot[0] / BOX.w) * 100).toFixed(2)}% ${((p.pivot[1] / BOX.h) * 100).toFixed(2)}%`;
@@ -46,7 +46,7 @@ export function createUnicornRig(spec, { facts = [], mood = null } = {}) {
     const p = parts[name]; if (!p) continue;
     const sv = document.createElement('div'); sv.className = `up up-${name}`;
     sv.style.transformOrigin = PIVOT_PART(p);
-    sv.innerHTML = `<svg viewBox="0 0 ${BOX.w} ${BOX.h}" aria-hidden="true"><g filter="url(#felt)">${p.svg}</g></svg>`;
+    sv.innerHTML = `<svg viewBox="0 0 ${BOX.w} ${BOX.h}" aria-hidden="true">${['zzz', 'drops'].includes(name) ? p.svg : `<g filter="url(#felt)">${p.svg}</g>`}</svg>`;
     nodes[name] = sv;
     if (!['earFar', 'earNear', 'tongue', 'horn'].includes(name)) el.appendChild(sv);
   }
@@ -121,7 +121,7 @@ export function createUnicornRig(spec, { facts = [], mood = null } = {}) {
 /** A person: one svg per pose, swapped on setPose. Breath and a swaying ponytail come from CSS. */
 export function createPersonRig(who, pose = 'idle') {
   const el = document.createElement('div'); el.className = `person person-${who}`;
-  const render = (p) => { el.innerHTML = `<div class="pb"><svg viewBox="0 0 ${PERSON_BOX.w} ${PERSON_BOX.h}" aria-hidden="true"><g filter="url(#felt)">${personSvg(who, p)}</g></svg></div>`; el.dataset.pose = p; };
+  const render = (p) => { const { body, tail } = personParts(who, p); el.innerHTML = `<div class="pb"><svg viewBox="0 0 ${PERSON_BOX.w} ${PERSON_BOX.h}" aria-hidden="true">${tail}<g filter="url(#felt)">${body}</g></svg></div>`; el.dataset.pose = p; };
   render(pose);
   return { el, who, get pose() { return el.dataset.pose; }, setPose(p) { if (p !== el.dataset.pose) render(p); } };
 }

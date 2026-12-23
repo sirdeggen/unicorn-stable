@@ -41,7 +41,7 @@ function mitten(x, y, ang, r, skin) {
 }
 
 /** The whole person as one SVG string (the ponytail is a separate group, class "tail", so it can sway). */
-export function personSvg(who, poseName = 'idle') {
+function build(who, poseName = 'idle') {
   const s = PEOPLE[who] || PEOPLE.audrey; const pose = POSES[poseName] || POSES.idle;
   const adult = s.kind === 'adult'; const sk = C.skin;
   const cx = 120; const drop = pose.drop || 0;
@@ -125,10 +125,13 @@ export function personSvg(who, poseName = 'idle') {
   if (s.style === 'ponytail') {
     const px = hx0 + headR - 2; const py = hy0 - 16;
     tail = `<g class="tail" style="transform-origin:${px}px ${py}px">${[[16, 118, 24, 12], [30, 104, 18, -8], [2, 100, 16, 8]].map(([a, l, w, c], i) => satinLock(px, py, a, l, w, 'M', c)).join('')}${knot(px - 2, py + 2, 10, s.tie)}</g>`;
-    out = out.replace(/(<g transform="rotate\(-?[\d.]+ [\d.]+ [\d.]+\)">)/, `${tail}$1`);
   }
-  return out;
+  return { out, tail };
 }
+/** The person as one string (the ponytail first, so it hangs behind her). */
+export function personSvg(who, poseName = 'idle') { const { out, tail } = build(who, poseName); return tail + out; }
+/** The body and the swaying ponytail apart, so the ponytail can move without the body's filter running again. */
+export function personParts(who, poseName = 'idle') { const { out, tail } = build(who, poseName); return { body: out, tail }; }
 
 function satinLock(x, y, ang, len, w, thread, curve) {
   const a = ((ang + 18) * Math.PI) / 180; const dx = Math.sin(a); const dy = Math.cos(a); const nx = dy; const ny = -dx;

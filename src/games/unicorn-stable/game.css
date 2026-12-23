@@ -29,7 +29,7 @@
 .actor .shadow { position: absolute; left: 14%; width: 68%; top: 88%; height: 8%; background: radial-gradient(ellipse at center, rgba(42, 15, 46, .45), transparent 70%); }
 .pa .shadow { left: 18%; width: 64%; top: calc(var(--feet, .82) * 100% - 3%); height: 6%; }
 .peek .shadow { display: none; }
-.pb { height: 100%; transform-origin: 50% 90%; animation: breathe 4.5s ease-in-out infinite; }
+.pb { height: 100%; will-change: transform; transform-origin: 50% 90%; animation: breathe 4.5s ease-in-out infinite; }
 .person .tail { animation: sway 3.2s ease-in-out infinite; }
 .up-zzz .z { animation: zrise 4s ease-in-out infinite; }
 .up-zzz .z2 { animation-delay: 1.3s; } .up-zzz .z3 { animation-delay: 2.6s; }
@@ -447,7 +447,8 @@
 .swatch.on { outline: 5px solid #FFD966; outline-offset: 2px; } .swatch.shp { background: #FFF1DA; padding: 10px; } .swatch svg { width: 100%; height: 100%; display: block; }
 .patchbench .b-keep { position: absolute; z-index: 3; right: calc(var(--pad) + env(safe-area-inset-right)); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
 .stage.port .patchbench .pcolors, .stage.narrow .patchbench .pcolors { bottom: calc(var(--pad) + 84px + 20px + env(safe-area-inset-bottom)); }
-.stage.port .patchbench .pbacks, .stage.narrow .patchbench .pbacks { display: none; }
+.stage.port .patchbench .pbacks { bottom: calc(var(--pad) + 84px + 20px + 64px + 10px + env(safe-area-inset-bottom)); }
+.stage.narrow .patchbench .pbacks { display: none; }
 
 /* ---- narrow phones (under 560 px): the same boards, tighter */
 .pattern.bunting .grp { display: contents; }

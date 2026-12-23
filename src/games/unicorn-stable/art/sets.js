@@ -75,17 +75,17 @@ function puddles(W, H, o) {
 }
 
 function day1int(o, tone = 1) {
-  const { W, H, land } = o; const floor = 0.74 * H; const cx = W / 2;
+  const { W, H, land } = o; const floor = 0.74 * H; const cx = W / 2; const night = tone === 5;
   const wid = uid('wall');
-  let far = `<defs>${grad(wid, [[0, '#4A1C4A'], [1, '#7A2250']])}</defs><rect width="${W}" height="${H}" fill="url(#${wid})"/>`;
-  far += planks(0, 0, W, floor + 20, ['#6B2250', '#5E1D48', '#74295A', '#5E1D48'], { seed: 12, count: Math.round(W / 78) });
+  let far = `<defs>${grad(wid, night ? [[0, '#1D1432'], [1, '#3A2559']] : [[0, '#4A1C4A'], [1, '#7A2250']])}</defs><rect width="${W}" height="${H}" fill="url(#${wid})"/>`;
+  far += planks(0, 0, W, floor + 20, night ? ['#34265A', '#2C2050', '#3C2E64', '#2C2050'] : ['#6B2250', '#5E1D48', '#74295A', '#5E1D48'], { seed: 12, count: Math.round(W / 78) });
   // roof beams
   far += `<rect x="0" y="${H * 0.04}" width="${W}" height="${H * 0.045}" fill="#3C1840"/><rect x="${W * 0.14}" y="0" width="${W * 0.04}" height="${floor}" fill="#3C1840" opacity=".85"/><rect x="${W * 0.82}" y="0" width="${W * 0.04}" height="${floor}" fill="#3C1840" opacity=".85"/>` + running(`M0 ${H * 0.062}H${W}`, '#7A4A86', 2.4, [10, 8], 0.8);
   // window with rain
   const wx = land ? W * 0.07 : W * 0.06; const wy = H * 0.16; const ww = land ? 220 : 190; const wh = land ? 280 : 250;
   far += glow(wx + ww / 2, wy + wh / 2, 360, '#7FA7D0', 0.25) + `<rect x="${wx - 16}" y="${wy - 16}" width="${ww + 32}" height="${wh + 32}" rx="14" fill="${C.cream.base}"/><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="8" fill="#2F2447"/><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="8" fill="url(#puff)"/><path d="M${wx + ww / 2} ${wy}V${wy + wh}M${wx} ${wy + wh / 2}H${wx + ww}" stroke="${C.cream.base}" stroke-width="10"/>` + running(`M${wx + 20} ${wy + 20}l30 90M${wx + 90} ${wy + 10}l24 80M${wx + 150} ${wy + 30}l26 100M${wx + 60} ${wy + 160}l28 80`, '#7FD3D8', 3, [14, 10], 0.7);
   // lantern pool of light on the wall
-  far += glow(land ? W * 0.58 : W * 0.55, H * 0.42, W * 0.56, '#FFD38A', 0.5);
+  far += glow(land ? W * 0.58 : W * 0.55, H * 0.42, W * (night ? 0.4 : 0.56), night ? '#FFC76B' : '#FFD38A', night ? 0.42 : 0.5);
   let mid = '';
   // stall partition at the left, hay bales and the shelf at the right
   const px = land ? W * 0.22 : W * 0.04; const pw = land ? W * 0.18 : W * 0.16;
@@ -101,7 +101,13 @@ function day1int(o, tone = 1) {
   // hanging lantern
   const lx = cx + (land ? 40 : 0); const ly = H * 0.2;
   mid += `<path d="M${lx} ${H * 0.04}V${ly - 30}" stroke="#2A0F2E" stroke-width="5"/>` + glow(lx, ly + 40, 420, '#FFD38A', 0.65) + lite(felt([[lx - 30, ly], [lx + 30, ly], [lx + 34, ly + 90], [lx - 34, ly + 90]], '#FFE4A0', { sharp: true, deep: C.marigold.deep, seed: 26 })) + `<ellipse cx="${lx}" cy="${ly + 46}" rx="14" ry="24" fill="#FFF8E0"/><rect x="${lx - 40}" y="${ly - 14}" width="80" height="16" rx="7" fill="#5A2F3C"/><rect x="${lx - 38}" y="${ly + 86}" width="76" height="16" rx="7" fill="#5A2F3C"/>`;
-  const near = `<g>${band(W, H, floor, 8, 2, 0.4, '#C9A04F', { cell: 90, seam: '#F6E3A6', filter: true })}</g>` + `<rect x="0" y="${floor + 6}" width="${W}" height="${H}" fill="#C9A04F" opacity=".0"/>` + tufts(0, floor + 40, W, 80, '#E8C873', { h: 30, seed: 31, lean: 0 }) + tufts(0, floor + 120, W, 70, '#F6E3A6', { h: 40, seed: 32, lean: 0.1 });
+  if (night) {
+    const fx = land ? W * 0.34 : W * 0.3; const fy = H * 0.34;
+    mid += lite(`<rect x="${fx}" y="${fy}" width="${W * 0.025}" height="${floor - fy}" fill="#8A5A3A"/><rect x="${fx + W * 0.2}" y="${fy}" width="${W * 0.025}" height="${floor - fy}" fill="#8A5A3A"/><rect x="${fx - 10}" y="${fy - 8}" width="${W * 0.245 + 20}" height="${H * 0.03}" fill="#A5704A"/><rect x="${fx - 10}" y="${fy + H * 0.26}" width="${W * 0.245 + 20}" height="${H * 0.03}" fill="#A5704A"/>`);
+    mid += lite(felt([[fx + W * 0.04, fy + H * 0.03], [fx + W * 0.19, fy + H * 0.03], [fx + W * 0.2, fy + H * 0.12], [fx + W * 0.16, fy + H * 0.25], [fx + W * 0.1, fy + H * 0.2], [fx + W * 0.05, fy + H * 0.25]], '#B8603C', { deep: '#6A2E1C', seed: 90, stitch: '#F6E3A6', gap: 12, len: 5 })) + `<path d="M${fx + W * 0.09} ${fy + H * 0.12}l22 18M${fx + W * 0.14} ${fy + H * 0.08}l-16 26" stroke="#3A1E3C" stroke-width="5" stroke-linecap="round"/>`;
+    mid += plaque(W * (land ? 0.1 : 0.06), floor - H * 0.1, 150, 48, '#FFF1DA', 'MAPLE', '#3A1E3C', 22) + plaque(W * (land ? 0.78 : 0.74), floor - H * 0.12, 170, 48, '#FFF1DA', 'THIMBLE', '#3A1E3C', 22);
+  }
+  const near = `<g>${band(W, H, floor, 8, 2, 0.4, night ? '#8A7A4A' : '#C9A04F', { cell: 90, seam: night ? '#D8C78A' : '#F6E3A6', filter: true })}</g>` + `<rect x="0" y="${floor + 6}" width="${W}" height="${H}" fill="#C9A04F" opacity=".0"/>` + tufts(0, floor + 40, W, 80, '#E8C873', { h: 30, seed: 31, lean: 0 }) + tufts(0, floor + 120, W, 70, '#F6E3A6', { h: 40, seed: 32, lean: 0.1 });
   const fore = tufts(0, H * 1.0, W, land ? 50 : 34, '#F6E3A6', { h: 70, seed: 33, lean: 0.2 }) + lite(felt([[-60, H * 0.93], [W * 0.14, H * 0.9], [W * 0.2, H + 40], [-60, H + 40]], '#E8C873', { sharp: false, deep: '#9A7A2A', seed: 34, stitch: '#B8923F', gap: 14, len: 6 }));
   return { far, mid, near, fore };
 }

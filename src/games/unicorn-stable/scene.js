@@ -9,7 +9,7 @@ const LAYERS = ['far', 'mid', 'near', 'fore'];
 const PARALLAX = { far: 0.25, mid: 0.6, near: 1, fore: 1.3 };
 /** Light and weather of each view and tone: where the key light is, how strong, and what falls. */
 export const LOOKS = {
-  'barn-ext': { 1: { weather: 'rain', light: [0.64, 0.5, '#FFD38A', 0.4], day: 1 }, 2: { weather: 'mist', light: [0.1, 0.6, '#FFE2B8', 0.4], day: 2 }, 3: { weather: 'butterflies', light: [0.85, 0.1, '#FFF3C4', 0.3], day: 3 }, 4: { weather: 'dust', light: [0.9, 0.4, '#FFC27A', 0.4], day: 4 }, 5: { weather: null, light: [0.64, 0.5, '#FFC76B', 0.35], day: 5 } },
+  'barn-ext': { 1: { weather: 'rain', light: [0.64, 0.5, '#FFD38A', 0.4], day: 1 }, 2: { weather: 'mist', light: [0.1, 0.6, '#FFE2B8', 0.4], day: 2 }, 3: { weather: 'butterflies', light: [0.85, 0.1, '#FFF3C4', 0.3], day: 3 }, 4: { weather: 'dust', light: [0.9, 0.4, '#FFC27A', 0.4], day: 4 }, 5: { weather: 'rain', light: [0.64, 0.5, '#FFC76B', 0.35], day: 5 } },
   'barn-int': { 1: { weather: 'dust', light: [0.5, 0.3, '#FFD38A', 0.4], day: 1 }, 5: { weather: 'rain', light: [0.5, 0.3, '#FFC76B', 0.3], day: 5 } },
 };
 const look = (view, tone) => (LOOKS[view] && (LOOKS[view][tone] || LOOKS[view][1])) || { weather: null, light: [0.5, 0.3, '#FFD38A', 0.3], day: tone };
