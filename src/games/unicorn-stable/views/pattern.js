@@ -66,7 +66,7 @@ export function createPatternView(host) {
     async demo(loc) { await app.demoHand(loc); host.act(loc.action); },
     work: (state) => (p.useAll ? [...state.found] : undefined),
     progress: (state) => ({ placed: state.rows.join('').replace(/\./g, '').length, total: p.lines.reduce((n, l) => n + l.slots.length, 0) }),
-    async celebrate(state) { const flags = [...el.querySelectorAll('.placed')]; flags.forEach((f, i) => { f.style.animationDelay = `${i * 60}ms`; f.classList.add('wave'); }); for (const a of host.scene.actors()) if (a.kind === 'u') a.rig.setMood('glad'); app.felt.play('sew', { i: 8 }); await wait(Math.min(1400, 400 + flags.length * 60)); if (p.useAll) host.say([['narrator', T.glad]]); void state; },
+    async celebrate(state) { const flags = [...el.querySelectorAll('.placed')]; flags.forEach((f, i) => { f.style.animationDelay = `${i * 60}ms`; f.classList.add('wave'); }); for (const a of host.scene.actors()) if (a.kind === 'u') a.rig.setMood('glad'); app.felt.play('sew', { i: 8 }); await wait(Math.min(1400, 400 + flags.length * 60)); if (!braid) { ropes.classList.add('rehung'); await wait(1300); } if (p.useAll) host.say([['narrator', T.glad]]); void state; },
     layout() {}, destroy() { picker.destroy(); },
   };
 }

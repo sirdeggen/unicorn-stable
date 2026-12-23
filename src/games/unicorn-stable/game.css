@@ -42,7 +42,7 @@
 .grain { position: absolute; inset: 0; pointer-events: none; background-image: var(--grain); background-size: 256px; mix-blend-mode: soft-light; opacity: .8; }
 .flash { position: absolute; inset: 0; background: #FFF6D0; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .flash.on { opacity: .5; transition: none; }
-@media (prefers-reduced-motion: reduce) { .pb, .person .tail, .up-zzz .z { animation: none; } .layer { transition-duration: 0ms !important; } }
+@media (prefers-reduced-motion: reduce) { .pb, .person .tail, .up-zzz .z, .final .seam::before, .final .seam::after, .choice .ccard { animation: none; } .choice .ccard { transform: none !important; } .layer { transition-duration: 0ms !important; } }
 
 /* ---- felt buttons: a stadium or a disc of felt with a stitched ring, a soft shadow and a grain of wool */
 .tone-m { --fill: #F2B31F; --deep: #B07C08; --thread: #FFF1DA; --text: #3A1E3C; }
@@ -198,6 +198,9 @@
 .stage.narrow .pattern .ropes { top: 32%; padding: 0 4px; --sw: 64px; }
 .rope { display: flex; flex-wrap: wrap; justify-content: center; width: 96%; max-width: 1100px; }
 .stage.port .rope { width: calc(var(--sw) * 6 + 4px); }
+.bunting .ropes { transition: transform 1.3s ease-in-out; }
+.bunting .ropes.rehung { transform: translateY(15vh) scale(.94); }
+@media (prefers-reduced-motion: reduce) { .bunting .ropes { transition: none; } }
 .grp { display: flex; }
 .slot { position: relative; width: var(--sw); height: calc(var(--sw) * 1.3); flex: none; }
 .slot .seg { position: absolute; left: 0; right: 0; top: 0; height: 26%; }

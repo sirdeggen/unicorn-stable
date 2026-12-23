@@ -54,7 +54,7 @@ export const PATTERN = [
     id: 'p2-three-colours', chapter: 2, type: 'bunting', d: 3,
     idea: 'A group can have three kinds. A hole in the middle is solved by the group on both sides.',
     lines: [
-      { surface: 'bunting', slots: 'RTMRTMR.MR.M', expect: 'RTMRTMRTMRTM' },
+      { surface: 'bunting', slots: 'RTMR..R.M.TM', expect: 'RTMRTMRTMRTM' },
     ],
     basket: { R: 99, T: 99, M: 99 },
   },
@@ -62,7 +62,7 @@ export const PATTERN = [
     id: 'p3-growing', chapter: 2, type: 'braid', d: 4,
     idea: 'A pattern can grow: each group is one longer than the one before.',
     lines: [
-      { surface: 'braid', slots: 'RTTRRRTTTT.....', expect: 'RTTRRRTTTTRRRRR' },
+      { surface: 'braid', slots: 'RTTRRR.TTT..R..', expect: 'RTTRRRTTTTRRRRR' },
     ],
     basket: { R: 99, T: 99 },
   },
@@ -84,10 +84,10 @@ export const SCALE = [
   {
     id: 's1-level', chapter: 3, type: 'scale-level', d: 3,
     idea: 'Level means both pans weigh the same. Many sacks can make the same weight.',
-    sealed: { left: [7] },            // the portion Biscuit needs, in a sealed sack
-    shelf: [1, 2, 3, 4],
+    sealed: { left: [8] },            // the portion Biscuit needs, in a sealed sack
+    shelf: [1, 2, 3, 5],
     goal: 'level',
-    solutions: [[[], [3, 4]], [[], [1, 2, 4]]], // [extra on left, on right]
+    solutions: [[[], [3, 5]], [[], [1, 2, 5]]], // [extra on left, on right]
   },
   {
     id: 's2-order', chapter: 3, type: 'scale-order', d: 5,

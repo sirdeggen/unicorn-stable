@@ -7,6 +7,12 @@ export async function play({ page, shot, reload, assert, tap, drag }) {
   const until = async (fn, what, ms = 12000) => { const t0 = Date.now(); for (;;) { const v = await fn(); if (v) return v; if (Date.now() - t0 > ms) throw new Error(`timed out: ${what}`); await page.waitForTimeout(120); } };
   const idle = () => until(async () => !(await state()).busy, 'the screen to settle');
   const press = async (name) => { await idle(); const b = await until(async () => (await buttons())[name], `button ${name}`); await tap(b.x, b.y); };
+  // a button that something else sits on top of cannot be pressed: the centre of each main control must hit the control itself
+  const MAIN = /^(next|home|help|undo|startover|voice|sound|continue|begin|newgame|grownups|sewing|quilt|option:.*|job:.*|rest-.*|confirm-.*|card:.*)$/;
+  const covered = async (where) => {
+    const bad = await T((src) => { const re = new RegExp(src); const out = []; for (const e of document.querySelectorAll('.stage [data-btn]')) { if (!re.test(e.dataset.btn) || e.closest('[hidden]')) continue; const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue; const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (t && t !== e && !e.contains(t) && !t.contains(e)) out.push(`${e.dataset.btn} under ${t.className || t.tagName}`); } return out; }, MAIN.source);
+    assert(!bad.length, `${where}: covered ${bad.join('; ')}`);
+  };
   const onScreen = (name) => until(async () => (await state()).screen === name, `screen ${name}`);
 
   await until(async () => (await state()).screen === 'title', 'the title');
@@ -15,14 +21,14 @@ export async function play({ page, shot, reload, assert, tap, drag }) {
   await press('begin');
   // five story cards
   await onScreen('cards');
-  for (let i = 0; i < 5; i++) { await idle(); if (i === 2) await shot('cards'); await press('next'); await page.waitForTimeout(450); }
+  for (let i = 0; i < 5; i++) { await idle(); if (i === 2) await shot('cards'); await covered('cards'); await press('next'); await page.waitForTimeout(450); }
   // the first choice: sit down and wait
-  await onScreen('choice'); await idle(); await shot('choice'); await press('option:wait');
+  await onScreen('choice'); await idle(); await covered('choice'); await shot('choice'); await press('option:wait');
   await until(async () => (await buttons()).next, 'the result lines'); await press('next');
-  await onScreen('jobs'); await idle(); await shot('jobs');
+  await onScreen('jobs'); await idle(); await covered('jobs'); await shot('jobs');
 
   const solveBy = async (id, how) => {
-    await press(`job:${id}`); await onScreen('puzzle'); await idle();
+    await press(`job:${id}`); await onScreen('puzzle'); await idle(); await covered(`puzzle ${id}`);
     for (let guard = 0; guard < 24; guard++) {
       const s = await state(); if (s.puzzle?.solved) break;
       await idle(); const n = await T(() => window.__sparkleTest.next());
@@ -42,7 +48,7 @@ export async function play({ page, shot, reload, assert, tap, drag }) {
   await idle(); await solveBy('c2-tells', 'tap'); await afterSolved();
   let solved = 2;
   // the third job: one step, then reload
-  await idle(); await press('job:c3-two'); await onScreen('puzzle'); await idle();
+  await idle(); await press('job:c3-two'); await onScreen('puzzle'); await idle(); await covered('puzzle c3-two');
   const first = await T(() => window.__sparkleTest.next()); await drag(first.from.x, first.from.y, first.to.x, first.to.y);
   await page.waitForTimeout(500); await idle();
   const before = await state(); assert(before.puzzle.progress.placed >= 1, 'one step was made');

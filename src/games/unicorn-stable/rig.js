@@ -54,7 +54,7 @@ export function createUnicornRig(spec, { facts = [], mood = null } = {}) {
   const headSvg = nodes.neckHead.firstElementChild;
   nodes.neckHead.insertBefore(nodes.earFar, headSvg); nodes.neckHead.append(nodes.tongue, nodes.earNear, nodes.horn);
   const cur = { nr: 0, nx: 0, ny: 0, en: 0, ef: 0, tl: 0, lg: 0, bx: 0, by: 0, sc: 1 };
-  let target = targetFor(facts, mood); let t = 0; let blinkAt = 3000; let shutUntil = 0; let stampAt = 2500; let stampT = 0;
+  let target = targetFor(facts, mood); let t = 0; let blinkAt = 3000; let shutUntil = 0; let stampAt = 2500; let stampT = 0; let flickAt = 4200;
   const flags = { still: reducedMotion() };
   const apply = () => {
     nodes.neckHead.style.transform = `translate(${cur.nx}px,${cur.ny + cur.dy}px) rotate(${cur.nr}deg)`;
@@ -94,8 +94,12 @@ export function createUnicornRig(spec, { facts = [], mood = null } = {}) {
       const bounce = still ? 0 : target.bounce[0] * Math.abs(Math.sin((t / 1000) * Math.PI * target.bounce[1])) * -1;
       const trem = still ? 0 : target.tremor[0] * Math.sin((t / 1000) * Math.PI * 2 * target.tremor[1]);
       const jerk = !still && target.jerk ? Math.sin(t / 130) * 9 * (Math.sin(t / 900) > 0.2 ? 1 : 0.2) : 0;
-      cur.nr = r(cur.nr, target.neck[0], 7); cur.nx = r(cur.nx, target.neck[1], 7); cur.ny = r(cur.ny, target.neck[2], 7);
-      cur.en = r(cur.en, target.earN + jerk, 12); cur.ef = r(cur.ef, target.earF - jerk, 12);
+      // a slow nod of the head, and an ear that flicks every six to nine seconds
+      const nod = still ? 0 : 1.4 * Math.sin((t / 1000) * Math.PI * 2 * 0.17);
+      const flick = !still && t > flickAt && t < flickAt + 280 ? 20 * Math.sin(((t - flickAt) / 280) * Math.PI) : 0;
+      if (t >= flickAt + 280) flickAt = t + 6000 + Math.random() * 3000;
+      cur.nr = r(cur.nr, target.neck[0] + nod, 7); cur.nx = r(cur.nx, target.neck[1], 7); cur.ny = r(cur.ny, target.neck[2], 7);
+      cur.en = r(cur.en, target.earN + jerk + flick, 12); cur.ef = r(cur.ef, target.earF - jerk, 12);
       const swish = still ? 0 : target.swish[0] * Math.sin((t / 1000) * Math.PI * 2 * (target.swish[1] || 0)) + target.lash * Math.sin((t / 1000) * Math.PI * 2 * 1.8);
       const sway = still ? 0 : 3 * Math.sin((t / 1000) * Math.PI * 2 * 0.3);
       cur.tl = r(cur.tl, target.tail + swish + sway, 5);

@@ -7,14 +7,14 @@ const [s1, s2, s3] = SCALE;
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 const run = (m, p, st) => { for (let n = 0; n < 80; n++) { const s = m.next(p, st); if (!s) return st; const a = s.kind === 'give' ? { give: s.sack, to: s.to } : s.kind === 'compare' ? m.compareAction(st, s.a, s.b) : s; if (!a) throw new Error('compare with nothing to do'); st = m.apply(p, st, a).state; } throw new Error('no end'); };
 
-test('s1: exactly two ways to level seven, and tilt follows the difference', () => {
+test('s1: exactly two ways to level eight, and tilt follows the difference', () => {
   const sols = [];
-  for (let m = 0; m < 81; m++) { let x = m; const l = []; const r = []; for (let i = 0; i < 4; i++) { const t = x % 3; x = Math.floor(x / 3); if (t === 1) l.push(s1.shelf[i]); if (t === 2) r.push(s1.shelf[i]); } if (7 + sum(l) === sum(r) && r.length) sols.push([l, r]); }
+  for (let m = 0; m < 81; m++) { let x = m; const l = []; const r = []; for (let i = 0; i < 4; i++) { const t = x % 3; x = Math.floor(x / 3); if (t === 1) l.push(s1.shelf[i]); if (t === 2) r.push(s1.shelf[i]); } if (8 + sum(l) === sum(r) && r.length) sols.push([l, r]); }
   assert.equal(sols.length, 2);
   assert.equal(tilt(0), 0); assert.equal(tilt(100), 14); assert.equal(tilt(-100), -14); assert.ok(tilt(2) < tilt(3));
   let st = level.start(s1);
   st = level.apply(s1, st, { sack: 2, to: 'right' }).state;
-  assert.deepEqual(weights(s1, st), { left: 7, right: 3 });
+  assert.deepEqual(weights(s1, st), { left: 8, right: 3 });
   assert.ok(!level.isSolved(s1, st));
   assert.ok(level.isSolved(s1, run(level, s1, level.start(s1))));
   assert.ok(level.isSolved(s1, run(level, s1, st)));
