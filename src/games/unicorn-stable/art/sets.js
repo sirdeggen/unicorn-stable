@@ -106,7 +106,100 @@ function day1int(o, tone = 1) {
   return { far, mid, near, fore };
 }
 
-const BUILDERS = { 'barn-ext': day1ext, 'barn-int': day1int };
+// ---------------------------------------------------------------- DAY 2: the misty paddock at dawn
+function paddock(o) {
+  const { W, H, land } = o;
+  let far = `<defs>${grad('skyp', [[0, '#C9B5E8'], [0.45, '#F4D3E0'], [0.64, '#FFE9C9'], [1, '#FFE9C9']])}</defs><rect width="${W}" height="${H}" fill="url(#skyp)"/>` + glow(W * 0.12, H * 0.6, 520, '#FFE2B8', 0.8);
+  far += cloudStrip(W * 0.05, H * 0.16, W * 0.5, 50, '#F6DCE8', 0.8, 5) + cloudStrip(W * 0.5, H * 0.26, W * 0.6, 44, '#EBD3EE', 0.7, 6);
+  far += band(W, H, H * 0.5, 30, 1.2, 0.2, '#B79AE3', { cell: 76, seam: '#E4D6F6' }) + band(W, H, H * 0.58, 24, 1.7, 1.4, '#7FB7B7', { cell: 76, seam: '#D9F2E6' });
+  far += `<g>${[0.78, 0.84, 0.93, 0.07].map((t, i) => pine(W * t, H * 0.62, 44, 100 + (i % 2) * 22, '#6A8AB0', i)).join('')}</g>`;
+  far += band(W, H, H * 0.65, 18, 2.1, 0.3, '#8FCDB0', { cell: 80, seam: '#E4F7E0' });
+  // the barn at the left with its half door open
+  const bw = land ? W * 0.3 : W * 0.5; const bx = land ? W * 0.02 : W * -0.06; const top = H * (land ? 0.44 : 0.5); const gr = H * 0.7;
+  let mid = lite(`<rect x="${bx}" y="${top}" width="${bw}" height="${gr - top}" fill="#8A2B55"/>` + planks(bx, top, bw, gr - top, ['#8A2B55', '#7A2250', '#93305C'], { seed: 6 }) + felt([[bx - 24, top + 8], [bx + bw / 2, top - bw * 0.3], [bx + bw + 24, top + 8], [bx + bw + 24, top + 34], [bx - 24, top + 34]], '#5A2656', { deep: '#2A0F2E', seed: 8, fuzz: 0.6 }));
+  const dw = bw * 0.34; const dx = bx + bw * 0.33;
+  mid += lite(`<path d="M${dx} ${gr}V${top + 90}Q${dx + dw / 2} ${top + 30} ${dx + dw} ${top + 90}V${gr}Z" fill="#3A1A40"/>` + glow(dx + dw / 2, gr - 70, dw, '#FFD38A', 0.5) + felt([[dx, top + 130], [dx + dw, top + 130], [dx + dw, gr], [dx, gr]], '#2B8A95', { sharp: true, deep: C.teal.deep, seed: 9, stitch: THREAD, gap: 14, len: 6 }));
+  // white felt rails and posts across the paddock
+  const fy = H * 0.7; let fence = '';
+  for (let x = -20; x < W + 80; x += land ? 150 : 140) fence += felt([[x, fy - 90], [x + 28, fy - 90], [x + 28, fy + 16], [x, fy + 16]], '#FFF8EA', { sharp: true, deep: '#CFC0A0', seed: 70 + x, stitch: null });
+  fence += [fy - 70, fy - 30].map((yy, i) => felt([[-30, yy], [W + 30, yy], [W + 30, yy + 18], [-30, yy + 18]], '#FFF8EA', { sharp: true, deep: '#CFC0A0', seed: 90 + i, stitch: '#D83C78', gap: 18, len: 5, puff: true })).join('');
+  mid += lite(fence);
+  const near = band(W, H, H * 0.76, 12, 2.2, 0.8, '#6FB3A4', { cell: 84, seam: '#D9F2E6' }) + daisies(W, H) + `<g>${Array.from({ length: 26 }, (_, i) => sequin(W * ((i * 0.137 + 0.05) % 1), H * (0.8 + ((i * 0.071) % 0.18)), 4, '#EFFFF8')).join('')}</g>`;
+  const fore = tufts(0, H * 0.99, W, land ? 64 : 46, '#F6E3A6', { h: 56, seed: 19 }) + tufts(0, H * 1.0, W, 30, '#8FCDB0', { h: 74, seed: 20, lean: -0.2 });
+  return { far, mid, near, fore, geo: { fy, bx, bw, top, gr } };
+}
+
+// ---------------------------------------------------------------- DAY 3: the feed shed at noon
+function shed(o) {
+  const { W, H, land } = o; const floor = 0.76 * H;
+  let far = `<rect width="${W}" height="${H}" fill="#F2DFB4"/>` + planks(0, 0, W, floor + 10, ['#EAD3A0', '#E3CA94', '#F0DDB0', '#E3CA94'], { seed: 31, count: Math.round(W / 80), stitch: '#B8923F' });
+  far += `<rect x="0" y="${H * 0.05}" width="${W}" height="${H * 0.04}" fill="#B88A56"/><rect x="${W * 0.5}" y="0" width="${W * 0.035}" height="${floor}" fill="#B88A56" opacity=".7"/>`;
+  const wx = W * 0.06; const wy = H * 0.12; const ww = land ? 260 : 230; const wh = land ? 300 : 270;
+  const sid = uid('sun');
+  far += `<defs>${grad(sid, [[0, '#FFF3C4', 0.9], [1, '#FFF3C4', 0]], 1, 1)}</defs><polygon points="${wx + 20},${wy + 20} ${wx + 120},${wy + 20} ${wx + W * 0.52},${floor + 40} ${wx + W * 0.3},${floor + 40}" fill="url(#${sid})" opacity=".5"/><polygon points="${wx + 150},${wy + 40} ${wx + 230},${wy + 30} ${wx + W * 0.7},${floor + 40} ${wx + W * 0.5},${floor + 40}" fill="url(#${sid})" opacity=".35"/>`;
+  far += `<rect x="${wx - 16}" y="${wy - 16}" width="${ww + 32}" height="${wh + 32}" rx="14" fill="${C.cream.base}"/><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="8" fill="#BFE9F2"/><circle cx="${wx + ww * 0.7}" cy="${wy + wh * 0.3}" r="40" fill="#FFF3A0"/><path d="M${wx + ww / 2} ${wy}V${wy + wh}M${wx} ${wy + wh / 2}H${wx + ww}" stroke="${C.cream.base}" stroke-width="10"/>`;
+  let mid = '';
+  const bin = (x, y, w, hh, fill, label, seed) => lite(felt([[x, y], [x + w, y], [x + w - 8, y + hh], [x + 8, y + hh]], fill, { sharp: true, deep: darker(fill, 0.3), seed, stitch: THREAD, gap: 14, len: 6 })) + `<rect x="${x - 10}" y="${y - 14}" width="${w + 20}" height="22" rx="8" fill="${darker(fill, 0.2)}"/>` + plaque(x + w * 0.2, y + hh * 0.38, w * 0.6, 52, C.cream.base, label, '#3A1E3C', 24);
+  const by = floor - 20; const bw = land ? 230 : 190;
+  mid += bin(W * (land ? 0.34 : 0.28), by - 230, bw, 230, '#B98A56', 'OATS', 33) + bin(W * (land ? 0.34 : 0.28) + bw + 60, by - 230, bw, 230, '#C9A04F', 'HAY', 34);
+  mid += lite([0, 1, 2].map((i) => felt([[W * 0.8 + i * 30, floor - 40 - i * 80], [W * 0.8 + i * 30 + 190, floor - 40 - i * 80], [W * 0.8 + i * 30 + 180, floor - 120 - i * 80], [W * 0.8 + i * 30 + 12, floor - 124 - i * 80]], ['#D8B878', '#E3C890', '#CFA868'][i], { deep: '#8A6A3A', seed: 40 + i, stitch: '#8A6A3A', gap: 16, len: 5 })).join(''));
+  // a sleeping felt cat on the sacks
+  mid += lite(felt(circlePts(W * 0.9, floor - 262, 54, 36, 9, 2), '#F6B880', { deep: '#B87A40', seed: 42, stitch: null }) + felt(circlePts(W * 0.9 - 46, floor - 270, 22, 20, 7, 1), '#F6B880', { deep: '#B87A40', seed: 43 }) + `<path d="M${W * 0.9 - 56} ${floor - 272}q8 6 16 0" stroke="#3A1E3C" stroke-width="3" fill="none" stroke-linecap="round"/>` + running(`M${W * 0.9 + 40} ${floor - 262}q40 6 30 -30`, '#F6B880', 12, [30, 0.1]));
+  // carrots hung to dry
+  mid += `<path d="M${W * 0.2} ${H * 0.2}H${W * 0.34}" stroke="#7A5A3A" stroke-width="6"/>` + [0, 1, 2, 3].map((i) => felt([[W * 0.21 + i * 34 - 8, H * 0.2], [W * 0.21 + i * 34 + 8, H * 0.2], [W * 0.21 + i * 34, H * 0.2 + 90]], '#F2802F', { sharp: true, deep: '#A85014', seed: 50 + i, fuzz: 0.4 })).join('');
+  const near = `<rect x="0" y="${floor}" width="${W}" height="${H - floor}" fill="#C9A04F"/>` + band(W, H, floor, 6, 2, 0.4, '#C9A04F', { cell: 90, seam: '#F6E3A6' }) + planks(0, floor + 4, W, H, ['#C9A04F', '#BE9544'], { seed: 36, count: 0 + Math.round(W / 140) }).replace(/<rect/g, '<rect opacity=".0"') + tufts(0, floor + 50, W, 40, '#E8C873', { h: 30, seed: 35, lean: 0 });
+  const fore = tufts(0, H * 1.0, W, 40, '#F6E3A6', { h: 70, seed: 37, lean: 0.2 });
+  return { far, mid, near, fore };
+}
+
+// ---------------------------------------------------------------- DAY 4: the tack room in amber light
+function tack(o) {
+  const { W, H, land } = o; const floor = 0.76 * H;
+  const wid = uid('tw');
+  let far = `<defs>${grad(wid, [[0, '#6A2A58'], [1, '#4A1C48']])}</defs><rect width="${W}" height="${H}" fill="url(#${wid})"/>` + planks(0, 0, W, floor + 10, ['#6E2B5E', '#62244F', '#74315F'], { seed: 51, count: Math.round(W / 90) });
+  // the amber window with a clearing sky and a felt rainbow
+  const wx = land ? W * 0.62 : W * 0.5; const wy = H * 0.1; const ww = land ? W * 0.3 : W * 0.44; const wh = land ? H * 0.42 : H * 0.28; const cid = uid('c');
+  far += `<defs><clipPath id="${cid}"><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="10"/></clipPath>${grad(cid + 's', [[0, '#F7B26B'], [0.6, '#F29A7A'], [1, '#C45A6B']])}</defs><rect x="${wx - 18}" y="${wy - 18}" width="${ww + 36}" height="${wh + 36}" rx="16" fill="${C.cream.base}"/><g clip-path="url(#${cid})"><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="url(#${cid}s)"/>${[['#D83C78', 0], ['#F2B31F', 14], ['#6FC3A8', 28], ['#1F9AA6', 42], ['#B79AE3', 56]].map(([c, r]) => `<path d="M${wx + ww * 0.1 + r} ${wy + wh}A${ww * 0.4 - r} ${ww * 0.4 - r} 0 0 1 ${wx + ww * 0.9 - r} ${wy + wh}" fill="none" stroke="${c}" stroke-width="16" opacity=".85"/>`).join('')}${cloudStrip(wx, wy + wh * 0.82, ww, 36, '#FFD9A8', 0.9, 3)}</g><path d="M${wx + ww / 2} ${wy}V${wy + wh}M${wx} ${wy + wh / 2}H${wx + ww}" stroke="${C.cream.base}" stroke-width="10"/>` + glow(wx + ww / 2, wy + wh, ww * 1.4, '#FFC27A', 0.55);
+  far += `<polygon points="${wx + 10},${wy + wh} ${wx + ww - 10},${wy + wh} ${wx - W * 0.2},${floor + 30} ${wx - W * 0.45},${floor + 30}" fill="#FFC27A" opacity=".16"/>`;
+  let mid = '';
+  // saddles on racks and a shelf of brushes
+  const sad = (x, y, k) => lite(`<rect x="${x - 10}" y="${y - 6}" width="${130}" height="16" rx="7" fill="#3C1840"/>` + felt([[x, y], [x + 110, y], [x + 120, y + 50], [x + 100, y + 80], [x + 10, y + 80], [x - 6, y + 50]], '#B8603C', { deep: '#6A2E1C', seed: 60 + k, stitch: '#F6E3A6', gap: 12, len: 5 }) + felt([[x + 20, y + 20], [x + 90, y + 20], [x + 86, y + 56], [x + 24, y + 56]], '#D8884E', { deep: '#6A2E1C', seed: 64 + k, puff: false }));
+  mid += sad(W * 0.06, H * 0.2, 0) + sad(W * 0.06, H * 0.42, 1);
+  mid += lite(`<rect x="${W * 0.06}" y="${H * 0.62}" width="${W * 0.2}" height="16" fill="#3C1840"/>` + [0, 1, 2, 3].map((i) => felt([[W * 0.07 + i * 62, H * 0.62 - 12], [W * 0.07 + i * 62 + 44, H * 0.62 - 12], [W * 0.07 + i * 62 + 40, H * 0.62 - 70], [W * 0.07 + i * 62 + 4, H * 0.62 - 70]], [C.raspberry.base, C.teal.base, C.lilac.base, C.marigold.base][i], { sharp: true, deep: PLUM, seed: 70 + i, stitch: THREAD, gap: 10, len: 4 })).join(''));
+  mid += `<path d="M${W * 0.3} ${H * 0.2}q40 70 0 150M${W * 0.36} ${H * 0.2}q-30 90 10 170" stroke="#F2B31F" stroke-width="9" fill="none" stroke-linecap="round"/>` + running(`M${W * 0.3} ${H * 0.2}q40 70 0 150`, '#FFF1DA', 2.4, [8, 7]);
+  // a cobweb stitched in the corner
+  mid += `<g stroke="#FFF1DA" stroke-opacity=".5" stroke-width="2" fill="none" stroke-dasharray="6 5"><path d="M0 0L170 170M0 60L120 120M60 0L120 120M0 120Q50 60 120 120Q60 50 120 0"/></g>`;
+  const near = `<rect x="0" y="${floor}" width="${W}" height="${H - floor}" fill="#8A4A3C"/>` + band(W, H, floor, 4, 1, 0.3, '#8A4A3C', { cell: 90, seam: '#D8A070' }) + planks(0, floor + 8, W, H - floor, ['#9A5640', '#8A4A3C'], { seed: 53, count: Math.round(W / 150) }) + glow(W * 0.45, floor + 90, W * 0.4, '#FFC27A', 0.4);
+  const fore = '';
+  return { far, mid, near, fore };
+}
+
+// ---------------------------------------------------------------- DAY 6: the wide meadow after the storm
+function meadow(o) {
+  const { W, H, land } = o;
+  let far = `<defs>${grad('skym', [[0, '#8FD6C7'], [0.45, '#C8EBA8'], [0.62, '#FFF1C2'], [1, '#FFF1C2']])}</defs><rect width="${W}" height="${H}" fill="url(#skym)"/>` + disc(W * 0.8, H * 0.12, 64, '#FFE680', { seed: 4 }) + glow(W * 0.8, H * 0.12, 360, '#FFF3C4', 0.6);
+  far += cloudStrip(W * 0.04, H * 0.14, W * 0.42, 44, '#FFFFFF', 0.9, 2) + cloudStrip(W * 0.4, H * 0.24, W * 0.5, 40, '#F4FBF6', 0.8, 3);
+  // patchwork fields on the far hills
+  const field = (y, amp, cols, seed, cell) => band(W, H, y, amp, 1.2, seed, cols, { cell, seam: '#F2FFE8' });
+  far += field(H * 0.5, 28, '#9ED8A0', 0.3, 70) + field(H * 0.56, 22, '#6FC3A8', 1.4, 76) + field(H * 0.62, 20, '#8CD08A', 2.6, 80);
+  let patches = ''; [[0.05, 0.54, 0.2, 0.05, '#F2D56A'], [0.28, 0.58, 0.24, 0.05, '#E8A0C0'], [0.58, 0.56, 0.22, 0.05, '#B79AE3'], [0.8, 0.6, 0.2, 0.05, '#F2B31F']].forEach(([x, y, w, hh, c], i) => { patches += `<path d="M${W * x} ${H * y}h${W * w}l${W * 0.04} ${H * hh}h${-W * w}Z" fill="${c}" opacity=".75"/>` + running(`M${W * x} ${H * y}h${W * w}l${W * 0.04} ${H * hh}h${-W * w}Z`, THREAD, 2, [8, 6], 0.6); });
+  far += patches;
+  // the stable far to the left and a gate
+  const sx = W * (land ? 0.06 : 0.0); const sy = H * 0.5;
+  let mid = lite(felt([[sx, sy + 90], [sx + 150, sy + 90], [sx + 150, sy + 30], [sx + 75, sy - 20], [sx, sy + 30]], '#8A2B55', { sharp: true, deep: '#4A1C48', seed: 5, stitch: THREAD, gap: 14, len: 5 }) + felt([[sx + 50, sy + 90], [sx + 100, sy + 90], [sx + 100, sy + 50], [sx + 50, sy + 50]], '#FFD38A', { sharp: true, seed: 6, puff: false }));
+  const gx = W * (land ? 0.3 : 0.2); const gy = H * 0.66;
+  mid += lite([0, 1].map((i) => felt([[gx + i * 190, gy - 100], [gx + i * 190 + 24, gy - 100], [gx + i * 190 + 24, gy + 20], [gx + i * 190, gy + 20]], '#FFF8EA', { sharp: true, deep: '#CFC0A0', seed: 7 + i, stitch: null })).join('') + [gy - 78, gy - 36].map((yy, i) => felt([[gx, yy], [gx + 214, yy], [gx + 214, yy + 14], [gx, yy + 14]], '#FFF8EA', { sharp: true, deep: '#CFC0A0', seed: 9 + i, stitch: C.raspberry.base, gap: 16, len: 4 })).join(''));
+  // a banner on the gate that flutters
+  mid += `<path d="M${gx} ${gy - 100}q60 -30 107 0t107 0" stroke="#7A5A3A" stroke-width="3" fill="none"/>` + [0, 1, 2, 3, 4].map((i) => felt([[gx + 14 + i * 40, gy - 100 + (i % 2 ? 4 : -8)], [gx + 44 + i * 40, gy - 100 + (i % 2 ? 4 : -8)], [gx + 29 + i * 40, gy - 62 + (i % 2 ? 4 : -8)]], [C.raspberry.base, C.teal.base, C.marigold.base, C.lilac.base, C.raspberry.base][i], { sharp: true, seed: 11 + i, deep: PLUM, fuzz: 0.4 })).join('');
+  // the well on the right and the trough at the top centre
+  const wx = W * (land ? 0.89 : 0.84); const wy = H * (land ? 0.62 : 0.72);
+  mid += lite(felt([[wx - 70, wy], [wx + 70, wy], [wx + 62, wy + 100], [wx - 62, wy + 100]], '#B8A090', { sharp: true, deep: '#6A5A4A', seed: 12, stitch: THREAD, gap: 12, len: 5 }) + `<path d="M${wx - 80} ${wy}L${wx} ${wy - 70}L${wx + 80} ${wy}Z" fill="#8A2B55" stroke="#4A1C48" stroke-width="3"/><rect x="${wx - 76}" y="${wy - 70}" width="8" height="70" fill="#7A5A3A"/><rect x="${wx + 68}" y="${wy - 70}" width="8" height="70" fill="#7A5A3A"/>`);
+  const near = band(W, H, H * 0.68, 16, 1.6, 0.9, '#6FC3A8', { cell: 84, seam: '#E4F7E0' }) + daisies(W, H) + [[0.08, 0.9], [0.14, 0.94], [0.7, 0.92], [0.76, 0.88]].map(([x, y], i) => daisy(W * x, H * y, 18, i % 2 ? '#F4A1C2' : '#FFF8EA', C.marigold.base, i + 3)).join('');
+  const fore = tufts(0, H * 0.99, W, land ? 70 : 50, '#B5E3C2', { h: 60, seed: 61 }) + tufts(0, H * 1.0, W, 36, '#6FC3A8', { h: 76, seed: 62, lean: -0.2 });
+  return { far, mid, near, fore, geo: { wx, wy, gx, gy } };
+}
+
+const BUILDERS = { 'barn-ext': day1ext, 'barn-int': day1int, paddock, shed, tack, meadow };
 export const VIEW_NAMES = Object.keys(BUILDERS);
 export function buildView(name, landscape, tone = 1) {
   const { W, H } = size(landscape); const o = { W, H, land: landscape };
