@@ -578,3 +578,12 @@
 .scale.scale-weigh .shelf { left: 20%; right: 13%; gap: 8px; }
 .stage.port .scale.scale-weigh .shelf, .stage.narrow .scale.scale-weigh .shelf { left: var(--pad); right: var(--pad); }
 .stage.port .scale:not(.scale-weigh) .shelf { left: 19%; right: 21%; }
+
+/* the sewing room on a tall screen: one row of tabs gives the unicorn the room, and the two buttons sit between her and the panel */
+.stage.port:not(.narrow) .sewing .tabs { grid-template-columns: repeat(8, 1fr); }
+.stage.port:not(.narrow) .sewing .plum { top: 14%; height: 41%; }
+.stage.port:not(.narrow) .sewing .b-keep { left: 4%; top: 57.5%; }
+.stage.port:not(.narrow) .sewing .b-peg { left: auto; right: 4%; top: 57.5%; }
+.stage.narrow .sewing .tab { min-height: 58px; } .stage.narrow .sewing .opt { min-height: 72px; } .stage.narrow .sewing .opt .sw { width: 36px; height: 36px; }
+.stage.narrow .sewing .b-keep { height: 64px; font-size: 22px; padding: 0 22px; top: 41%; }
+.stage.narrow:has(.sewing, .patchbench) .chrome .undo { left: calc(var(--pad) * 2 + 72px + env(safe-area-inset-left)); top: calc(var(--pad) + env(safe-area-inset-top)); bottom: auto; }
