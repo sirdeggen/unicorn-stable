@@ -6,7 +6,7 @@ export const PERSON_BOX = { w: 240, h: 420 };
 
 /** Clothes and hair per person. kind 'child' or 'adult' sets the proportions. */
 export const PEOPLE = {
-  audrey: { kind: 'child', hair: HAIR.audrey, style: 'ponytail', tie: C.raspberry.base, top: C.marigold.base, topDeep: C.marigold.deep, bottom: C.teal.base, bib: true, boots: '#8A5A3A' },
+  audrey: { kind: 'child', hair: HAIR.audrey, style: 'ponytail', tie: C.teal.base, top: C.raspberry.base, topDeep: C.raspberry.deep, bottom: C.teal.base, bib: true, boots: '#8A5A3A' },
   mommy: { kind: 'adult', hair: HAIR.mommy, style: 'plait', top: C.cream.base, cardigan: C.raspberry.base, bottom: '#1F5E66', boots: '#6E4A33' },
   daddy: { kind: 'adult', hair: HAIR.daddy, style: 'short', top: C.teal.base, check: true, bottom: '#C9A36A', boots: '#6E4A33' },
   mia: { kind: 'child', hair: HAIR.mia, style: 'long', band: C.lilac.base, top: C.lilac.base, topDeep: C.lilac.deep, bottom: '#5A3B78', boots: '#4A3326' },
@@ -96,7 +96,7 @@ function build(who, poseName = 'idle') {
     out += tube(d, adult ? 26 : 30, sleeve, sleeveDeep);
     out += blanket(sample([[hx - 11, hy - 14], [hx + 11, hy - 14]], false, 2), lighter(sleeve, 0.55), { gap: 6, len: 3, closed: false, inward: false, width: 1.6 });
     const ang = Math.atan2(hy - my, hx - mx) * 180 / Math.PI - 90;
-    out += mitten(hx, hy, ang, adult ? 15 : 17, sk);
+    out += mitten(hx, hy, ang, adult ? 17 : 19, sk);
   });
   if (pose.prop === 'pail') out += `<g transform="translate(${pose.rh[0]} ${pose.rh[1] + 28})"><path d="M-22 -18Q0 -52 22 -18" fill="none" stroke="#7A5A3A" stroke-width="4"/>${felt([[-26, -14], [26, -14], [20, 34], [-20, 34]], C.teal.base, { deep: C.teal.deep, sharp: true, stitch: THREAD, gap: 9, len: 4, seed: 61 })}</g>`;
   if (pose.prop === 'lantern') out += lanternSvg(pose.rh[0], pose.rh[1] + 36);
@@ -124,7 +124,12 @@ function build(who, poseName = 'idle') {
   let tail = '';
   if (s.style === 'ponytail') {
     const px = hx0 + headR - 2; const py = hy0 - 16;
-    tail = `<g class="tail" style="transform-origin:${px}px ${py}px">${[[16, 118, 24, 12], [30, 104, 18, -8], [2, 100, 16, 8]].map(([a, l, w, c], i) => satinLock(px, py, a, l, w, 'M', c)).join('')}${knot(px - 2, py + 2, 10, s.tie)}</g>`;
+    // one soft hank of hair: a rounded, tapering felt bundle with stitched strands, tied with a raspberry band
+    const q = (x, y) => [px + 6 + x * 0.7 + y * 0.1, py + y * 0.94];
+    const hank = felt([q(-8, -6), q(14, -10), q(34, 6), q(46, 38), q(46, 78), q(34, 110), q(14, 130), q(-4, 124), q(-12, 98), q(-12, 56), q(-12, 16)], s.hair, { deep: darker(s.hair, 0.38), seed: 27, fuzz: 0.5 });
+    const strands = [`M${px + 10} ${py + 10}Q${px + 28} ${py + 36} ${px + 32} ${py + 78}Q${px + 32} ${py + 104} ${px + 24} ${py + 118}`, `M${px + 16} ${py + 8}Q${px + 36} ${py + 42} ${px + 40} ${py + 80}`, `M${px + 6} ${py + 22}Q${px + 14} ${py + 62} ${px + 14} ${py + 108}`].map((d, k) => running(d, darker(s.hair, 0.3), 2.6, [9, 5], 0.8 - k * 0.1)).join('');
+    const band = `<ellipse cx="${px - 1}" cy="${py + 2}" rx="13" ry="9" fill="${s.tie}" transform="rotate(-24 ${px - 1} ${py + 2})"/>` + running(`M${px - 12} ${py + 6}Q${px - 1} ${py - 6} ${px + 10} ${py - 2}`, THREAD, 1.8, [4, 3]) + knot(px + 1, py + 2, 4, C.marigold.base);
+    tail = `<g class="tail" style="transform-origin:${px}px ${py}px">${hank}${strands}${band}</g>`;
   }
   return { out, tail };
 }

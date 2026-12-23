@@ -22,6 +22,9 @@ export function openPuzzle(app, { id, day, then }) {
   const firstEver = id === 'c1-hello' && Object.keys(save.story.done).length === 0; let demoed = false;
   const hints = createHints({ idleMs: firstEver ? 8000 : undefined, onWiggle: () => { app.chrome.wiggleHelp(); if (firstEver && !demoed && !solved) { demoed = true; const step = rules.next(p, state); const loc = step && view.locate(step); if (loc && loc.action) view.demo(loc); } } });
   const asked = new Set();
+  // Audrey reaches when a piece goes in, and is glad when the job is done
+  let poseT = null;
+  const audrey = (pose, ms) => { const a = scene.actors().find((x) => x.kind === 'p' && x.who === 'audrey'); if (!a) return; clearTimeout(poseT); if (a.pose !== pose) a.setPose(pose); if (ms) poseT = setTimeout(() => { if (!solved) a.setPose('idle'); }, ms); };
   const host = {
     app, p, rules, day, scene, el, replay, say: (l, o) => app.say(l, o), felt: app.felt,
     get state() { return state; }, get solved() { return solved; },
@@ -33,7 +36,7 @@ export function openPuzzle(app, { id, day, then }) {
         history.push(state); if (history.length > 50) history.shift(); state = o.state; hints.progress();
         app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true });
         view.render(state, { result: o, action });
-        if (!solved && rules.isSolved(p, state)) host.solve();
+        if (!solved && rules.isSolved(p, state)) host.solve(); else audrey('reach', 900);
       } else view.refuse?.(o, action, asked);
       return o;
     },
@@ -43,7 +46,7 @@ export function openPuzzle(app, { id, day, then }) {
       if (solved) return; solved = true;
       const info = afterSolve(app.store.get(), day, id);
       app.store.update((d) => { d.story.done[id] = Math.min(99, (d.story.done[id] || 0) + 1); d.puzzle = null; const w = view.work?.(state); if (w !== undefined && !info.replay) d.work[id] = w; else if (w !== undefined && d.work[id] === undefined) d.work[id] = w; }, { now: true });
-      host.info = info;
+      host.info = info; audrey('glad', 0);
       app.felt.play('solved'); app.say([['narrator', T.glad]]);
       await Promise.race([view.celebrate?.(state), new Promise((r) => setTimeout(r, 1600))]);
       finished = true; nextBtn.hidden = false; app.hold(300);

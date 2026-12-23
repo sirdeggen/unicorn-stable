@@ -16,7 +16,7 @@ export const CHEEK = '#F4A1C2';
 export const THREAD = '#FFF8EA';
 /** Colour letters used by patterns and patches: R raspberry, T teal, M marigold, L lilac. */
 export const LETTER = { R: C.raspberry, T: C.teal, M: C.marigold, L: C.lilac };
-export const HAIR = { audrey: '#E2BD5F', mommy: '#A57C55', daddy: '#D2AE58', mia: '#211B19', olivia: '#EDCF85', bella: '#6E4128', hugh: '#9C5230', luke: '#4A3224', tristan: '#C29A62' };
+export const HAIR = { audrey: '#E3B04A', mommy: '#A57C55', daddy: '#D2AE58', mia: '#211B19', olivia: '#EDCF85', bella: '#6E4128', hugh: '#9C5230', luke: '#4A3224', tristan: '#C29A62' };
 
 /** Day skies: three stops, key light and shadow (DESIGN.md 6.1). */
 export const SKY = {
