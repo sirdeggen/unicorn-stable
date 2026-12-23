@@ -1439,6 +1439,7 @@ The design held. These are the places where building it showed a better way. Eac
 * Placed quilt patches turn on a tap (`data-tapturn` in `input/pick.js`); patches in the basket select for tap-tap as everywhere else.
 * In the heavy-apple puzzle a tap on an apple selects it like every other piece. Leaf markers are put on with a **Markers** switch (`data-btn=mark`).
 * **Hint for `s2-order`**: the first design (compare adjacent pairs of her row) made her row jump about. It is now selection by weighing: put wrong sacks back, find the lightest of the rest by comparing, lay it in the next free place (`order.next`, proved by `test/puzzles-scale.test.js`).
+* **Strokes** (Clover's apology, walking Biscuit): after she picks the mending card a soft zone appears over the animal; a slow drag moves it on, a fast one makes her flinch and says the gentle line once. A plain tap also counts a little (six taps finish it), so a switch or a very small hand is never stuck.
 * **The Next button** after a solved job appears after at most 1.6 s even while a longer celebration (the quilt folds) is still running.
 * A care puzzle's start state, hints and every refusal come from `puzzles/care.js`; the body reactions (`rig.js`) come from the same fact words, so the pose is always what the rules say.
 
