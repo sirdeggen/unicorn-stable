@@ -266,7 +266,7 @@
 .stage.port .spools { top: 59.5%; }
 .spool { display: block; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #8C1F4E 22%, #D83C78 24%, #D83C78 60%, #F06A9B 62%); box-shadow: 0 3px 0 #8C1F4E; }
 .spool.used { opacity: .3; }
-.markbtn { position: absolute; left: calc(50% - 240px); top: 60%; z-index: 4; }
+.markbtn { position: absolute; left: calc(50% - 330px); top: 62%; z-index: 4; }
 .markbtn.on .disc { box-shadow: 0 0 0 5px #FFD966, 0 4px 0 var(--deep); }
 .piece .leafm { position: absolute; right: -8px; top: -12px; width: 40px; height: 40px; filter: drop-shadow(0 2px 2px rgba(36, 10, 43, .5)); }
 .piece .leafm svg { width: 100%; height: 100%; }
@@ -342,17 +342,18 @@
 .pailw .piece { width: 100%; }
 .pailw .piece svg { width: 100%; height: auto; display: block; overflow: visible; }
 .pailw .level { position: absolute; left: 20%; right: 20%; bottom: 0; height: 0; background: rgba(47, 160, 175, .78); border-top: 3px solid rgba(255, 255, 255, .55); border-radius: 0 0 6px 6px; transition: height 700ms ease; pointer-events: none; z-index: 0; }
-.pailw .cap { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: 800 20px/1 Sniglet, sans-serif; color: #FFF1DA; text-shadow: 0 2px 3px #2A0F2E; pointer-events: none; }
+.pailw .cap { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #FFF1DA; color: #3A1E3C; font: 800 24px/1 Sniglet, sans-serif; box-shadow: 0 2px 0 #C9A57A; pointer-events: none; }
 .pour .well, .pour .flowers { position: absolute; bottom: 18%; width: 96px; height: 120px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFF1DA; font: 800 18px/1 Sniglet, sans-serif; z-index: 3; }
 .pour .well { right: 4%; background: var(--grain), #1F9AA6; background-size: 256px, auto; background-blend-mode: soft-light, normal; box-shadow: 0 5px 0 #0F5F6B, 0 10px 14px rgba(36, 10, 43, .45); }
 .pour .flowers { left: 4%; background: var(--grain), #D83C78; background-size: 256px, auto; background-blend-mode: soft-light, normal; box-shadow: 0 5px 0 #8C1F4E, 0 10px 14px rgba(36, 10, 43, .45); }
 .stage.narrow .pour .well, .stage.narrow .pour .flowers { bottom: 6%; width: 84px; height: 100px; }
 .pour .well .wic, .pour .flowers .wic { width: 44px; height: 44px; display: block; } .pour .wic svg { width: 100%; height: 100%; }
-.pour .trough { position: absolute; left: 50%; top: 47%; width: min(30%, 320px); height: 54px; transform: translateX(-50%); border-radius: 8px 8px 22px 22px; background: var(--grain), #8A5A3A; background-size: 256px, auto; background-blend-mode: soft-light, normal; box-shadow: 0 6px 0 #4A2E1A, 0 12px 16px rgba(36, 10, 43, .45); overflow: hidden; z-index: 2; }
-.pour .trough::before { content: ''; position: absolute; inset: 8px 12px 14px; border-radius: 6px 6px 16px 16px; border: 3px dashed #F6E3A6; opacity: .8; }
-.pour .trough .water { position: absolute; left: 14px; right: 14px; bottom: 16px; height: 0; background: rgba(47, 160, 175, .85); transition: height 1s; }
-.pour .trough.full .water { height: 22px; }
-.pour .trough::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -2px; height: 6px; }
+.pour .trough { position: absolute; left: 50%; top: 57%; width: min(36%, 380px); height: 76px; transform: translateX(-50%); border-radius: 6px 6px 20px 20px; background: var(--grain), repeating-linear-gradient(90deg, #9A6A44 0 46px, #8A5A3A 46px 49px); background-size: 256px, auto; background-blend-mode: soft-light, normal; box-shadow: 0 7px 0 #4A2E1A, 0 14px 18px rgba(36, 10, 43, .5); z-index: 2; }
+.pour .trough::before { content: ''; position: absolute; inset: 8px 12px 16px; border-radius: 6px 6px 16px 16px; border: 3px dashed #F6E3A6; opacity: .8; }
+.pour .trough::after { content: 'Trough'; position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font: 700 15px/1 Andika, sans-serif; color: #FFF1DA; text-shadow: 0 1px 2px #4A2E1A; }
+.pour .trough .water { position: absolute; left: 3%; right: 3%; top: -20px; height: 40px; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #4A2E1A 0 60%, #2E1B10 100%); box-shadow: inset 0 3px 0 #6A4630; transition: background 1s; }
+.pour .trough.full .water { background: radial-gradient(ellipse at 50% 40%, #6FD0DA 0 55%, #1F9AA6 100%); box-shadow: inset 0 3px 0 #BFEFF2, 0 0 14px rgba(111, 208, 218, .7); }
+.pour .trough.full .water::after { content: ''; position: absolute; left: 24%; right: 24%; top: 46%; border-top: 3px dashed #FFF8EA; opacity: .8; }
 .pour.n3 .pailw { width: calc(var(--u) * 1.05); min-width: 64px; }
 
 /* ---- the quilt on a line, the resting scene, sewing a square, the last stitch */

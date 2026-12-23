@@ -16,9 +16,9 @@ export function createPourView(host) {
   const trough = h('div', { class: 'trough' }, h('i', { class: 'water' }));
   el.append(trough, row); if (well) el.append(well, flowers);
   host.scene.clearActors();
-  host.scene.person({ who: 'audrey', pose: 'carry', pos: { l: [22, 94, 30], p: [24, 90, 24] } });
-  const th = host.scene.unicorn({ id: 'thimble', facts: ['easy'], pos: { l: [p.caps.length === 3 ? 56 : 50, 55, 30], p: [p.caps.length === 3 ? 58 : 50, 46, 24] }, flip: false });
-  if (p.caps.length === 3) host.scene.unicorn({ id: 'maple', facts: ['sore'], pos: { l: [42, 55, 30], p: [36, 46, 24] }, flip: true });
+  host.scene.person({ who: 'audrey', pose: 'carry', pos: { l: [18, 94, 32], p: [20, 92, 26] } });
+  const th = host.scene.unicorn({ id: 'thimble', facts: ['easy'], pos: { l: [p.caps.length === 3 ? 60 : 50, 67, 37], p: [p.caps.length === 3 ? 62 : 50, 60, 28] }, flip: false });
+  if (p.caps.length === 3) host.scene.unicorn({ id: 'maple', facts: ['sore'], pos: { l: [40, 67, 37], p: [34, 60, 28] }, flip: true });
   th.rig.setMood('thinking');
   const pails = {}; const names = p.caps.length === 3 ? ['barrel', 'five', 'three'] : ['five', 'three'];
   const COL = [C.teal, { base: '#2B7E8F', deep: '#14505C' }, C.lilac];

@@ -75,6 +75,10 @@ export const VIEW_OF_DAY = { 1: V.int, 2: V.paddock, 3: V.shed, 4: V.tack, 5: V.
  * below it, Audrey first, the animals beside her, nobody under a board and nobody under the tray.
  */
 export function boardLayout(def, type) {
+  // the care tray takes the bottom of the screen: everyone stands on the floor above it
+  if (type === 'care') return { ...def, actors: def.actors.map((a) => ({ ...a, pos: { l: a.pos.l && [a.pos.l[0], Math.min(a.pos.l[1], 80), a.pos.l[2]], p: a.pos.p && [a.pos.p[0], Math.min(a.pos.p[1], 76), a.pos.p[2]] } })) };
+  // bunting and braids hang over the middle and the bowls sit below it: Audrey on the left, the animal on the right
+  if (type === 'bunting' || type === 'braid') { let seen = false; return { ...def, actors: def.actors.map((a) => (a.t === 'p' ? { ...a, pos: { l: [17, 95, 32], p: [20, 90, 24] } } : seen ? { ...a, pos: { l: [86, 94, 30], p: [80, 86, 24] } } : (seen = true, { ...a, pos: { l: [84, 94, 36], p: [78, 88, 27] } }))) }; }
   if (type !== 'cubbies' && type !== 'cubbies-free' && type !== 'quilt') return def;
   const us = def.actors.filter((a) => a.t === 'u'); const slots = { l: [[37, 96, 33], [54, 96, 35]], p: [[46, 81, 26], [76, 81, 27]] };
   let ui = 0;
