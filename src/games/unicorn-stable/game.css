@@ -256,12 +256,13 @@
 .scalebox .pan .piece { width: 64px; height: 64px; margin: 0 -9px; flex: none; }
 .scalebox .pan .piece svg { width: 100%; height: 100%; }
 .scalebox.level .beam::after { content: ''; position: absolute; left: 50%; top: -22px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #FFD966; box-shadow: 0 0 16px 6px rgba(255, 217, 102, .8); }
-.scale .shelf { position: absolute; left: calc(var(--pad) * 2 + 84px + 64px + 20px + env(safe-area-inset-left)); right: calc(var(--pad) + env(safe-area-inset-right)); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: flex-end; min-height: var(--ps); }
+.scale .shelf { position: absolute; left: 22%; right: 28%; bottom: calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: flex-end; min-height: var(--ps); }
 .stage.narrow .scale .shelf { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + 84px + 24px + env(safe-area-inset-bottom)); }
 .scale .shelf .piece { width: var(--ps); height: var(--ps); }
 .scale .shelf .piece svg { width: 100%; height: 100%; }
 .srow { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--pad) + var(--ps) + 40px + env(safe-area-inset-bottom)); display: flex; gap: 14px; }
 .stage.narrow .srow { bottom: calc(var(--pad) + var(--ps) + 150px + env(safe-area-inset-bottom)); }
+.srow { padding: 12px 16px; border-radius: 14px; background: var(--grain), repeating-linear-gradient(90deg, #B98A56 0 54px, #A5774A 54px 57px); background-size: 256px, auto; background-blend-mode: soft-light, normal; box-shadow: 0 5px 0 #4A2E1A, 0 10px 14px rgba(36, 10, 43, .4); }
 .rslot { position: relative; width: var(--ps); height: var(--ps); border-radius: 14px; border: 3px dashed rgba(255, 241, 218, .7); background: rgba(255, 248, 234, .08); }
 .rslot .piece { position: absolute; inset: 0; }
 .sack.locked { pointer-events: none; }
@@ -540,3 +541,7 @@
 .stage.narrow .care .ccard .pic { width: 40px; height: 40px; }
 .stage.narrow .care .tray { gap: 6px; }
 .choice .strokezone { position: absolute; z-index: 4; border-radius: 40%; border: 4px dashed rgba(255, 241, 218, .7); background: rgba(255, 241, 218, .08); animation: pulse 1.6s ease-in-out infinite; touch-action: none; }
+.scale.scale-weigh { --ps: 74px; }
+.scale.scale-weigh .shelf { left: 20%; right: 13%; gap: 8px; }
+.stage.port .scale.scale-weigh .shelf, .stage.narrow .scale.scale-weigh .shelf { left: var(--pad); right: var(--pad); }
+.stage.port .scale:not(.scale-weigh) .shelf { left: 19%; right: 21%; }

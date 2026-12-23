@@ -91,6 +91,15 @@ export function boardLayout(def, type) {
   if (type === 'care') return { ...def, actors: def.actors.map((a) => ({ ...a, pos: { l: a.pos.l && [a.pos.l[0], Math.min(a.pos.l[1], 80), a.pos.l[2]], p: a.pos.p && [a.pos.p[0], Math.min(a.pos.p[1], 76), a.pos.p[2]] } })) };
   // bunting and braids hang over the middle and the bowls sit below it: Audrey on the left, the animal on the right
   if (type === 'bunting' || type === 'braid') { let seen = false; return { ...def, actors: def.actors.map((a) => (a.t === 'p' ? { ...a, pos: { l: [17, 95, 32], p: [20, 90, 24] } } : seen ? { ...a, pos: { l: [86, 94, 30], p: [80, 86, 24] } } : (seen = true, { ...a, pos: { l: [84, 94, 36], p: [78, 88, 27] } }))) }; }
+  // the balances: the sacks and the scale take the middle, so Audrey stands at the left and the animals in a band at the right
+  if (type === 'scale-level' || type === 'scale-order' || type === 'scale-weigh') {
+    let ui = 0;
+    return { ...def, actors: [...def.actors].sort((a, b) => (b.id === 'biscuit') - (a.id === 'biscuit')).filter((a) => a.t === 'p' || type !== 'scale-weigh').map((a) => {
+      if (a.t === 'p') return { ...a, pos: { l: [12, 97, 32], p: [11, 98, 21] } };
+      const k = Math.min(ui++, 1);
+      return { ...a, pos: { l: k ? [74, 97, 21] : [87, 97, 33], p: k ? null : [88, 97, 15] } };
+    }) };
+  }
   if (type !== 'cubbies' && type !== 'cubbies-free' && type !== 'quilt') return def;
   const us = def.actors.filter((a) => a.t === 'u'); const slots = { l: [[37, 96, 33], [54, 96, 35]], p: [[46, 81, 26], [76, 81, 27]] };
   let ui = 0;
