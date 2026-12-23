@@ -163,7 +163,7 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
   - **Mommy**: Too fast and too tall. Try making yourself small.
 - Option **Sit down and wait** (she says: "I will sit and wait.")
   - **Narrator**: You sit still. One ear turns toward you.
-  - **Mommy**: Well done. Waiting is a way of asking.
+  - **Mommy**: That helped. Waiting is a way of asking.
 
 **Between jobs** (when this number of jobs is done)
 - after 1: **Narrator**: Thimble's ears turn to follow you.
@@ -237,14 +237,14 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
   - when solved: The pattern keeps going. Thimble watches every flag.
   - help: 1 "Say the colours out loud, one by one." / 2 "Find where the group starts again." / 3 "Watch the glow. It shows the next flag."
 - `p2-three-colours` **Three colours**
-  - says: This group has three colours. Two flags are missing.
+  - says: This group has three colours. Four flags are missing.
   - when solved: Raspberry, teal, marigold, again and again.
   - help: 1 "Look for the group of three." / 2 "Look at both sides of the hole." / 3 "Watch the glow. It shows the missing flag."
 - `p3-growing` **Thimble's braid**
   - says: This pattern grows. Each group is one longer.
   - on entry: Thimble steps to the door. She lets you touch her mane.
   - when solved: Thimble lets you tie the last bead. She does not pull away.
-  - help: 1 "Count the beads in each group." / 2 "One, two, three, four. The next group has five." / 3 "Five raspberry beads. Watch the glow."
+  - help: 1 "Count the beads in each group." / 2 "One, two, three, four. The next group has five." / 3 "One teal, then four raspberry. Watch the glow."
 - `p4-ways` **Many ways**
   - says: Use all nine flags. Make a pattern that repeats.
   - when solved: That works. There are other ways. Do you want to find them?
@@ -291,9 +291,9 @@ All lines are in `docs/design/lines.mjs` (checked by `lines-check.mjs`: 12 words
 **Jobs**
 
 - `s1-level` **Biscuit's portion**
-  - says: Biscuit needs seven scoops. Make the scale level.
+  - says: Biscuit needs eight scoops. Make the scale level.
   - when solved: Level. Biscuit's meal is just right.
-  - help: 1 "Level means both pans weigh the same." / 2 "Which sacks add up to seven?" / 3 "Three and four make seven. Try those."
+  - help: 1 "Level means both pans weigh the same." / 2 "Which sacks add up to eight?" / 3 "Three and five make eight. Try those."
 - `s2-order` **Sacks in a row**
   - says: Put the four sacks in a row, lightest first. / Mommy will load the heaviest at the bottom.
   - when solved: Lightest to heaviest. The lightest sack is Thimble's.
@@ -623,7 +623,7 @@ basket: {"R":99,"T":99}
 *The one new idea*: A group can have three kinds. A hole in the middle is solved by the group on both sides.
 
 ```
-lines: [{"surface":"bunting","slots":"RTMRTMR.MR.M","expect":"RTMRTMRTMRTM"}]
+lines: [{"surface":"bunting","slots":"RTMR..R.M.TM","expect":"RTMRTMRTMRTM"}]
 basket: {"R":99,"T":99,"M":99}
 ```
 
@@ -632,7 +632,7 @@ basket: {"R":99,"T":99,"M":99}
 *The one new idea*: A pattern can grow: each group is one longer than the one before.
 
 ```
-lines: [{"surface":"braid","slots":"RTTRRRTTTT.....","expect":"RTTRRRTTTTRRRRR"}]
+lines: [{"surface":"braid","slots":"RTTRRR.TTT..R..","expect":"RTTRRRTTTTRRRRR"}]
 basket: {"R":99,"T":99}
 ```
 
@@ -654,10 +654,10 @@ solutions: ["RTRTRTRTR","RRTTRRTTR","RTTRRTTRR"]
 *The one new idea*: Level means both pans weigh the same. Many sacks can make the same weight.
 
 ```
-sealed: {"left":[7]}
-shelf: [1,2,3,4]
+sealed: {"left":[8]}
+shelf: [1,2,3,5]
 goal: "level"
-solutions: [[[],[3,4]],[[],[1,2,4]]]
+solutions: [[[],[3,5]],[[],[1,2,5]]]
 ```
 
 **`s2-order`: Sacks in a row**. Type `scale-order`, difficulty **5** of 10.
@@ -814,7 +814,7 @@ OK   c3-two: hint ladder has a next step from all 29 reachable states
 OK   p1-p3 answers are the repeating or growing rule and agree with the given flags
 OK   p1 and p2 each have exactly one repeating completion
 OK   p4-ways: exactly 3 repeating patterns use 5 raspberry and 4 teal: RRTTRRTTR RTRTRTRTR RTTRRTTRR
-OK   s1-level: exactly 2 ways to level 7: 1+2+4 or 3+4
+OK   s1-level: exactly 2 ways to level 7: 1+2+5 or 3+5
 OK   s2-order: four distinct hidden weights, right order D A C B; information bound is 5 weighings, free to repeat
      sack of 7: 6 level placements, none with weights on the right pan only
      sack of 1: 7 level placements, none with weights on the right pan only
@@ -877,11 +877,11 @@ Sizes in CSS px at 1024 x 768; scale with the layout rules in 6.6. Every board s
 
 **Scale: level, order, weigh (`scale-level`, `scale-order`, `scale-weigh`, s1 to s3).** *Surface*: a big felt-and-brass balance (beam 70% of the board width) with two felt pans; the sealed sack on the left pan (s1); a shelf of sacks along the bottom, each sack a felt bag 84 px with dots (1 to 5 dots) or none (hidden weights). *Move*: sacks go on either pan (up to 4 on a pan); the beam tilts 14 degrees at most, proportional to the difference, with a springy overshoot. *s2 (order)*: the four sacks have no dots (unequal sizes would give it away: all four are the same size and colour apart from a stitched letter A to D); a **row** of four slots on a shelf; she puts any two on the scale, sees the heavier sink, and arranges the row lightest to heaviest. Solved when the row is in order. *s3 (weigh)*: three sealed sacks (x, y, z), a shelf of five brass weights marked 3 and 5 with dots and numbers; when the beam is level with a sack on the left pan the sack's weight appears on a felt tag (7, 1 or 4); a sack with a tag can be given to a unicorn card (Thimble 1 scoop, Clover 4, Biscuit 7 shown as bucket marks). A sack with no tag given to a unicorn: she sniffs and says `early`. A sack with the wrong tag: the unicorn's bucket shows too much or too little and the sack goes back. *Solved moment*: each unicorn's bucket fills to its mark, Thimble first. *Snapshot*: level `{ left: [], right: [] }`, order `{ row: [], seen: [[a, b, '<'|'>'], ...] }`, weigh `{ pans: { left: [], right: [] }, tags: { x: 7 }, given: { x: 'biscuit' } }`.
 
-**Cubbies (`cubbies`, `cubbies-free`, t1 to t3).** *Surface*: a felt pocket wall sewn onto a quilted board: a grid of pockets (cell 124 px, 96 px in portrait), column labels along the top, row labels down the left, a basket of items hung on a rail at the bottom (each item 80 px: a brush, a blanket roll or a ribbon spool, drawn in its unicorn's colour thread, with its stitch type on the trim). *Labels*: whose = the unicorn's felt portrait on a coloured tag (lilac Thimble, raspberry Clover, teal Biscuit); what = embroidered picture of brush, blanket or ribbon. *Hidden label (t2)*: a felt patch with a stitched paw print covers the row 3 tag; it lifts when the first correct item enters the row. *t3*: a tray of nine label tags (three kinds), six slots (3 columns, 3 rows); rules: a tag goes only on a slot of the right axis, the three tags on one axis must be of one kind, row kind and column kind differ (a refused tag goes home and its slot rings once). Items go in only when both labels of the cell are set. *Solved moment*: the pockets glow warm one by one; Maple's nose appears over the wall. *Snapshot*: `{ placed: { a: [r, c] }, tags: { rows: [..], cols: [..] } }`.
+**Cubbies (`cubbies`, `cubbies-free`, t1 to t3).** *Surface*: a felt pocket wall sewn onto a quilted board: a grid of pockets (cell 96 px, 100 px in portrait, 66 to 68 px on a phone) on a lilac felt hanging with white stitching, hung by two cords, column labels along the top, row labels down the left, a basket of items hung on a rail at the bottom (each item 80 px: a brush, a blanket roll or a ribbon spool, drawn in its unicorn's colour thread, with its stitch type on the trim). *Labels*: whose = the unicorn's felt portrait on a coloured tag (lilac Thimble, raspberry Clover, teal Biscuit); what = embroidered picture of brush, blanket or ribbon. *Hidden label (t2)*: a felt patch with a stitched paw print covers the row 3 tag; it lifts when she places a first item of her own in the row (the given ribbons are the clue, not the proof). *t3*: a tray of nine label tags (three kinds), six slots (3 columns, 3 rows); rules: a tag goes only on a slot of the right axis, the three tags on one axis must be of one kind, row kind and column kind differ (a refused tag goes home and its slot rings once). Items go in only when both labels of the cell are set. *Solved moment*: the pockets glow warm one by one; Maple's nose appears over the wall. *Snapshot*: `{ placed: { a: [r, c] }, tags: { rows: [..], cols: [..] } }`.
 
-**Quilt (`quilt`, q1 to q3).** *Surface*: a quilting frame holds the quilt (cells 112 px, 84 px in portrait) with a stitched dashed fold line and a ribbon tab on it; a basket of patches below (each 72 px). Patches are four-triangle squares (`[n, e, s, w]`, solid, half-square triangle, cross). *Move*: place into an empty cell; tap a placed patch to turn it 90 degrees clockwise (`rotate: true` puzzles; 220 ms); drag it out to return it. Given patches are locked with a tiny knot. *Buttons*: **Fold** (one per axis: "Fold across" for a vertical line, "Fold down" for a horizontal one) and, in q3, **Turn** (half turn). Press and hold or tap to toggle the test; the overlay is described in 3.4. *Solved moment*: the quilt folds once to show a perfect fit (the glad line), Maple's old stable blanket is replaced by this quilt on Thimble's back. In q3 the other finish is offered after the glad line ("The other finish works too. Want to find it?"): **Try the other way** moves her patches back. *Snapshot*: `{ grid: [['RRLL', null, ...]], which: 'mirror' | 'halfTurn' | null }`.
+**Quilt (`quilt`, q1 to q3).** *Surface*: a quilting frame bound in lilac felt holds the quilt (cells 92 px, 84 px in portrait, 62 px on a phone) with a stitched dashed fold line and a ribbon tab on it; a basket of patches below (each 72 px, 64 px on a phone). Patches are four-triangle squares (`[n, e, s, w]`, solid, half-square triangle, cross). *Move*: place into an empty cell; tap a placed patch to turn it 90 degrees clockwise (`rotate: true` puzzles; 220 ms); drag it out to return it. Given patches are locked with a tiny knot. *Buttons*: **Fold** (one per axis: "Fold across" for a vertical line, "Fold down" for a horizontal one) and, in q3, **Turn** (half turn). Press and hold or tap to toggle the test; the overlay is described in 3.4. *Solved moment*: the quilt folds once to show a perfect fit (the glad line), Maple's old stable blanket is replaced by this quilt on Thimble's back. In q3 the other finish is offered after the glad line ("The other finish works too. Want to find it?"): **Try the other way** moves her patches back. *Snapshot*: `{ grid: [['RRLL', null, ...]], which: 'mirror' | 'halfTurn' | null }`.
 
-**Pour (`pour`, r1, r3).** *Surface*: felt pails with stitched cup marks (1 to cap) side by side on the grass; a well on the right for r1 (tap a pail while holding it over the well or tap the well then the pail to fill it), a flower bed on the left (tip a pail onto it to empty it), the trough at the top where Thimble waits. r3: the big barrel (8) is a pail too, and there is no well and no flower bed (nothing may be spilled). *Move*: drag a pail over another pail (the source tilts 40 degrees and the water level falls and rises smoothly over 700 ms) or tap the source then the target. Pour amount = `min(source, cap(target) - target)`. Fill and empty (r1 only) are explicit: drag a pail to the well or to the flowers. *Solved moment*: when the goal is true, the right pail empties into the trough and Thimble (and Maple in r3) drinks. *Snapshot*: `{ amounts: [4, 0], moves: [['fill', 0], ...] }`.
+**Pour (`pour`, r1, r3).** *Surface*: felt pails with stitched cup marks (1 to cap) side by side on the grass; a well on the right for r1 (tap a pail while holding it over the well or tap the well then the pail to fill it), a flower bed on the left (tip a pail onto it to empty it), the trough in the middle of the picture, a stitched wooden water trough whose ellipse of water fills as she pours, with Thimble (and Maple) standing behind it. r3: the big barrel (8) is a pail too, and there is no well and no flower bed (nothing may be spilled). *Move*: drag a pail over another pail (the source tilts 40 degrees and the water level falls and rises smoothly over 700 ms) or tap the source then the target. Pour amount = `min(source, cap(target) - target)`. Fill and empty (r1 only) are explicit: drag a pail to the well or to the flowers. *Solved moment*: when the goal is true, the right pail empties into the trough and Thimble (and Maple in r3) drinks. *Snapshot*: `{ amounts: [4, 0], moves: [['fill', 0], ...] }`.
 
 **Apples (`apples`, r2).** *Surface*: a balance with two pans (up to 4 apples each), nine felt apples in a basket (identical but each with a stitched number 1 to 9 on its leaf), two spools of thread above the scale (the two weighings of this try), a big **Weigh** ribbon-pull button below the beam (84 px). *Move*: apples onto the pans; **Weigh** spends a spool and shows only the direction of the tilt (left, right or level; the heavy apple weighs 1.25 and the others 1, but the tilt is always the same angle). Tap an apple on the basket to pin a felt leaf marker on it (none, a green leaf for "maybe", a grey leaf for "not it"); the markers are hers and belong to this try. After two weighings she must be sure, or: the line `rest`, the apples are mixed up again (**a new random heavy apple, a clean log and no markers**: every try is a fresh problem solved in at most two weighings), and the spools refill. **Giving**: drag an apple to Thimble. Thimble only takes an apple the log makes certain (the candidate set from the weighings so far has exactly one apple, `candidates(log)`); if it has more, she waits and the line `unsure` is said and nothing is lost. When certain, the apple is the heavy one by construction: solved. Brute force is therefore impossible: only a log that really singles one out opens her mouth. *Snapshot*: `{ heavy: 5, markers: { 3: 'maybe' }, spools: 1, log: [[[0,1,2],[3,4,5],'<'], ...] }` (`heavy` is random per try; the stored `APPLES.heavy` is only the first try's).
 
@@ -1062,7 +1062,7 @@ Parts and pivots (as % of the part box): `body` centre; `neckHead` pivot at the 
 
 Every animation has a still version (reduced motion: the pose without motion).
 
-**Audrey** (the heroine, one girl everywhere): a felt child of about five or six, **about 26% of the stage height** in landscape (22% in portrait; never under 18% even on small corner portraits). Head large and round (a third of her height with the hair), short neck. Golden blonde ponytail (`#E2BD5F`, satin stitch, three overlapping locks, a raspberry hair tie, it swings with a 140 ms lag). Natural face: two round bead eyes (`#3A1E3C`, with white glints), no lashes, soft pink cheek circles, a small stitched smile; no lipstick. Clothes, fully covering: a marigold long-sleeved top, teal dungarees with full-length legs and turned-up cuffs (blanket-stitched pocket), sturdy brown felt boots with a stitched sole. Hands: rounded felt mittens with a separate thumb and four stitched finger lines, large enough to read at 26% height (at least 34 px wide). Poses: `idle` (standing, hands at sides), `reach` (right arm forward and low, palm down, fingers open: for care), `sit` (sitting on her heels in straw, hands in lap: for waiting and humming), `glad` (smile wide, both arms slightly raised), `think` (a hand at her chin, head tilted), `carry` (a pail in the right hand), `stroke` (hand on the animal's neck, moving), `kneel` (quilt work). Blinks every 3 to 6 s; the ponytail sways with her.
+**Audrey** (the heroine, one girl everywhere): a felt child of about five or six, **about 26% of the stage height** in landscape (22% in portrait; never under 18% even on small corner portraits). Head large and round (a third of her height with the hair), short neck. Golden blonde ponytail (`#E3B04A`, one soft felt hank with three stitched strands, a teal hair tie, it swings with a 140 ms lag). Natural face: two round bead eyes (`#3A1E3C`, with white glints), no lashes, soft pink cheek circles, a small stitched smile; no lipstick. Clothes, fully covering: a raspberry long-sleeved top (so her golden head and her body part), teal dungarees with full-length legs and turned-up cuffs (blanket-stitched pocket), sturdy brown felt boots with a stitched sole. Hands: rounded felt mittens with a separate thumb and four stitched finger lines, large enough to read at 26% height (at least 34 px wide). Poses: `idle` (standing, hands at sides), `reach` (right arm forward and low, palm down, fingers open: for care), `sit` (sitting on her heels in straw, hands in lap: for waiting and humming), `glad` (smile wide, both arms slightly raised), `think` (a hand at her chin, head tilted), `carry` (a pail in the right hand), `stroke` (hand on the animal's neck, moving), `kneel` (quilt work). Blinks every 3 to 6 s; the ponytail sways with her.
 
 **The others** (same construction, natural faces, covering practical clothes; hair from `cast.js`): Mommy: long light-brown hair in a low plait, raspberry cardigan, cream shirt, dark teal trousers, boots; height 38%. Daddy: short blond hair, teal check shirt (running-stitch check) with sleeves, tan trousers, boots; height 42%. Mia: long black hair with a lilac headband, lilac coat, leggings, boots; height 30%. Hugh: short auburn hair, marigold knit jumper, jeans, boots; height 30%. Olivia (pale blond bun, teal raincoat), Bella (long chestnut hair, raspberry dungarees over a lilac top), Luke (swept dark hair, teal jumper), Tristan (short sandy hair, marigold cord trousers and a waistcoat): small figures at the gate on Day 6, 14% height. Each has idle, glad and a pointing/waving pose; Mommy has the helper hand (the hint hand, a felt hand with a cuff in raspberry).
 
@@ -1084,8 +1084,8 @@ Every animation has a still version (reduced motion: the pose without motion).
 | **Bunting** | Day 2 set. Rope across x 6 to 94, y 24 to 44 between two fence posts, slots on it; Thimble watching from the barn door lower right; flags bowls bottom x 8 to 70, y 70 to 94. Audrey left y 50 to 90. | Rope y 20 to 36 (wraps to two rows y 20 to 44 above 10 slots); bowls y 78 to 96; the animals and Audrey in the middle band y 46 to 74. |
 | **Braid** | Close on Thimble's neck: braid hangs x 48 to 64, y 14 to 84 (vertical slots); bowls bottom-left; Audrey at left. | Braid x 40 to 60, y 16 to 66; bowls bottom. |
 | **Scale** (level, order, weigh, apples) | Day 3 set (day 6 for apples). Beam x 18 to 82, y 20 to 52, pans y 40 to 62; shelf of sacks x 6 to 94, y 74 to 96; s2 row slots x 20 to 80, y 64 to 72; s3 unicorn cards at the right edge x 80 to 98, y 16 to 80; Audrey left y 50 to 92. | Beam x 8 to 92, y 18 to 40; row slots y 56 to 64; shelf y 76 to 96; unicorn cards in a row y 44 to 54. |
-| **Cubbies** | Day 4 tack room set. Grid x 24 to 76, y 16 to 66 (3 x 3 of 124 px); tags tray at right x 80 to 98 (t3); item rail bottom x 6 to 94, y 76 to 96; Maple at the left edge (height 40%). | Grid x 10 to 90, y 14 to 54 (cell 96); item rail y 76 to 96; tags y 58 to 72; Maple not shown, only her nose from the right edge. |
-| **Quilt frame** | Day 5 set. Quilt x 22 to 62, y 12 to 72 (cells 112); Fold/Turn buttons x 66 to 94, y 20 to 56 (84 px); patch basket x 6 to 94, y 78 to 96 (72 px patches); Thimble and Maple right, height 34% lower right (never over the buttons). | Quilt x 8 to 92, y 12 to 56 (cell 84); Fold/Turn row y 58 to 68; basket y 72 to 96 two rows. |
+| **Cubbies** | Day 4 tack room set. Grid centred, y 15 to 69 (cells 96 px); tags tray at right x 74 to 98 (t3); item rail bottom right x 64 to 98; Audrey and the animals stand along the floor at the left, y up to 96 (see section 12). | Grid x 10 to 90, y 14 to 54 (cell 96); item rail y 76 to 96; tags y 58 to 72; Maple not shown, only her nose from the right edge. |
+| **Quilt frame** | Day 5 set. Quilt x 31 to 68, y 16 to 64 (cells 92); Fold/Turn buttons x 66 to 94, y 20 to 56 (84 px); patch basket x 64 to 98, bottom (72 px patches); Thimble and Maple right, height 34% lower right (never over the buttons). | Quilt x 8 to 92, y 12 to 56 (cell 84); Fold/Turn row y 58 to 68; basket y 72 to 96 two rows. |
 | **Pour** | Day 6 set. Pails on the grass x 22 to 78, y 48 to 84, pail heights proportional to capacity; well x 82 to 96, y 40 to 80; flower bed x 4 to 18; trough top-centre x 34 to 66, y 14 to 30 with Thimble (and Maple); Audrey carry pose left. | Pails y 52 to 80; well bottom-right y 70 to 90; trough y 16 to 32. |
 | **Sewing a square** | The day square large in the centre (60% of the height) on a quilting hoop, needle and thread animating; Audrey sits at right (kneel). | Square y 14 to 58, Audrey below. |
 | **Resting scene** | The quilt on a line across the upper third (x 4 to 96, y 6 to 38), the day's unicorn and Thimble in the lower middle (heights 40%), three picture buttons side by side at the bottom (x 8 to 92, y 80 to 96, each 84 px high, 200 wide). | The same, with three 84 px high buttons in a row, each at least 112 px wide, y 84 to 97 (under 420 px wide the labels go on two lines inside the button). |
@@ -1424,7 +1424,7 @@ The design held. These are the places where building it showed a better way. Eac
 * **No bake step.** `art/bake.js` was never written. A character is made of separate `<svg>` parts, each with the `felt` filter on its own group, so the browser rasterises a part once and then only moves the layer. Backdrops are four inline SVG layers with the cheaper `felt-lite` filter on their silhouettes. The gate runs in Chrome and in WebKit with these and the scene is drawn from the first frame (there is no flat-then-baked crossfade to wait for). This has not been timed on an iPad.
 * **Lettering on the title is inline SVG text** (Sniglet, with the satin pattern as its fill and a dashed stitched outline), not text baked through an `Image`, because a document loaded through `Image` cannot use the page's fonts.
 * **Ears and horn ride inside the head element**, so they follow the neck and add only their own turn. Rotating them as separate parts about their own pivots left them behind when the head lifted.
-* **Mane and tail are satin "sheets"** (a wavy ribbon along the crest), not leaf-shaped locks: it reads as hair.
+* **The mane is a braided row of satin locks along the crest and the tail six thin locks**; the first build used wavy satin sheets and they read as folded paper. Doll manes (the sewing room) still use sheets.
 * Felt shapes are written as point lists and smoothed with a Catmull-Rom curve (`felt.js`), which is faster to author than path strings and can be tested without a DOM. Fibres standing off the edge come from the same points.
 
 **Layout**
@@ -1448,3 +1448,24 @@ The design held. These are the places where building it showed a better way. Eac
 * The save is written at once after every accepted move, so the reload in step 6 of the play script finds the same board.
 * The design-time scripts in `docs/design/` import the data and words from `src/` so there is one source of truth.
 * Commit trailer: `Co-Authored-By: Claude Sonnet 5.5`, from the session's attribution rule (the task text named Opus 5.6).
+
+
+---
+
+## 12. Review round 1: what changed and why
+
+Two critics played the finished game. Every finding was reproduced first; these are the fixes.
+
+**Phones (390 x 844).** The caption strip sat on the Next button and on Help. Now: Help sits in the top row between Home and the toggles; on the story pages the caption sits above the Next row and its Hear button sits on that row, so the text column is the full width; long speech is shown one line after another (anything over 60 characters, or any on a phone). The quilt's fold buttons were a full-width container that swallowed taps meant for the patches under it: the container no longer takes pointer events. `scripts/play.mjs` now checks at the cards, the choice, the board and every puzzle it opens that the centre of each main control hits the control itself.
+
+**Boards.** The sorting and quilt boards are felt hangings in lilac with stitched pockets, hung by cords, at most 55% of the picture high, so Audrey and the animals stand in a band along the floor below them (`boardLayout` in `scenes.js`). Item rails and the patch basket start at 64% of the width. On the free-labels board in portrait nobody stands in front of the barn (two trays).
+
+**Characters.** The unicorns were redrawn as felt ponies: a round head with a small muzzle and a big eye, an upright arched neck, short pointed ears, a thick stitched horn, shorter tapered legs (`lift` is negative for the adults), a haunch seam, a braided row of satin locks for the mane, a foal with a head 14% larger and a body 16% smaller (`scene.js`). Wet is a matted belly, not a plum copy of the barrel. Audrey has one soft honey hank of hair, a raspberry top, bigger hands, and poses that answer the game: she reaches when a piece goes in and is glad when the job is done. Ears flick every six to nine seconds and heads nod slowly (still under reduced motion).
+
+**Places.** Opening cards have the day's animal and Audrey in them. Rest scenes keep the figures above the caption and buttons. The title steps Audrey aside from the Continue button; mist lies behind the figures. The storm barn's stall plates are gone (they never matched where the animals stood). The sewing room has a window, hanging spools, a shelf and a pincushion; its wings are a fan of felt plumes; the peg rail only shows once an outfit is kept. The square screen shows one Audrey kneeling and the day's animal beside the hoop. The last stitch is a smaller quilt with the thread choices at its side, marigold ready, and it can be started from either end. The bunting hangs itself along the eave when it is done. The pour puzzle has a real trough.
+
+**Rules and saves.** A finished puzzle takes no more moves and Undo does nothing once it is solved, so Continue can no longer reopen a solved board with no way out (and a puzzle that opens already solved shows Next at once). Continue from an empty job board goes back to the board. `localStorage` itself throwing no longer blanks the page. A screen that fails to open falls back to the title instead of freezing the thread flap. The patch she is stitching is kept as `quilt.draft`. The covered label in `t2-hidden-label` stays covered until she places a ribbon of her own. Apple markers are one tap and one leaf. Hint rungs ring the row and column, not the whole board. The very first puzzle shows one move after eight quiet seconds.
+
+**Harder where it was too easy.** `p2-three-colours` has four holes needing all three colours, `p3-growing` needs one teal and four raspberry, `s1-level` is eight scoops from [1, 2, 3, 5].
+
+**Not done, on purpose.** The gate has no 390 x 844 cell and cannot be edited; the covered-button check in `play.mjs` and the 390 playthroughs by hand stand in for it.

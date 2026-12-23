@@ -23,7 +23,9 @@ export function createScene(app, { view, tone = 1, camera = null }) {
   const lk = look(view, tone);
   const canvas = h('canvas', { class: 'weather', 'aria-hidden': 'true' });
   const lightEl = h('div', { class: 'light' }); const vig = h('div', { class: 'vignette' }); const grain = h('div', { class: 'grain' }); const flashEl = h('div', { class: 'flash' });
-  el.append(canvas, lightEl, flashEl, vig, grain);
+  // mist lies in the field behind the figures, not across their faces; rain and dust fall in front
+  el.append(lightEl, flashEl, vig, grain);
+  if (lk.weather === 'mist') el.insertBefore(canvas, actorsEl); else el.insertBefore(canvas, lightEl);
   lightEl.style.background = `radial-gradient(circle at ${lk.light[0] * 100}% ${lk.light[1] * 100}%, ${lk.light[2]}${Math.round(lk.light[3] * 255).toString(16).padStart(2, '0')} 0%, transparent 62%)`;
   const weather = lk.weather ? createWeather(canvas, lk.weather, lk.day) : null;
   if (weather) weather.onFlash = () => { flashEl.classList.add('on'); setTimeout(() => flashEl.classList.remove('on'), 300); app.felt.play('thunder'); };
