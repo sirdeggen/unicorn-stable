@@ -28,7 +28,7 @@ export function openJobs(app, { day }) {
   }
   el.append(word, row);
   if (complete) el.append(fbtn({ name: 'days', label: UI.quiltView.days, ic: 'quilt', tone: 'teal', size: 'sec', cls: 'b-days', onPress: () => { app.felt.play('button'); app.go('quiltview'); } }));
-  app.store.update((d) => { d.story.where = { screen: 'jobs', day, card: 0 }; d.story.day = day; });
+  if (!complete) app.store.update((d) => { d.story.where = { screen: 'jobs', day, card: 0 }; d.story.day = day; });
   app.chrome.set({ strip: false });
   app.felt.ambient(day);
   if (!save.story.words[day] && !complete) { if (ch.wordLine) app.say([['narrator', ch.wordLine[1]]]); app.store.update((d) => { d.story.words[day] = true; }); }

@@ -1,7 +1,7 @@
 // The story flow: Begin, Continue, New game, a day's pages, the choice, the job board, the puzzle, and what comes after (DESIGN.md 2.5).
 import { CHAPTERS, GROWNUPS, UI } from './lines.js';
 import { hasStory } from './save.js';
-import { afterSolve as _a, choiceDue, chapterOf, currentDay, dayComplete, betweenLines, restPause } from './story.js';
+import { afterSolve as _a, choiceDue, chapterOf, currentDay, dayComplete, betweenLines, restPause, resumeTarget } from './story.js';
 import { endScene, boardScene } from './scenes.js';
 import { fbtn, h } from './ui.js';
 import { icon } from './art/icons.js';
@@ -46,16 +46,16 @@ export function installFlow(app) {
   app.closing = closing;
   app.rest = (day) => { store.update((d) => { d.story.where = { screen: 'rest', day, card: 0 }; d.story.day = Math.min(6, day); }, { now: true }); app.go('rest', { day }); };
   app.resume = () => {
-    const s = store.get(); const w = s.story.where; const day = Math.min(6, Math.max(1, w?.day || s.story.day));
-    if (s.puzzle && !dayComplete(s, day) || (s.puzzle && w?.screen === 'puzzle')) { const day2 = w?.day || currentDay(s); return app.openPuzzle(s.puzzle.id, day2); }
-    if (!w) return startDay(currentDay(s));
-    switch (w.screen) {
-      case 'cards': return startDay(day, w.card);
-      case 'choice': return app.go('choice', { day, then: () => app.go('jobs', { day }) });
-      case 'rest': return app.rest(day);
-      case 'quilt': return app.go('quiltview');
+    const t = resumeTarget(store.get());
+    switch (t.screen) {
+      case 'puzzle': return app.openPuzzle(t.id, t.day);
+      case 'cards': return startDay(t.day, t.card);
+      case 'choice': return app.go('choice', { day: t.day, then: () => app.go('jobs', { day: t.day }) });
+      case 'rest': return app.rest(t.day);
+      case 'finalstitch': return app.go('finalstitch', { day: 6 });
+      case 'quiltview': return app.go('quiltview');
       case 'sewing': return app.go('sewing');
-      default: return board(day);
+      default: return board(t.day);
     }
   };
   app.askNewGame = () => {

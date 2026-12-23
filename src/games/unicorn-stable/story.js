@@ -57,3 +57,25 @@ export function thimblePlace(day, done) {
   const [x, trust] = places[day][t];
   return { x, trust };
 }
+
+/** Day of a puzzle id. */
+export const dayOfPuzzle = (id) => CHAPTERS.find((c) => c.jobs.includes(id))?.id || 1;
+
+/**
+ * Where Continue goes. Never trusts a screen that has no way on: a finished day leads to its resting scene, a day with a choice
+ * still due leads to the choice, and a puzzle in progress comes back first. Pure; tested.
+ */
+export function resumeTarget(save) {
+  const w = save.story.where; const cur = currentDay(save);
+  if (save.puzzle) return { screen: 'puzzle', id: save.puzzle.id, day: dayOfPuzzle(save.puzzle.id) };
+  if (w && (w.screen === 'sewing' || w.screen === 'quilt')) return { screen: w.screen === 'quilt' ? 'quiltview' : 'sewing' };
+  if (dayComplete(save, 6)) return save.story.finished ? { screen: 'rest', day: 6 } : { screen: 'finalstitch', day: 6 };
+  const count = doneJobs(save, cur).length;
+  if (count === 0) {
+    if (choiceDue(save, cur, 0) && w && w.day === cur && w.screen === 'choice') return { screen: 'choice', day: cur };
+    if (cur > 1 && !(w && w.day === cur && (w.screen === 'cards' || w.screen === 'choice'))) return { screen: 'rest', day: cur - 1 };
+    return { screen: 'cards', day: cur, card: w && w.day === cur && w.screen === 'cards' ? w.card : 0 };
+  }
+  if (choiceDue(save, cur, count)) return { screen: 'choice', day: cur };
+  return { screen: 'jobs', day: cur };
+}

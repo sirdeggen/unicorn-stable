@@ -72,7 +72,7 @@ export function openPuzzle(app, { id, day, then }) {
   };
   const undo = () => { if (!history.length || finished) return; state = history.pop(); hints.progress(); app.store.update((d) => { d.puzzle = { id, snap: rules.snapshot(state) }; }, { now: true }); view.render(state, { instant: true, undo: true }); };
   app.chrome.set({ help: true, undo: true, startover: true, strip: true }, { help, undo, startover: startOver });
-  app.store.update((d) => { d.story.where = { screen: 'puzzle', day, card: 0 }; d.story.day = day; d.puzzle = d.puzzle && d.puzzle.id === id ? d.puzzle : { id, snap: rules.snapshot(state) }; }, { now: true });
+  app.store.update((d) => { if (!replay) { d.story.where = { screen: 'puzzle', day, card: 0 }; d.story.day = day; } d.puzzle = d.puzzle && d.puzzle.id === id ? d.puzzle : { id, snap: rules.snapshot(state) }; }, { now: true });
   const asks = (replay ? [] : T.intro ? [T.intro] : []).concat([]);
   app.say([...asks.map((l) => ['narrator', l]), ...T.ask.map((l) => ['narrator', l])]);
   hints.start();

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { afterSolve, betweenLines, chapterOf, choiceDue, choiceState, currentDay, dayComplete, dayUnlocked, doneJobs, nextJob, restPause, thimblePlace } from '../src/games/unicorn-stable/story.js';
+import { resumeTarget, dayOfPuzzle, afterSolve, betweenLines, chapterOf, choiceDue, choiceState, currentDay, dayComplete, dayUnlocked, doneJobs, nextJob, restPause, thimblePlace } from '../src/games/unicorn-stable/story.js';
 import { emptySave } from '../src/games/unicorn-stable/save.js';
 
 const solve = (save, day, id) => { const r = afterSolve(save, day, id); save.story.done[id] = (save.story.done[id] || 0) + 1; return r; };
@@ -52,4 +52,28 @@ test('story: the pause is said on the third rest only, once, and the counter liv
 test('story: Thimble moves toward Audrey as jobs are done, never backward', () => {
   for (let day = 1; day <= 6; day++) { const xs = [0, 1, 2, 3].map((k) => thimblePlace(day, k)); assert.ok(xs.every((p) => ['scared', 'wary', 'easy'].includes(p.trust))); assert.equal(thimblePlace(day, 9).x, xs[3].x); }
   assert.equal(thimblePlace(1, 0).trust, 'scared'); assert.equal(thimblePlace(6, 3).trust, 'easy');
+});
+
+test('story: Continue never lands on a screen with no way on', () => {
+  const s = emptySave();
+  assert.deepEqual(resumeTarget(s), { screen: 'cards', day: 1, card: 0 });
+  s.story.where = { screen: 'cards', day: 1, card: 3 }; assert.deepEqual(resumeTarget(s), { screen: 'cards', day: 1, card: 3 });
+  s.story.where = { screen: 'choice', day: 1, card: 0 }; assert.deepEqual(resumeTarget(s), { screen: 'choice', day: 1 });
+  s.story.choices[1] = 'wait'; s.story.where = { screen: 'jobs', day: 1, card: 0 }; assert.deepEqual(resumeTarget(s), { screen: 'cards', day: 1, card: 0 });
+  for (const id of ['c1-hello']) s.story.done[id] = 1;
+  assert.deepEqual(resumeTarget(s), { screen: 'jobs', day: 1 });
+  s.puzzle = { id: 'c2-tells', snap: null }; assert.deepEqual(resumeTarget(s), { screen: 'puzzle', id: 'c2-tells', day: 1 }); s.puzzle = null;
+  // day 1 finished, wherever she was standing: the resting scene, and from there the next day is reachable
+  for (const id of ['c2-tells', 'c3-two']) s.story.done[id] = 1;
+  for (const where of [{ screen: 'jobs', day: 1, card: 0 }, { screen: 'rest', day: 1, card: 0 }, { screen: 'lines', day: 1, card: 0 }]) { s.story.where = where; assert.deepEqual(resumeTarget(s), { screen: 'rest', day: 1 }); }
+  s.story.where = { screen: 'cards', day: 2, card: 2 }; assert.deepEqual(resumeTarget(s), { screen: 'cards', day: 2, card: 2 });
+  // day 2: the choice comes after the first job, even if she left on the page between
+  s.story.done['p1-over-under'] = 1; s.story.where = { screen: 'jobs', day: 2, card: 0 };
+  assert.deepEqual(resumeTarget(s), { screen: 'choice', day: 2 });
+  s.story.choices[2] = 'gentle'; assert.deepEqual(resumeTarget(s), { screen: 'jobs', day: 2 });
+  s.story.where = { screen: 'sewing', day: 2, card: 0 }; assert.deepEqual(resumeTarget(s), { screen: 'sewing' });
+  const all = emptySave(); for (let d = 1; d <= 6; d++) chapterOf(d).jobs.forEach((id) => { all.story.done[id] = 1; });
+  all.story.where = { screen: 'jobs', day: 3, card: 0 }; assert.deepEqual(resumeTarget(all), { screen: 'finalstitch', day: 6 });
+  all.story.finished = true; assert.deepEqual(resumeTarget(all), { screen: 'rest', day: 6 });
+  assert.equal(dayOfPuzzle('r2-heavy-apple'), 6);
 });
