@@ -164,6 +164,9 @@
 /* ---- puzzles */
 .puzzle .board { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .puzzle .board > * { pointer-events: auto; }
+/* trays that wrap into several rows are wide boxes with gaps in them: the gaps must not catch a tap meant for the animal or the board behind */
+.care .tray, .pattern .bowls, .cubbies .rail, .cubbies .tagtray, .qbasket, .pour .pails, .scale .shelf, .apples .shelf, .scale .srow, .gcards { pointer-events: none; }
+.care .tray > *, .pattern .bowls > *, .cubbies .rail > *, .cubbies .tagtray > *, .qbasket > *, .pour .pails > *, .scale .shelf > *, .apples .shelf > *, .scale .srow > *, .gcards > * { pointer-events: auto; }
 .care .tray { position: absolute; left: calc(var(--pad) * 2 + 84px + 64px + 20px + env(safe-area-inset-left)); right: calc(var(--pad) * 2 + 160px + env(safe-area-inset-right)); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap-reverse; gap: 12px; justify-content: center; align-content: flex-end; }
 .stage.narrow .care .tray { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + 84px + 24px + env(safe-area-inset-bottom)); }
 .ua.hit { pointer-events: auto; }
@@ -519,7 +522,8 @@
 .stage.narrow .patchbench .fbtn.sec { padding: 0 12px; font-size: 17px; height: 64px; }
 .stage.narrow .cubbies.free .cwall { top: 29%; }
 .stage.port .rope { width: calc(var(--sw) * 6); }
-.stage.narrow .care .ccard.care-card { width: 84px; height: 104px; margin: 0 -4px; font-size: 17px; }
+.stage.narrow .care .ccard.care-card { width: 88px; height: 104px; margin: 0 -5px; font-size: 15px; letter-spacing: 0; }
+.stage.narrow .care .ccard.care-card .w { padding: 0; }
 .stage.narrow .care .ccard .pic { width: 40px; height: 40px; }
 .stage.narrow .care .tray { gap: 6px; }
 .choice .strokezone { position: absolute; z-index: 4; border-radius: 40%; border: 4px dashed rgba(255, 241, 218, .7); background: rgba(255, 241, 218, .08); animation: pulse 1.6s ease-in-out infinite; touch-action: none; }
