@@ -9,14 +9,14 @@ const DY = 56;
 const T = (pts, dx = 0, dy = 0, sx = 1, sy = 1, ox = 0, oy = 0) => pts.map(([x, y]) => [ox + (x - ox) * sx + dx, oy + (y - oy) * sy + dy]);
 
 export const UNICORNS = {
-  thimble: { id: 'thimble', coat: C.lilac.base, belly: C.lilac.light, deep: C.lilac.deep, foal: true, lift: 34, barrel: [0.94, 0.9], horn: { h: 84, w: 44, color: '#FFF1DA' }, mane: ['M', 'R'], tail: ['R', 'M'], eyeR: 13, ears: 1, marks: ['tag'], ribbon: null, grey: false },
-  clover: { id: 'clover', coat: C.raspberry.light, belly: '#FFC4D9', deep: C.raspberry.deep, lift: 10, barrel: [1.04, 1.0], horn: { h: 108, w: 44, color: '#FFF1DA' }, mane: ['T', 'L'], tail: ['T', 'L'], eyeR: 11, ears: 1, marks: ['freckles', 'socks'], ribbon: C.lilac.base, grey: false },
-  biscuit: { id: 'biscuit', coat: '#F6D98A', belly: '#FFF0C2', deep: C.marigold.deep, lift: 0, barrel: [1.16, 1.18], horn: { h: 96, w: 44, color: '#FFF1DA' }, mane: ['R', 'R'], tail: ['R', 'R'], eyeR: 12, ears: 1, marks: ['heart', 'bib'], ribbon: null, grey: false },
-  maple: { id: 'maple', coat: C.teal.base, belly: '#6CC3C9', deep: C.teal.deep, lift: 6, barrel: [1.08, 1.0], horn: { h: 104, w: 44, color: '#EFE0C4', worn: true }, mane: ['L', 'C'], tail: ['L', 'C'], eyeR: 11, ears: 1, marks: ['bandage', 'whiskers', 'muzzle'], ribbon: null, grey: true },
+  thimble: { id: 'thimble', coat: C.lilac.base, belly: C.lilac.light, deep: C.lilac.deep, foal: true, lift: 16, barrel: [0.94, 0.9], horn: { h: 76, w: 56, color: '#FFF1DA' }, mane: ['M', 'R'], tail: ['R', 'M'], eyeR: 13, ears: 1, marks: ['tag'], ribbon: null, grey: false },
+  clover: { id: 'clover', coat: C.raspberry.light, belly: '#FFC4D9', deep: C.raspberry.deep, lift: -8, barrel: [1.04, 1.0], horn: { h: 92, w: 58, color: '#FFF1DA' }, mane: ['T', 'L'], tail: ['T', 'L'], eyeR: 11, ears: 1, marks: ['freckles', 'socks'], ribbon: C.lilac.base, grey: false },
+  biscuit: { id: 'biscuit', coat: '#F6D98A', belly: '#FFF0C2', deep: C.marigold.deep, lift: -20, barrel: [1.16, 1.14], horn: { h: 84, w: 60, color: '#FFF1DA' }, mane: ['R', 'R'], tail: ['R', 'R'], eyeR: 12, ears: 1, marks: ['heart', 'bib'], ribbon: null, grey: false },
+  maple: { id: 'maple', coat: C.teal.base, belly: '#6CC3C9', deep: C.teal.deep, lift: -6, barrel: [1.08, 1.0], horn: { h: 90, w: 58, color: '#EFE0C4', worn: true }, mane: ['L', 'C'], tail: ['L', 'C'], eyeR: 11, ears: 1, marks: ['bandage', 'whiskers', 'muzzle'], ribbon: null, grey: true },
 };
 
 /** Plum, the felt toy: a spec from a wardrobe look (see wardrobe-data.js). */
-export function plumSpec(look = {}) { return { id: 'plum', doll: true, coat: look.coatBase || C.cream.base, belly: lighter(look.coatBase || C.cream.base, 0.5), deep: darker(look.coatBase || C.cream.base, 0.3), lift: 8, barrel: [1.1, 1.06], horn: { h: 100, w: 44, color: look.hornColor || C.marigold.base }, mane: look.mane || ['R', 'M'], tail: look.mane || ['R', 'M'], eyeR: 10, ears: 1, marks: (look.extras || []).includes('socks') ? ['socks'] : [], extras: look.extras || [], look }; }
+export function plumSpec(look = {}) { return { id: 'plum', doll: true, coat: look.coatBase || C.cream.base, belly: lighter(look.coatBase || C.cream.base, 0.5), deep: darker(look.coatBase || C.cream.base, 0.3), lift: -4, barrel: [1.1, 1.06], horn: { h: 88, w: 58, color: look.hornColor || C.marigold.base }, mane: look.mane || ['R', 'M'], tail: look.mane || ['R', 'M'], eyeR: 10, ears: 1, marks: (look.extras || []).includes('socks') ? ['socks'] : [], extras: look.extras || [], look }; }
 
 
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -72,18 +72,21 @@ export function unicornParts(s) {
     return out;
   };
   const parts = {};
+  // a foal has a bigger head for its body
+  const hs = (inner) => (s.foal ? `<g transform="translate(-56 -39) scale(1.14)">${inner}</g>` : inner);
   const PL = s.doll && s.look && s.look.look ? s.look.look : null;
   const EX = PL ? extrasArt(s.extras || [], { hx: 500, hy: 44, eyeX: 506, eyeY: 112, tx: 108, ty: 232 + (by - 1) * -46 - lift * 0.9, coat }) : null;
   parts.legFar = { svg: wrap(legShape(hindX + 42, W, farCoat, { bend: -3, seed: 8, noSock: false }) + legShape(foreX - 44, W, farCoat, { bend: 3, seed: 9 })), pivot: [320, 360] };
   // tail
   const tx = 108; const ty = 232 + (by - 1) * -46 - lift * 0.9;
   const tl = s.foal ? 0.9 : 1.1;
-  const tailLocks = [[-30, 118, 28, -6, 0], [-14, 168, 32, 8, 1], [2, 190, 30, -8, 0], [18, 150, 26, 8, 1]].map(([ang, len, w, c, k]) => lock(tx - 6 + k * 5, ty + k * 8, ang, len * tl, w, s.tail[k], c)).join('');
+  const tailLocks = [[-36, 112, 20, -8, 0], [-22, 158, 22, 8, 1], [-9, 186, 21, -7, 0], [4, 182, 21, 7, 1], [17, 148, 19, -6, 0], [30, 104, 17, 5, 1]].map(([ang, len, w, c, k]) => lock(tx - 6 + k * 5, ty + k * 8, ang, len * tl, w, s.tail[k], c)).join('');
   parts.tail = { svg: wrap(tailLocks + (s.ribbon ? `<g>${felt([[tx - 16, ty + 62], [tx + 4, ty + 56], [tx + 24, ty + 72], [tx + 8, ty + 90], [tx - 22, ty + 88]], s.ribbon, { deep: darker(s.ribbon, 0.3), seed: 60, stitch: THREAD, gap: 8, len: 4 })}${knot(tx - 6, ty + 74, 6, C.marigold.base)}</g>` : '') + sequin(tx - 22, ty + 108, 5, '#FFE08A') + (EX ? EX.tail : ''), lift), pivot: [tx + 12, ty + 14 + DY - lift] };
   // body with near hind leg
   let body = legShape(hindX, W + 6, coat, { bend: -4, seed: 5 });
   body += felt(barrel, coat, { deep: darker(coat, 0.3), seed: 1, fuzz: 0.5 });
   const belly = B([[128, 320], [200, 340], [300, 336], [372, 300], [354, 328], [300, 350], [216, 354], [144, 344]]);
+  body += SEAM(sample(B([[116, 262], [150, 232], [190, 244], [206, 290]]), false, 6), stitchC, { gap: 10 });
   body += felt(belly, s.belly, { puff: false, fuzz: 0, seed: 6 });
   body += SEAM(sample(B([[150, 308], [220, 334], [300, 330], [360, 298]]), false, 6), s.doll ? C.raspberry.base : stitchC);
   const hx0 = 240 + (180 - 240) * bx; const hy0 = 270 + (250 - 270) * by;
@@ -96,27 +99,29 @@ export function unicornParts(s) {
     parts.legNear = { svg: wrap(legShape(foreX + 4, W + 4, coat, { bend: 3, seed: 7, band: s.marks.includes('bandage') }) + SEAM(sample(B([[300, 262], [338, 244], [376, 262]]), false, 6), stitchC, { gap: 10 }), lift), pivot: [foreX + 6, top + DY - lift + 24] };
   // neck and head
   const sw = (bx - 1) * 36;
-  const neck = [[298 + sw, 236], [330 + sw, 200], [376 + sw, 168], [424, 142], [466, 120], [506, 168], [490, 214], [454, 250], [424, 284], [398 + sw, 314], [348 + sw, 320], [302 + sw, 294]];
-  const head = [[438, 96], [456, 56], [500, 40], [548, 58], [576, 98], [596, 128], [598, 162], [574, 186], [530, 192], [488, 182], [454, 154], [438, 124]];
+  const neck = [[300 + sw, 250], [330 + sw, 210], [372 + sw, 168], [418, 130], [456, 102], [498, 126], [490, 160], [464, 204], [436, 254], [408 + sw, 306], [352 + sw, 328], [304 + sw, 296]];
+  const head = [[436, 100], [452, 60], [494, 40], [540, 50], [572, 80], [590, 118], [592, 150], [574, 174], [538, 186], [496, 184], [458, 160], [438, 130]];
   let nh = '';
   const crest = [[452, 120], [426, 136], [398, 154], [368, 178], [342, 206], [318, 236]];
   const mane = s.doll && s.look && s.look.look ? maneArt(s.look.look.maneStyle, crest, s.mane, sheet) : null;
-  nh += mane ? mane[0] : sheet(crest, [20, -24], 5, s.mane[1], 0.5);
+  // the mane is a row of soft satin locks along the crest, a darker row behind the neck and a lighter row over it
+  const locks = (dx, dy, col, grow, w) => crest.map(([x, y], i) => lock(x + dx, y + dy, -58 - (i % 2) * 14 + i * 1.5, grow * (0.4 + i * 0.1) + (i % 2) * 7, w, col, i % 2 ? 6 : -5)).join('');
+  nh += mane ? mane[0] : locks(-4, -4, s.mane[1], 84, 28);
   nh += felt(neck, coat, { seed: 21, fuzz: 0.5, puff: false, rim: false });
   if (EX) nh += EX.neck;
-  nh += mane ? mane[1] : sheet(crest.map(([x, y]) => [x + 2, y + 2]), [-40, 46], 9, s.mane[0], 0) + sheet(crest.slice(0, 5).map(([x, y]) => [x + 10, y + 12]), [-26, 30], 6, s.mane[1], 2.2);
+  nh += mane ? mane[1] : locks(6, 6, s.mane[0], 66, 24);
   nh += '<g transform="translate(0 26)">' + felt(head, coat, { deep: darker(coat, 0.3), seed: 22, fuzz: 0.5 });
-  const muzzle = [[548, 140], [578, 128], [602, 152], [594, 184], [560, 192], [540, 168]];
+  const muzzle = circlePts(566, 158, 24, 20, 9, 3);
   nh += felt(muzzle, s.marks.includes('muzzle') ? C.cream.base : lighter(coat, s.doll ? 0.5 : 0.6), { puff: false, seed: 23, fuzz: 0.3 });
-  nh += `<ellipse cx="492" cy="158" rx="21" ry="15" fill="${CHEEK}" opacity=".85"/>`;
-  nh += `<ellipse cx="590" cy="150" rx="5.5" ry="3.4" fill="none" stroke="${INK}" stroke-width="2.2" class="nostril" transform="rotate(30 590 150)"/>`;
-  nh += running('M566 182q14 6 30 -4', INK, 2.4, [4, 3]);
-  nh += eyeSvg(506, 112, s.eyeR, s);
-  nh += running(`M${506 - s.eyeR * 1.3} ${112 - s.eyeR * 1.3}q${s.eyeR * 1.3} -${s.eyeR} ${s.eyeR * 2.6} 0`, INK, 2.2, [3, 2], 0.85);
+  nh += `<ellipse cx="490" cy="156" rx="22" ry="16" fill="${CHEEK}" opacity=".85"/>`;
+  nh += `<ellipse cx="580" cy="150" rx="4.6" ry="3" fill="none" stroke="${INK}" stroke-width="2.2" class="nostril" transform="rotate(30 580 150)"/>`;
+  nh += running('M556 176q12 6 26 -3', INK, 2.4, [4, 3]);
+  nh += eyeSvg(510, 110, s.eyeR * 1.18, s);
+  nh += running(`M${510 - s.eyeR * 1.5} ${110 - s.eyeR * 1.6}q${s.eyeR * 1.5} -${s.eyeR * 1.1} ${s.eyeR * 3} 0`, INK, 2.2, [3, 2], 0.85);
   if (s.marks.includes('freckles')) for (const [x, y] of [[556, 150], [566, 160], [548, 160], [568, 146], [556, 172], [542, 150]]) nh += knot(x, y, 2.6, C.cream.base);
   if (s.marks.includes('whiskers')) nh += `<path d="M570 176l22 8M568 182l16 14M562 186l8 16" stroke="${C.cream.base}" stroke-width="2" stroke-linecap="round" fill="none"/>`;
   if (s.marks.includes('tag')) nh += `<g><path d="M458 112q-2 44 40 72" fill="none" stroke="${C.teal.base}" stroke-width="8" stroke-linecap="round"/>${running('M460 114q-2 42 36 68', C.cream.base, 1.6, [4, 3])}<path d="M546 128q14 26 8 62" fill="none" stroke="${C.teal.base}" stroke-width="8" stroke-linecap="round"/>${felt([[484, 184], [506, 180], [512, 212], [488, 216]], C.teal.base, { deep: C.teal.deep, stitch: C.cream.base, gap: 7, len: 3.5, seed: 40, fuzz: 0.2 })}<text x="498" y="207" text-anchor="middle" font-family="Sniglet,sans-serif" font-weight="800" font-size="19" fill="${C.cream.base}">T</text></g>`;
-  if (s.marks.includes('bib')) nh += felt([[348, 218], [468, 200], [500, 238], [472, 270], [354, 262]], C.teal.base, { deep: C.teal.deep, stitch: THREAD, gap: 9, len: 5, seed: 41 }) + knot(440, 236, 5, C.marigold.base);
+  if (s.marks.includes('bib')) nh += felt([[384, 250], [446, 238], [476, 262], [466, 306], [424, 332], [386, 316]], C.teal.base, { deep: C.teal.deep, stitch: THREAD, gap: 9, len: 5, seed: 41 }) + knot(430, 252, 5, C.marigold.base);
   nh += lock(476, 52, -26, 44, 24, s.mane[0], 6);
   // the horn rides inside the head too, on top of the ears: a straight cone with slanting stitches
   const hn = s.horn; const hx = 524; const hy = 88; const tipX = hx + 26; const tipY = hy - hn.h;
@@ -124,14 +129,14 @@ export function unicornParts(s) {
   let hornSvg = felt([L, R, tip], hn.color, { deep: C.cream.deep, seed: 24, fuzz: 0.4, sharp: true });
   for (let i = 1; i <= 5; i++) { const t = i / 6.2; const a = lerp(L, tip, t); const b = lerp(R, tip, t + 0.1); hornSvg += running(`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`, hn.worn && i === 3 ? C.cream.deep : PL ? (PL.horn === 'rainbow' ? [C.raspberry.base, C.marigold.base, C.meadow.base, C.teal.base, C.lilac.base][i - 1] : hornStripe(PL.horn)) : C.marigold.base, 3.6, [14, 0.1], 1); }
   if (PL) hornSvg += hornExtras(PL.horn, hx, tipX, tipY);
-  parts.horn = { svg: wrap(hornSvg, lift), pivot: [372 + sw, 290 + DY - lift] };
-  parts.neckHead = { svg: wrap(nh, lift), pivot: [372 + sw, 290 + DY - lift] };
-  const ear = (dx, fill, id, inner) => '<g transform="translate(0 26)">' +  felt([[462 + dx, 84], [462 + dx, 46], [480 + dx, 12], [502 + dx, 30], [504 + dx, 76], [492 + dx, 92]], fill, { deep: darker(fill, 0.3), seed: id, fuzz: 0.4 }) + (inner ? felt([[472 + dx, 74], [472 + dx, 50], [482 + dx, 30], [492 + dx, 40], [492 + dx, 68]], CHEEK, { puff: false, seed: id + 1, fuzz: 0 }) : '') + '</g>';
-  parts.earFar = { svg: wrap(ear(-20, farCoat, 31, false), lift), pivot: [460, 110 + DY - lift] };
-  parts.earNear = { svg: wrap(ear(-8, coat, 30, true), lift), pivot: [478, 112 + DY - lift] };
+  parts.horn = { svg: wrap(hs(hornSvg), lift), pivot: [372 + sw, 290 + DY - lift] };
+  parts.neckHead = { svg: wrap(hs(nh), lift), pivot: [372 + sw, 290 + DY - lift] };
+  const ear = (dx, fill, id, inner) => '<g transform="translate(0 28)">' +  felt([[462 + dx, 88], [464 + dx, 56], [482 + dx, 26], [506 + dx, 52], [508 + dx, 84], [488 + dx, 94]], fill, { deep: darker(fill, 0.3), seed: id, fuzz: 0.4 }) + (inner ? felt([[474 + dx, 78], [476 + dx, 58], [484 + dx, 42], [496 + dx, 58], [496 + dx, 76]], CHEEK, { puff: false, seed: id + 1, fuzz: 0 }) : '') + '</g>';
+  parts.earFar = { svg: wrap(hs(ear(-20, farCoat, 31, false)), lift), pivot: [460, 110 + DY - lift] };
+  parts.earNear = { svg: wrap(hs(ear(-8, coat, 30, true)), lift), pivot: [478, 112 + DY - lift] };
   if (PL && PL.wings !== 'none') parts.wings = { svg: wrap(wingSvg(PL.wings), lift), pivot: [290, 250 + DY - lift] };
   if (EX && EX.cape) parts.cape = { svg: wrap(EX.cape, lift), pivot: [240, 300 + DY - lift] };
-  parts.wet = { svg: wrap(felt(barrel, PLUM, { puff: false, rim: false, fuzz: 0.3, seed: 85 }).replace('<g>', '<g opacity=".3">') + `<g opacity=".2" fill="${PLUM}"><path d="${smooth(legPts(hindX, W + 6, -4, 0), true)}"/><path d="${smooth(legPts(foreX + 4, W + 4, 3, 0), true)}"/></g>`, lift), pivot: [240, 300 + DY - lift] };
+  parts.wet = { svg: wrap(`<g opacity=".28" fill="${PLUM}"><path d="${smooth(belly, true)}"/><path d="${smooth(legPts(hindX, W + 6, -4, 0).map(([x, y]) => [x, Math.max(y, top + legH * 0.45)]), true)}"/><path d="${smooth(legPts(foreX + 4, W + 4, 3, 0).map(([x, y]) => [x, Math.max(y, top + legH * 0.45)]), true)}"/></g><g stroke="${C.teal.light}" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 9" opacity=".6" fill="none">${[0, 1, 2, 3, 4].map((i) => `<path d="M${150 + i * 54} ${oy - 40 + (i % 2) * 22}l-8 40"/>`).join('')}</g>`, lift), pivot: [240, 300 + DY - lift] };
   // overlays that facts switch on: a quilted blanket, mud, wet drops, a rumbling tummy, sleepy z's
   const bl = B([[120, 236], [190, 206], [300, 208], [372, 238], [366, 318], [300, 330], [190, 330], [124, 316]]);
   parts.blanket = { svg: wrap(felt(bl, C.marigold.base, { deep: C.marigold.deep, stitch: THREAD, gap: 12, len: 6, seed: 81, fuzz: 0.5 }) + [0, 1, 2].map((i) => `<path d="M${150 + i * 66} 222L${150 + i * 66 - 26} 322" stroke="${C.marigold.deep}" stroke-opacity=".55" stroke-width="2.4" stroke-dasharray="7 6" fill="none" stroke-linecap="round"/>`).join('') + button(246, 246, 11, C.raspberry.base) + button(176, 292, 8, C.teal.base) + button(322, 290, 8, C.lilac.base), lift), pivot: [240, 300 + DY - lift] };
